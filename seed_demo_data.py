@@ -21,7 +21,7 @@ DB_CONFIG = {
     "user": "postgres",
     "password": "REDACTED_DB_PASSWORD",
     "host": "localhost",
-    "port": "5432",
+    "port": "5433",
 }
 
 SEED = 42
