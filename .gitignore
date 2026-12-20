@@ -43,3 +43,21 @@ notebooks/models/rf_validation_model.pkl
 # (reassembled at load time; keep them out of git or move them to Git LFS)
 data/e9_state/
 notebooks/models/e9_release/*.part*
+
+# Keep the example env file
+!.env.example
+
+# Evaluation: raw CERT data, staging copies, row-level scores and model binaries stay out of git
+eval/data_labels/
+eval/staging/
+eval/models/**/*.part*
+eval/results/frozen_release/*_row_scores.csv
+eval/results/*_malicious_events.csv
+eval/docs/backup_*/
+eval/**/*.log
+
+# Local scratch and large derived data
+data/email_dataset_from_logs_*.csv
+final_check.py
+verify_data.py
+data/check_emails.py

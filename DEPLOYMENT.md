@@ -11,7 +11,7 @@ The easiest way to run the entire stack (PostgreSQL + FastAPI + React) locally i
 
 ### Prerequisites
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
-- A `.env` file in the root directory (git-ignored; never commit it):
+- A `.env` file in the root directory (copy `.env.example`; git-ignored; never commit it):
   ```env
   # Required: password for the local PostgreSQL container and the backend
   DB_PASSWORD=choose-a-local-password
@@ -43,8 +43,8 @@ The easiest way to run the entire stack (PostgreSQL + FastAPI + React) locally i
    - **FastAPI Documentation (Swagger)**: [http://localhost:8000/docs](http://localhost:8000/docs)
    - **Database Connection**: `postgresql://postgres:<DB_PASSWORD>@localhost:5433/behavior_guard_ai` (use the password set for `POSTGRES_PASSWORD` / `DB_PASSWORD`; do not commit real passwords)
 
-3. **Optional: switch to the improved E9 model**. Add `- BEHAVIORGUARD_MODEL=e9` to the backend's `environment:` list in
-   `docker-compose.yml` (default is `v6`, the original pipeline). E9 mode adds raw logon/USB event uploads and the live
+3. **Optional: switch to the improved E9 model**. Set `BEHAVIORGUARD_MODEL=e9` in `.env` (default is `v6`, the original
+   pipeline); `docker-compose.yml` passes it to the backend. E9 mode adds raw logon/USB event uploads and the live
    `/stream/*` endpoints. Run one backend worker in this mode, since stream state is kept in `data/e9_state/state.pkl`.
    The model parts in `notebooks/models/e9_release/` must be present (they are git-ignored because of their size).
 
