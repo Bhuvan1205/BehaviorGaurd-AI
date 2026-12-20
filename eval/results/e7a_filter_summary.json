@@ -1,0 +1,36 @@
+{
+  "emails": 39282,
+  "policy_relevant": 829,
+  "external_share_pct": 10.13,
+  "pass_rate_pct": 5.66,
+  "recall": 1.0,
+  "precision": 0.3726,
+  "benign_passing": 1396,
+  "keyword_hit_rate_benign_pct": 0.0,
+  "policy_sections_parsed": [
+    "Purpose and Scope",
+    "Data Classification",
+    "Acceptable Use of Corporate Email",
+    "Data Handling and Intellectual Property",
+    "Privileged Access Management",
+    "Monitoring and Audit Rights",
+    "Incident Reporting",
+    "Offboarding and Data Handling at Separation",
+    "Consequences of Policy Violations",
+    "Specific Role-Based Obligations",
+    "Policy Acknowledgment"
+  ],
+  "policy_section_lengths": {
+    "Purpose and Scope": 683,
+    "Data Classification": 1514,
+    "Acceptable Use of Corporate Email": 2942,
+    "Data Handling and Intellectual Property": 2882,
+    "Privileged Access Management": 1071,
+    "Monitoring and Audit Rights": 1070,
+    "Incident Reporting": 686,
+    "Offboarding and Data Handling at Separation": 1076,
+    "Consequences of Policy Violations": 1242,
+    "Specific Role-Based Obligations": 1722,
+    "Policy Acknowledgment": 557
+  }
+}

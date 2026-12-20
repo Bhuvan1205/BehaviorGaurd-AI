@@ -1,0 +1,11 @@
+method,anomalies_detected,anomaly_rate_pct,clusters_formed
+HDBSCAN-only,213628,6.3461,2763
+Isolation Forest-only,201973,5.9999,N/A [3]
+Hybrid (HDBSCAN OR IF),397056,11.7952,N/A [3]
+--- FOOTNOTES ---,,,
+[1] clusters_formed counts NAMED labels only (excl. noise label -1).,,,
+    cluster.nunique()=2764 includes -1; named clusters=2763.,,,
+    Table 1 reports 2764 (counts -1 as pseudo-cluster). See paper footnote.,,,
+[2] Runtime column omitted. HDBSCAN training: 813s (V6.ipynb tqdm log).,,,
+    No comparable IF training time exists in repo logs. Fabricating it would be invalid.,,,
+[3] IF and Hybrid do not produce clusters. Clustering is HDBSCAN-specific.,,,

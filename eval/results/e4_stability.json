@@ -1,0 +1,31 @@
+{
+  "if_seed_jaccard_min": 0.8983,
+  "if_seed_jaccard_mean_offdiag": 0.9286,
+  "if_seed_spearman_min": 0.9833,
+  "frozen2010_flag_rate_2011_pct": 5.771,
+  "refit_all_flag_rate_2011_pct": 5.828,
+  "frozen_vs_refit_jaccard_2011": 0.9477,
+  "hdbscan_bootstrap": [
+    {
+      "context": "day/management",
+      "rows_shared": 21643,
+      "noise_rate_run1_pct": 7.66,
+      "noise_rate_run2_pct": 8.1,
+      "jaccard": 0.6067
+    },
+    {
+      "context": "evening/admin_staff",
+      "rows_shared": 22976,
+      "noise_rate_run1_pct": 3.76,
+      "noise_rate_run2_pct": 5.07,
+      "jaccard": 0.359
+    },
+    {
+      "context": "night/it_admin",
+      "rows_shared": 84213,
+      "noise_rate_run1_pct": 4.3,
+      "noise_rate_run2_pct": 3.66,
+      "jaccard": 0.3874
+    }
+  ]
+}

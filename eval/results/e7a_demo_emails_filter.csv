@@ -1,0 +1,14 @@
+employee_id,subject,recipient_to,attachment_count,external_recipient,passes
+DEMO-1001,Customer Database Export — Q2 Records,priya.sharma@external-consulting.com,1,True,True
+DEMO-1001,Historical Data Transfer — Archive 2024-2025,backup.service@external-consulting.com,2,True,True
+DEMO-1001,Source Code Repository — Latest Build,ravi.kumar@gmail.com,3,True,True
+DEMO-1006,System Credentials — Admin Access,anon@protonmail.com,0,True,True
+DEMO-1006,Database Backup Export — Full Archive,it.outsource@techventures.io,1,True,True
+DEMO-1007,Confidential Contract Documents — Research Data,personal@yahoo.com;competitor.research@outlook.com,4,True,True
+DEMO-1007,Intellectual Property Transfer — Design Documents,raj.verma@external-legal.com,2,True,True
+DEMO-1009,Confidential — Pricing and Supplier Records,arjun.nair@personal.com,2,True,True
+DEMO-1002,Meeting notes — Sprint Review,team-internal@dtaa.com,0,False,False
+DEMO-1003,Q2 Budget Approval,team-internal@dtaa.com,0,False,False
+DEMO-1004,HR Policy Update — Leave Management,team-internal@dtaa.com,0,False,True
+DEMO-1010,Team Sync — Technical Discussion,team-internal@dtaa.com,0,False,True
+DEMO-1020,Client Call Summary,team-internal@dtaa.com,0,False,False

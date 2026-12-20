@@ -1,0 +1,11 @@
+,rf_importance,if_permutation_importance,rf_rank,if_rank
+logon_deviation,0.0882,0.02181,7,1
+burst_score,0.0453,0.02016,9,2
+logon_logoff_ratio,0.0338,0.01955,10,3
+session_gap,0.1359,0.01613,2,4
+z_logon,0.0709,0.01519,8,5
+hour_deviation,0.1689,0.01371,1,6
+device_deviation,0.1044,0.01362,6,7
+device_ratio,0.1179,0.01262,4,8
+z_pcs,0.1251,0.01146,3,9
+night_activity_flag,0.1096,0.00708,5,10

@@ -1,0 +1,56 @@
+detector,scenario,insiders,users,roc_auc,pr_auc,insiders_in_top5pct,median_insider_rank
+Random,all,99,2000,0.5104,0.054,5,906.0
+OR flag rate (app email gate),all,99,2000,0.6968,0.1046,14,519.0
+OR flag count,all,99,2000,0.6593,0.0811,14,610.0
+IF flag rate,all,99,2000,0.6741,0.1026,13,567.0
+HDBSCAN flag rate,all,99,2000,0.6956,0.0942,12,470.0
+V3 flag count,all,99,2000,0.672,0.0752,6,566.0
+Max IF score,all,99,2000,0.6916,0.096,14,551.0
+Mean of top-5 IF scores,all,99,2000,0.682,0.0924,15,552.0
+Max HDBSCAN risk,all,99,2000,0.5692,0.0571,0,1592.0
+New / others' PC logons,all,99,2000,0.6822,0.078,12,545.0
+Max z rule,all,99,2000,0.5896,0.0895,12,487.0
+Random,1,29,1930,0.4548,0.0133,0,1108.0
+OR flag rate (app email gate),1,29,1930,0.7543,0.0351,2,323.0
+OR flag count,1,29,1930,0.6864,0.0239,1,505.0
+IF flag rate,1,29,1930,0.6451,0.0204,1,578.0
+HDBSCAN flag rate,1,29,1930,0.7867,0.052,6,243.0
+V3 flag count,1,29,1930,0.7273,0.0275,2,534.0
+Max IF score,1,29,1930,0.7339,0.0262,1,602.0
+Mean of top-5 IF scores,1,29,1930,0.7298,0.0259,1,616.0
+Max HDBSCAN risk,1,29,1930,0.5884,0.0183,0,1529.0
+New / others' PC logons,1,29,1930,0.7068,0.0242,0,648.0
+Max z rule,1,29,1930,0.4921,0.0237,4,1548.0
+Random,2,30,1931,0.5577,0.024,2,738.5
+OR flag rate (app email gate),2,30,1931,0.606,0.0285,3,510.0
+OR flag count,2,30,1931,0.556,0.022,3,803.0
+IF flag rate,2,30,1931,0.4957,0.0186,3,1931.0
+HDBSCAN flag rate,2,30,1931,0.6272,0.0348,4,418.5
+V3 flag count,2,30,1931,0.4381,0.0142,0,1931.0
+Max IF score,2,30,1931,0.43,0.0168,3,1269.0
+Mean of top-5 IF scores,2,30,1931,0.4175,0.0153,2,1250.0
+Max HDBSCAN risk,2,30,1931,0.5025,0.0155,0,1524.0
+New / others' PC logons,2,30,1931,0.4592,0.0152,2,1931.0
+Max z rule,2,30,1931,0.2877,0.0114,1,1574.5
+Random,3,10,1911,0.5491,0.0145,2,923.0
+OR flag rate (app email gate),3,10,1911,0.9852,0.1571,10,30.5
+OR flag count,3,10,1911,0.9709,0.0837,10,66.0
+IF flag rate,3,10,1911,0.9892,0.2754,10,24.0
+HDBSCAN flag rate,3,10,1911,0.791,0.0161,2,493.5
+V3 flag count,3,10,1911,0.7806,0.0127,0,441.5
+Max IF score,3,10,1911,0.9805,0.1256,10,47.5
+Mean of top-5 IF scores,3,10,1911,0.9786,0.1193,10,48.5
+Max HDBSCAN risk,3,10,1911,0.6052,0.0066,0,1511.0
+New / others' PC logons,3,10,1911,0.9675,0.0794,10,67.0
+Max z rule,3,10,1911,0.8247,0.0151,0,340.0
+Random,4,30,1931,0.5039,0.0174,1,865.0
+OR flag rate (app email gate),4,30,1931,0.6358,0.0198,0,799.0
+OR flag count,4,30,1931,0.6327,0.0198,0,821.0
+IF flag rate,4,30,1931,0.7755,0.0326,1,509.0
+HDBSCAN flag rate,4,30,1931,0.6442,0.0204,0,735.5
+V3 flag count,4,30,1931,0.8163,0.0539,4,424.0
+Max IF score,4,30,1931,0.8161,0.0386,2,395.5
+Mean of top-5 IF scores,4,30,1931,0.8012,0.0361,2,460.0
+Max HDBSCAN risk,4,30,1931,0.6052,0.0196,0,1531.0
+New / others' PC logons,4,30,1931,0.7862,0.0346,1,455.5
+Max z rule,4,30,1931,0.9073,0.0861,9,142.0

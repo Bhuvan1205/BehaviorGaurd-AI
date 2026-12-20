@@ -1,0 +1,13 @@
+method,type,flagged_injected_rows,top1_correct,top3_correct
+IF score-drop attribution,login_burst,2927,0.9358,0.9962
+IF score-drop attribution,slow_drift,840,0.925,0.9786
+IF score-drop attribution,device_explosion,4000,0.9885,0.999
+IF score-drop attribution,off_hours,885,0.9785,0.9898
+IF score-drop attribution,after_hours_multiday,499,1.0,1.0
+IF score-drop attribution,combined,2000,1.0,1.0
+Largest robust deviation from peer median,login_burst,2927,0.96,0.9898
+Largest robust deviation from peer median,slow_drift,840,0.9667,0.9774
+Largest robust deviation from peer median,device_explosion,4000,0.9702,1.0
+Largest robust deviation from peer median,off_hours,885,0.9412,0.9412
+Largest robust deviation from peer median,after_hours_multiday,499,1.0,1.0
+Largest robust deviation from peer median,combined,2000,1.0,1.0

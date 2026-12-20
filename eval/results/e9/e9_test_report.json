@@ -1,0 +1,1524 @@
+{
+ "val": {
+  "final_E9": {
+   "roc_auc": 0.9173071265405104,
+   "pr_auc": 0.02968741903296283,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.2011173184357542,
+   "flag_rate@1%": 0.0096114172953687,
+   "precision@1%": 0.018664454583160513,
+   "alerts_per_day_per_1000_users@1%": 18.65377176015474,
+   "insiders_with_a_flagged_malicious_window@1%": "36/48",
+   "malicious_userday_recall@1%": 0.24772036474164133,
+   "users_ever_flagged@1%": "419/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.866,
+    "2": 0.033,
+    "3": 0.722,
+    "4": 0.388
+   },
+   "recall@2%": 0.2871508379888268,
+   "flag_rate@2%": 0.01868067252015667,
+   "precision@2%": 0.01371105420401195,
+   "alerts_per_day_per_1000_users@2%": 36.255319148936174,
+   "insiders_with_a_flagged_malicious_window@2%": "40/48",
+   "malicious_userday_recall@2%": 0.36322188449848025,
+   "users_ever_flagged@2%": "460/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.91,
+    "2": 0.069,
+    "3": 0.778,
+    "4": 0.612
+   },
+   "recall@5%": 0.46368715083798884,
+   "flag_rate@5%": 0.045371191660271676,
+   "precision@5%": 0.009115870400878637,
+   "alerts_per_day_per_1000_users@5%": 88.05609284332688,
+   "insiders_with_a_flagged_malicious_window@5%": "48/48",
+   "malicious_userday_recall@5%": 0.6337386018237082,
+   "users_ever_flagged@5%": "512/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.94,
+    "2": 0.235,
+    "3": 0.889,
+    "4": 0.862
+   },
+   "recall@10%": 0.659217877094972,
+   "flag_rate@10%": 0.09151376832537697,
+   "precision@10%": 0.006425335424289946,
+   "alerts_per_day_per_1000_users@10%": 177.6092843326886,
+   "insiders_with_a_flagged_malicious_window@10%": "48/48",
+   "malicious_userday_recall@10%": 0.9148936170212766,
+   "users_ever_flagged@10%": "924/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.955,
+    "2": 0.522,
+    "3": 0.944,
+    "4": 0.892
+   },
+   "insiders_in_top5%_users": "20/49",
+   "insiders_in_top10%_users": "26/49"
+  },
+  "unsupervised_IF_V3_E9": {
+   "roc_auc": 0.8254531084608706,
+   "pr_auc": 0.015301712122291353,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.19329608938547485,
+   "flag_rate@1%": 0.01188371420883206,
+   "precision@1%": 0.014508554176450856,
+   "alerts_per_day_per_1000_users@1%": 23.06382978723404,
+   "insiders_with_a_flagged_malicious_window@1%": "37/48",
+   "malicious_userday_recall@1%": 0.29635258358662614,
+   "users_ever_flagged@1%": "374/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.642,
+    "2": 0.016,
+    "3": 0.278,
+    "4": 0.5
+   },
+   "recall@2%": 0.264804469273743,
+   "flag_rate@2%": 0.023191381217672093,
+   "precision@2%": 0.010184787279759347,
+   "alerts_per_day_per_1000_users@2%": 45.009671179883945,
+   "insiders_with_a_flagged_malicious_window@2%": "42/48",
+   "malicious_userday_recall@2%": 0.4194528875379939,
+   "users_ever_flagged@2%": "395/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.672,
+    "2": 0.033,
+    "3": 0.5,
+    "4": 0.707
+   },
+   "recall@5%": 0.3452513966480447,
+   "flag_rate@5%": 0.05087752518960723,
+   "precision@5%": 0.006052889324191969,
+   "alerts_per_day_per_1000_users@5%": 98.74274661508704,
+   "insiders_with_a_flagged_malicious_window@5%": "47/48",
+   "malicious_userday_recall@5%": 0.6155015197568389,
+   "users_ever_flagged@5%": "597/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.821,
+    "2": 0.083,
+    "3": 0.833,
+    "4": 0.823
+   },
+   "recall@10%": 0.42793296089385474,
+   "flag_rate@10%": 0.09446775431287933,
+   "precision@10%": 0.004040595856015529,
+   "alerts_per_day_per_1000_users@10%": 183.34235976789168,
+   "insiders_with_a_flagged_malicious_window@10%": "48/48",
+   "malicious_userday_recall@10%": 0.8556231003039514,
+   "users_ever_flagged@10%": "976/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.94,
+    "2": 0.168,
+    "3": 0.833,
+    "4": 0.897
+   },
+   "insiders_in_top5%_users": "15/49",
+   "insiders_in_top10%_users": "21/49"
+  },
+  "IF_ext": {
+   "roc_auc": 0.8389889393560831,
+   "pr_auc": 0.004423882881361871,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.11955307262569832,
+   "flag_rate@1%": 0.008543039097459612,
+   "precision@1%": 0.012482501166588894,
+   "alerts_per_day_per_1000_users@1%": 16.58027079303675,
+   "insiders_with_a_flagged_malicious_window@1%": "34/48",
+   "malicious_userday_recall@1%": 0.2006079027355623,
+   "users_ever_flagged@1%": "331/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.418,
+    "2": 0.002,
+    "3": 0.444,
+    "4": 0.302
+   },
+   "recall@2%": 0.14748603351955308,
+   "flag_rate@2%": 0.019827783812874356,
+   "precision@2%": 0.00663483287258105,
+   "alerts_per_day_per_1000_users@2%": 38.481624758220505,
+   "insiders_with_a_flagged_malicious_window@2%": "39/48",
+   "malicious_userday_recall@2%": 0.256838905775076,
+   "users_ever_flagged@2%": "379/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.522,
+    "2": 0.014,
+    "3": 0.5,
+    "4": 0.345
+   },
+   "recall@5%": 0.24916201117318434,
+   "flag_rate@5%": 0.04877166405884053,
+   "precision@5%": 0.004556879252917016,
+   "alerts_per_day_per_1000_users@5%": 94.65570599613153,
+   "insiders_with_a_flagged_malicious_window@5%": "47/48",
+   "malicious_userday_recall@5%": 0.49848024316109424,
+   "users_ever_flagged@5%": "406/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.687,
+    "2": 0.085,
+    "3": 0.722,
+    "4": 0.496
+   },
+   "recall@10%": 0.3776536312849162,
+   "flag_rate@10%": 0.09437108203191182,
+   "precision@10%": 0.0035695050215965615,
+   "alerts_per_day_per_1000_users@10%": 183.15473887814312,
+   "insiders_with_a_flagged_malicious_window@10%": "48/48",
+   "malicious_userday_recall@10%": 0.8267477203647416,
+   "users_ever_flagged@10%": "434/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.806,
+    "2": 0.161,
+    "3": 0.889,
+    "4": 0.754
+   },
+   "insiders_in_top5%_users": "12/49",
+   "insiders_in_top10%_users": "21/49"
+  },
+  "V3_ext": {
+   "roc_auc": 0.8001242152226842,
+   "pr_auc": 0.029083362816267305,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.2324022346368715,
+   "flag_rate@1%": 0.014352345548590278,
+   "precision@1%": 0.014443441427678633,
+   "alerts_per_day_per_1000_users@1%": 27.854932301740813,
+   "insiders_with_a_flagged_malicious_window@1%": "34/48",
+   "malicious_userday_recall@1%": 0.3069908814589666,
+   "users_ever_flagged@1%": "588/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.776,
+    "2": 0.012,
+    "3": 0.167,
+    "4": 0.629
+   },
+   "recall@2%": 0.29608938547486036,
+   "flag_rate@2%": 0.02543676935189707,
+   "precision@2%": 0.010382791991537046,
+   "alerts_per_day_per_1000_users@2%": 49.36750483558994,
+   "insiders_with_a_flagged_malicious_window@2%": "38/48",
+   "malicious_userday_recall@2%": 0.4072948328267477,
+   "users_ever_flagged@2%": "645/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.836,
+    "2": 0.024,
+    "3": 0.389,
+    "4": 0.81
+   },
+   "recall@5%": 0.3474860335195531,
+   "flag_rate@5%": 0.05318071736812206,
+   "precision@5%": 0.005828226607447386,
+   "alerts_per_day_per_1000_users@5%": 103.2127659574468,
+   "insiders_with_a_flagged_malicious_window@5%": "44/48",
+   "malicious_userday_recall@5%": 0.5866261398176292,
+   "users_ever_flagged@5%": "976/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.896,
+    "2": 0.047,
+    "3": 0.5,
+    "4": 0.927
+   },
+   "recall@10%": 0.4145251396648045,
+   "flag_rate@10%": 0.09992625001245777,
+   "precision@10%": 0.003700194484615768,
+   "alerts_per_day_per_1000_users@10%": 193.93617021276594,
+   "insiders_with_a_flagged_malicious_window@10%": "48/48",
+   "malicious_userday_recall@10%": 0.756838905775076,
+   "users_ever_flagged@10%": "1000/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.955,
+    "2": 0.123,
+    "3": 0.833,
+    "4": 0.953
+   },
+   "insiders_in_top5%_users": "16/49",
+   "insiders_in_top10%_users": "20/49"
+  },
+  "IF_app": {
+   "roc_auc": 0.7368125493374478,
+   "pr_auc": 0.0024662305555759757,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.10391061452513967,
+   "flag_rate@1%": 0.012555437068338332,
+   "precision@1%": 0.0073821241466899504,
+   "alerts_per_day_per_1000_users@1%": 24.36750483558994,
+   "insiders_with_a_flagged_malicious_window@1%": "29/48",
+   "malicious_userday_recall@1%": 0.20212765957446807,
+   "users_ever_flagged@1%": "331/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.194,
+    "2": 0.009,
+    "3": 0.278,
+    "4": 0.302
+   },
+   "recall@2%": 0.11843575418994413,
+   "flag_rate@2%": 0.024509911400352805,
+   "precision@2%": 0.004310169560444029,
+   "alerts_per_day_per_1000_users@2%": 47.56866537717602,
+   "insiders_with_a_flagged_malicious_window@2%": "31/48",
+   "malicious_userday_recall@2%": 0.3556231003039514,
+   "users_ever_flagged@2%": "356/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.209,
+    "2": 0.019,
+    "3": 0.389,
+    "4": 0.319
+   },
+   "recall@5%": 0.18100558659217877,
+   "flag_rate@5%": 0.053687997687838225,
+   "precision@5%": 0.0030072396510116947,
+   "alerts_per_day_per_1000_users@5%": 104.1972920696325,
+   "insiders_with_a_flagged_malicious_window@5%": "44/48",
+   "malicious_userday_recall@5%": 0.6352583586626139,
+   "users_ever_flagged@5%": "431/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.552,
+    "2": 0.048,
+    "3": 0.556,
+    "4": 0.375
+   },
+   "recall@10%": 0.26145251396648045,
+   "flag_rate@10%": 0.11102562313756366,
+   "precision@10%": 0.002100500888673453,
+   "alerts_per_day_per_1000_users@10%": 215.47775628626692,
+   "insiders_with_a_flagged_malicious_window@10%": "48/48",
+   "malicious_userday_recall@10%": 0.8389057750759878,
+   "users_ever_flagged@10%": "896/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.701,
+    "2": 0.119,
+    "3": 0.778,
+    "4": 0.448
+   },
+   "insiders_in_top5%_users": "7/49",
+   "insiders_in_top10%_users": "9/49"
+  },
+  "V3_app": {
+   "roc_auc": 0.7605744271394825,
+   "pr_auc": 0.014879960908058406,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.22346368715083798,
+   "flag_rate@1%": 0.013998544932678221,
+   "precision@1%": 0.014238929232521715,
+   "alerts_per_day_per_1000_users@1%": 27.168278529980658,
+   "insiders_with_a_flagged_malicious_window@1%": "29/48",
+   "malicious_userday_recall@1%": 0.2933130699088146,
+   "users_ever_flagged@1%": "382/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.612,
+    "2": 0.0,
+    "3": 0.111,
+    "4": 0.677
+   },
+   "recall@2%": 0.26033519553072626,
+   "flag_rate@2%": 0.02433849251038978,
+   "precision@2%": 0.00954096883829491,
+   "alerts_per_day_per_1000_users@2%": 47.23597678916828,
+   "insiders_with_a_flagged_malicious_window@2%": "33/48",
+   "malicious_userday_recall@2%": 0.4133738601823708,
+   "users_ever_flagged@2%": "621/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.657,
+    "2": 0.009,
+    "3": 0.222,
+    "4": 0.776
+   },
+   "recall@5%": 0.2994413407821229,
+   "flag_rate@5%": 0.05439958540547544,
+   "precision@5%": 0.004909863696321267,
+   "alerts_per_day_per_1000_users@5%": 105.57833655705996,
+   "insiders_with_a_flagged_malicious_window@5%": "41/48",
+   "malicious_userday_recall@5%": 0.6504559270516718,
+   "users_ever_flagged@5%": "998/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.716,
+    "2": 0.036,
+    "3": 0.333,
+    "4": 0.832
+   },
+   "recall@10%": 0.33631284916201115,
+   "flag_rate@10%": 0.10475189108920759,
+   "precision@10%": 0.0028637483707079454,
+   "alerts_per_day_per_1000_users@10%": 203.3017408123791,
+   "insiders_with_a_flagged_malicious_window@10%": "45/48",
+   "malicious_userday_recall@10%": 0.7948328267477204,
+   "users_ever_flagged@10%": "999/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.806,
+    "2": 0.069,
+    "3": 0.5,
+    "4": 0.853
+   },
+   "insiders_in_top5%_users": "8/49",
+   "insiders_in_top10%_users": "11/49"
+  },
+  "HDB_ext": {
+   "roc_auc": 0.44372719617626655,
+   "pr_auc": 0.0007353896868191624,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.0,
+   "flag_rate@1%": 0.0,
+   "precision@1%": 0.0,
+   "alerts_per_day_per_1000_users@1%": 0.0,
+   "insiders_with_a_flagged_malicious_window@1%": "0/48",
+   "malicious_userday_recall@1%": 0.0,
+   "users_ever_flagged@1%": "0/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@2%": 0.0,
+   "flag_rate@2%": 0.0,
+   "precision@2%": 0.0,
+   "alerts_per_day_per_1000_users@2%": 0.0,
+   "insiders_with_a_flagged_malicious_window@2%": "0/48",
+   "malicious_userday_recall@2%": 0.0,
+   "users_ever_flagged@2%": "0/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@5%": 0.0,
+   "flag_rate@5%": 0.0,
+   "precision@5%": 0.0,
+   "alerts_per_day_per_1000_users@5%": 0.0,
+   "insiders_with_a_flagged_malicious_window@5%": "0/48",
+   "malicious_userday_recall@5%": 0.0,
+   "users_ever_flagged@5%": "0/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@10%": 0.0,
+   "flag_rate@10%": 0.0,
+   "precision@10%": 0.0,
+   "alerts_per_day_per_1000_users@10%": 0.0,
+   "insiders_with_a_flagged_malicious_window@10%": "0/48",
+   "malicious_userday_recall@10%": 0.0,
+   "users_ever_flagged@10%": "0/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "insiders_in_top5%_users": "3/49",
+   "insiders_in_top10%_users": "3/49"
+  },
+  "paper_OR_maxrank": {
+   "roc_auc": 0.46830992372354996,
+   "pr_auc": 0.0008470782799960847,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.0,
+   "flag_rate@1%": 0.0,
+   "precision@1%": 0.0,
+   "alerts_per_day_per_1000_users@1%": 0.0,
+   "insiders_with_a_flagged_malicious_window@1%": "0/48",
+   "malicious_userday_recall@1%": 0.0,
+   "users_ever_flagged@1%": "0/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@2%": 0.0,
+   "flag_rate@2%": 0.0,
+   "precision@2%": 0.0,
+   "alerts_per_day_per_1000_users@2%": 0.0,
+   "insiders_with_a_flagged_malicious_window@2%": "0/48",
+   "malicious_userday_recall@2%": 0.0,
+   "users_ever_flagged@2%": "0/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@5%": 0.0,
+   "flag_rate@5%": 0.0,
+   "precision@5%": 0.0,
+   "alerts_per_day_per_1000_users@5%": 0.0,
+   "insiders_with_a_flagged_malicious_window@5%": "0/48",
+   "malicious_userday_recall@5%": 0.0,
+   "users_ever_flagged@5%": "0/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@10%": 0.0,
+   "flag_rate@10%": 0.0,
+   "precision@10%": 0.0,
+   "alerts_per_day_per_1000_users@10%": 0.0,
+   "insiders_with_a_flagged_malicious_window@10%": "0/48",
+   "malicious_userday_recall@10%": 0.0,
+   "users_ever_flagged@10%": "0/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "insiders_in_top5%_users": "2/49",
+   "insiders_in_top10%_users": "4/49"
+  },
+  "frozen_IF_r62": {
+   "roc_auc": 0.8381777532096525,
+   "pr_auc": 0.0030834336398716184,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.05139664804469274,
+   "flag_rate@1%": 0.011444204147938489,
+   "precision@1%": 0.004005921797439693,
+   "alerts_per_day_per_1000_users@1%": 22.21083172147002,
+   "insiders_with_a_flagged_malicious_window@1%": "25/48",
+   "malicious_userday_recall@1%": 0.12158054711246201,
+   "users_ever_flagged@1%": "285/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.194,
+    "2": 0.028,
+    "3": 0.222,
+    "4": 0.056
+   },
+   "recall@2%": 0.08715083798882682,
+   "flag_rate@2%": 0.02055830733812376,
+   "precision@2%": 0.0037812681791739382,
+   "alerts_per_day_per_1000_users@2%": 39.89941972920696,
+   "insiders_with_a_flagged_malicious_window@2%": "28/48",
+   "malicious_userday_recall@2%": 0.25379939209726443,
+   "users_ever_flagged@2%": "304/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.209,
+    "2": 0.078,
+    "3": 0.222,
+    "4": 0.065
+   },
+   "recall@5%": 0.17206703910614526,
+   "flag_rate@5%": 0.046511326602816455,
+   "precision@5%": 0.0032998350082495873,
+   "alerts_per_day_per_1000_users@5%": 90.2688588007737,
+   "insiders_with_a_flagged_malicious_window@5%": "33/48",
+   "malicious_userday_recall@5%": 0.4939209726443769,
+   "users_ever_flagged@5%": "322/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.209,
+    "2": 0.202,
+    "3": 0.389,
+    "4": 0.069
+   },
+   "recall@10%": 0.34972067039106147,
+   "flag_rate@10%": 0.09240175804024357,
+   "precision@10%": 0.0033759370112711,
+   "alerts_per_day_per_1000_users@10%": 179.33268858800773,
+   "insiders_with_a_flagged_malicious_window@10%": "36/48",
+   "malicious_userday_recall@10%": 0.6732522796352584,
+   "users_ever_flagged@10%": "342/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.209,
+    "2": 0.471,
+    "3": 0.389,
+    "4": 0.086
+   },
+   "insiders_in_top5%_users": "9/49",
+   "insiders_in_top10%_users": "18/49"
+  },
+  "night_rule": {
+   "roc_auc": 0.3571114850570731,
+   "pr_auc": 0.0008290672890661119,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.02569832402234637,
+   "flag_rate@1%": 0.008685555965277708,
+   "precision@1%": 0.00263912794033276,
+   "alerts_per_day_per_1000_users@1%": 16.8568665377176,
+   "insiders_with_a_flagged_malicious_window@1%": "12/48",
+   "malicious_userday_recall@1%": 0.06534954407294832,
+   "users_ever_flagged@1%": "151/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.328,
+    "2": 0.002,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@2%": 0.03910614525139665,
+   "flag_rate@2%": 0.01763322337276632,
+   "precision@2%": 0.0019781834623862544,
+   "alerts_per_day_per_1000_users@2%": 34.22243713733076,
+   "insiders_with_a_flagged_malicious_window@2%": "13/48",
+   "malicious_userday_recall@2%": 0.11094224924012158,
+   "users_ever_flagged@2%": "153/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.507,
+    "2": 0.002,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@5%": 0.08603351955307263,
+   "flag_rate@5%": 0.06707063056239349,
+   "precision@5%": 0.0011441647597254005,
+   "alerts_per_day_per_1000_users@5%": 130.17021276595744,
+   "insiders_with_a_flagged_malicious_window@5%": "24/48",
+   "malicious_userday_recall@5%": 0.22036474164133737,
+   "users_ever_flagged@5%": "942/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.881,
+    "2": 0.007,
+    "3": 0.556,
+    "4": 0.017
+   },
+   "recall@10%": 0.10614525139664804,
+   "flag_rate@10%": 0.11809764896999173,
+   "precision@10%": 0.0008017012945366166,
+   "alerts_per_day_per_1000_users@10%": 229.20309477756285,
+   "insiders_with_a_flagged_malicious_window@10%": "29/48",
+   "malicious_userday_recall@10%": 0.3191489361702128,
+   "users_ever_flagged@10%": "973/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.91,
+    "2": 0.014,
+    "3": 0.556,
+    "4": 0.069
+   },
+   "insiders_in_top5%_users": "8/49",
+   "insiders_in_top10%_users": "9/49"
+  },
+  "random": {
+   "roc_auc": 0.5052799143232607,
+   "pr_auc": 0.0009061360182698252,
+   "prevalence": 0.0008919762006796958,
+   "recall@1%": 0.00782122905027933,
+   "flag_rate@1%": 0.00999212669051914,
+   "precision@1%": 0.0006981847197287054,
+   "alerts_per_day_per_1000_users@1%": 19.392649903288202,
+   "insiders_with_a_flagged_malicious_window@1%": "7/48",
+   "malicious_userday_recall@1%": 0.0547112462006079,
+   "users_ever_flagged@1%": "991/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.015,
+    "2": 0.009,
+    "3": 0.0,
+    "4": 0.004
+   },
+   "recall@2%": 0.01899441340782123,
+   "flag_rate@2%": 0.019983256759585007,
+   "precision@2%": 0.00084783801306668,
+   "alerts_per_day_per_1000_users@2%": 38.783365570599614,
+   "insiders_with_a_flagged_malicious_window@2%": "12/48",
+   "malicious_userday_recall@2%": 0.0911854103343465,
+   "users_ever_flagged@2%": "998/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.015,
+    "2": 0.024,
+    "3": 0.0,
+    "4": 0.009
+   },
+   "recall@5%": 0.05251396648044693,
+   "flag_rate@5%": 0.04996661318131534,
+   "precision@5%": 0.0009374501356310834,
+   "alerts_per_day_per_1000_users@5%": 96.97485493230174,
+   "insiders_with_a_flagged_malicious_window@5%": "25/48",
+   "malicious_userday_recall@5%": 0.25987841945288753,
+   "users_ever_flagged@5%": "1000/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.045,
+    "2": 0.054,
+    "3": 0.056,
+    "4": 0.052
+   },
+   "recall@10%": 0.10279329608938548,
+   "flag_rate@10%": 0.10000099662145327,
+   "precision@10%": 0.0009168825991628463,
+   "alerts_per_day_per_1000_users@10%": 194.08123791102514,
+   "insiders_with_a_flagged_malicious_window@10%": "33/48",
+   "malicious_userday_recall@10%": 0.4574468085106383,
+   "users_ever_flagged@10%": "1000/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.104,
+    "2": 0.1,
+    "3": 0.056,
+    "4": 0.112
+   },
+   "insiders_in_top5%_users": "2/49",
+   "insiders_in_top10%_users": "6/49"
+  }
+ },
+ "test": {
+  "final_E9": {
+   "roc_auc": 0.9325096189171032,
+   "pr_auc": 0.04163466993101171,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.28963795255930086,
+   "flag_rate@1%": 0.012084335672481138,
+   "precision@1%": 0.01895115177258618,
+   "alerts_per_day_per_1000_users@1%": 23.678916827852998,
+   "insiders_with_a_flagged_malicious_window@1%": "41/49",
+   "malicious_userday_recall@1%": 0.25115562403698,
+   "users_ever_flagged@1%": "417/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.891,
+    "2": 0.188,
+    "3": 0.5,
+    "4": 0.245
+   },
+   "recall@2%": 0.41448189762796506,
+   "flag_rate@2%": 0.02373038960680008,
+   "precision@2%": 0.013810316139767055,
+   "alerts_per_day_per_1000_users@2%": 46.499032882011605,
+   "insiders_with_a_flagged_malicious_window@2%": "48/49",
+   "malicious_userday_recall@2%": 0.3929121725731895,
+   "users_ever_flagged@2%": "467/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.902,
+    "2": 0.282,
+    "3": 0.562,
+    "4": 0.5
+   },
+   "recall@5%": 0.6154806491885143,
+   "flag_rate@5%": 0.05524916415526624,
+   "precision@5%": 0.008808290155440414,
+   "alerts_per_day_per_1000_users@5%": 108.25918762088975,
+   "insiders_with_a_flagged_malicious_window@5%": "49/49",
+   "malicious_userday_recall@5%": 0.6779661016949152,
+   "users_ever_flagged@5%": "530/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.935,
+    "2": 0.476,
+    "3": 0.625,
+    "4": 0.804
+   },
+   "recall@10%": 0.7752808988764045,
+   "flag_rate@10%": 0.10760803792913853,
+   "precision@10%": 0.00569662055553517,
+   "alerts_per_day_per_1000_users@10%": 210.8549323017408,
+   "insiders_with_a_flagged_malicious_window@10%": "49/49",
+   "malicious_userday_recall@10%": 0.8567026194144838,
+   "users_ever_flagged@10%": "941/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.967,
+    "2": 0.701,
+    "3": 0.938,
+    "4": 0.853
+   },
+   "insiders_in_top5%_users": "20/50",
+   "insiders_in_top10%_users": "20/50",
+   "roc_auc_ci95": [
+    0.911,
+    0.953
+   ],
+   "recall@1%_ci95": [
+    0.201,
+    0.391
+   ],
+   "recall@2%_ci95": [
+    0.307,
+    0.536
+   ],
+   "recall@5%_ci95": [
+    0.503,
+    0.737
+   ],
+   "recall@10%_ci95": [
+    0.681,
+    0.868
+   ]
+  },
+  "unsupervised_IF_V3_E9": {
+   "roc_auc": 0.8543331927749607,
+   "pr_auc": 0.016309408989647313,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.22596754057428214,
+   "flag_rate@1%": 0.01442183827601286,
+   "precision@1%": 0.012388774811772758,
+   "alerts_per_day_per_1000_users@1%": 28.259187620889747,
+   "insiders_with_a_flagged_malicious_window@1%": "41/49",
+   "malicious_userday_recall@1%": 0.29121725731895226,
+   "users_ever_flagged@1%": "372/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.641,
+    "2": 0.067,
+    "3": 0.312,
+    "4": 0.412
+   },
+   "recall@2%": 0.33957553058676654,
+   "flag_rate@2%": 0.027430119234349442,
+   "precision@2%": 0.009788397869583992,
+   "alerts_per_day_per_1000_users@2%": 53.74854932301741,
+   "insiders_with_a_flagged_malicious_window@2%": "43/49",
+   "malicious_userday_recall@2%": 0.43297380585516176,
+   "users_ever_flagged@2%": "392/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.707,
+    "2": 0.123,
+    "3": 0.375,
+    "4": 0.691
+   },
+   "recall@5%": 0.418227215980025,
+   "flag_rate@5%": 0.06122914336649731,
+   "precision@5%": 0.005400786741471594,
+   "alerts_per_day_per_1000_users@5%": 119.97678916827853,
+   "insiders_with_a_flagged_malicious_window@5%": "48/49",
+   "malicious_userday_recall@5%": 0.6579352850539292,
+   "users_ever_flagged@5%": "619/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.761,
+    "2": 0.196,
+    "3": 0.75,
+    "4": 0.77
+   },
+   "recall@10%": 0.5405742821473158,
+   "flag_rate@10%": 0.10742147205411003,
+   "precision@10%": 0.003978938275915937,
+   "alerts_per_day_per_1000_users@10%": 210.48936170212767,
+   "insiders_with_a_flagged_malicious_window@10%": "49/49",
+   "malicious_userday_recall@10%": 0.802773497688752,
+   "users_ever_flagged@10%": "983/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.957,
+    "2": 0.325,
+    "3": 0.812,
+    "4": 0.848
+   },
+   "insiders_in_top5%_users": "16/50",
+   "insiders_in_top10%_users": "18/50",
+   "roc_auc_ci95": [
+    0.813,
+    0.895
+   ],
+   "recall@1%_ci95": [
+    0.154,
+    0.308
+   ],
+   "recall@2%_ci95": [
+    0.226,
+    0.467
+   ],
+   "recall@5%_ci95": [
+    0.305,
+    0.565
+   ],
+   "recall@10%_ci95": [
+    0.426,
+    0.687
+   ]
+  },
+  "IF_ext": {
+   "roc_auc": 0.8596065305862413,
+   "pr_auc": 0.003585892104167086,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.10861423220973783,
+   "flag_rate@1%": 0.015907455429017607,
+   "precision@1%": 0.005398696866273658,
+   "alerts_per_day_per_1000_users@1%": 31.170212765957448,
+   "insiders_with_a_flagged_malicious_window@1%": "37/49",
+   "malicious_userday_recall@1%": 0.16486902927580893,
+   "users_ever_flagged@1%": "324/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.391,
+    "2": 0.01,
+    "3": 0.312,
+    "4": 0.201
+   },
+   "recall@2%": 0.14606741573033707,
+   "flag_rate@2%": 0.03120980566548245,
+   "precision@2%": 0.003700540848277825,
+   "alerts_per_day_per_1000_users@2%": 61.154738878143135,
+   "insiders_with_a_flagged_malicious_window@2%": "41/49",
+   "malicious_userday_recall@2%": 0.23266563944530047,
+   "users_ever_flagged@2%": "374/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.489,
+    "2": 0.039,
+    "3": 0.375,
+    "4": 0.23
+   },
+   "recall@5%": 0.3283395755305868,
+   "flag_rate@5%": 0.06374531487680236,
+   "precision@5%": 0.004072657447698097,
+   "alerts_per_day_per_1000_users@5%": 124.90715667311412,
+   "insiders_with_a_flagged_malicious_window@5%": "49/49",
+   "malicious_userday_recall@5%": 0.46841294298921415,
+   "users_ever_flagged@5%": "395/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.663,
+    "2": 0.176,
+    "3": 0.625,
+    "4": 0.52
+   },
+   "recall@10%": 0.4993757802746567,
+   "flag_rate@10%": 0.11166411824920265,
+   "precision@10%": 0.0035360366333395212,
+   "alerts_per_day_per_1000_users@10%": 218.80270793036752,
+   "insiders_with_a_flagged_malicious_window@10%": "49/49",
+   "malicious_userday_recall@10%": 0.7580893682588598,
+   "users_ever_flagged@10%": "433/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.837,
+    "2": 0.303,
+    "3": 0.812,
+    "4": 0.794
+   },
+   "insiders_in_top5%_users": "6/50",
+   "insiders_in_top10%_users": "19/50",
+   "roc_auc_ci95": [
+    0.832,
+    0.887
+   ],
+   "recall@1%_ci95": [
+    0.075,
+    0.151
+   ],
+   "recall@2%_ci95": [
+    0.102,
+    0.202
+   ],
+   "recall@5%_ci95": [
+    0.239,
+    0.442
+   ],
+   "recall@10%_ci95": [
+    0.391,
+    0.628
+   ]
+  },
+  "V3_ext": {
+   "roc_auc": 0.8314483512804814,
+   "pr_auc": 0.02561037321937987,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.26217228464419473,
+   "flag_rate@1%": 0.014157289839464507,
+   "precision@1%": 0.014642309301352671,
+   "alerts_per_day_per_1000_users@1%": 27.740812379110253,
+   "insiders_with_a_flagged_malicious_window@1%": "37/49",
+   "malicious_userday_recall@1%": 0.32819722650231126,
+   "users_ever_flagged@1%": "587/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.739,
+    "2": 0.055,
+    "3": 0.062,
+    "4": 0.559
+   },
+   "recall@2%": 0.31585518102372034,
+   "flag_rate@2%": 0.026250509601232718,
+   "precision@2%": 0.00951378182228406,
+   "alerts_per_day_per_1000_users@2%": 51.437137330754354,
+   "insiders_with_a_flagged_malicious_window@2%": "41/49",
+   "malicious_userday_recall@2%": 0.4283513097072419,
+   "users_ever_flagged@2%": "637/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.772,
+    "2": 0.076,
+    "3": 0.375,
+    "4": 0.681
+   },
+   "recall@5%": 0.42446941323345816,
+   "flag_rate@5%": 0.05840005448908096,
+   "precision@5%": 0.005746932152395119,
+   "alerts_per_day_per_1000_users@5%": 114.43326885880077,
+   "insiders_with_a_flagged_malicious_window@5%": "48/49",
+   "malicious_userday_recall@5%": 0.6286594761171033,
+   "users_ever_flagged@5%": "984/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.826,
+    "2": 0.17,
+    "3": 0.5,
+    "4": 0.848
+   },
+   "recall@10%": 0.4893882646691635,
+   "flag_rate@10%": 0.11184673564010357,
+   "precision@10%": 0.0034596579174977493,
+   "alerts_per_day_per_1000_users@10%": 219.1605415860735,
+   "insiders_with_a_flagged_malicious_window@10%": "48/49",
+   "malicious_userday_recall@10%": 0.7688751926040062,
+   "users_ever_flagged@10%": "1000/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.924,
+    "2": 0.245,
+    "3": 0.75,
+    "4": 0.858
+   },
+   "insiders_in_top5%_users": "15/50",
+   "insiders_in_top10%_users": "18/50",
+   "roc_auc_ci95": [
+    0.786,
+    0.88
+   ],
+   "recall@1%_ci95": [
+    0.179,
+    0.362
+   ],
+   "recall@2%_ci95": [
+    0.214,
+    0.429
+   ],
+   "recall@5%_ci95": [
+    0.298,
+    0.581
+   ],
+   "recall@10%_ci95": [
+    0.362,
+    0.645
+   ]
+  },
+  "IF_app": {
+   "roc_auc": 0.7329431312240194,
+   "pr_auc": 0.00177178032347424,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.07740324594257178,
+   "flag_rate@1%": 0.01686891131408513,
+   "precision@1%": 0.003628064837029668,
+   "alerts_per_day_per_1000_users@1%": 33.0541586073501,
+   "insiders_with_a_flagged_malicious_window@1%": "28/49",
+   "malicious_userday_recall@1%": 0.14637904468412943,
+   "users_ever_flagged@1%": "339/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.174,
+    "2": 0.002,
+    "3": 0.25,
+    "4": 0.201
+   },
+   "recall@2%": 0.09612983770287141,
+   "flag_rate@2%": 0.031214741270641933,
+   "precision@2%": 0.0024350135981278855,
+   "alerts_per_day_per_1000_users@2%": 61.16441005802708,
+   "insiders_with_a_flagged_malicious_window@2%": "35/49",
+   "malicious_userday_recall@2%": 0.2711864406779661,
+   "users_ever_flagged@2%": "360/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.228,
+    "2": 0.01,
+    "3": 0.312,
+    "4": 0.225
+   },
+   "recall@5%": 0.17103620474406991,
+   "flag_rate@5%": 0.06657637799628251,
+   "precision@5%": 0.002031284750537475,
+   "alerts_per_day_per_1000_users@5%": 130.45454545454547,
+   "insiders_with_a_flagged_malicious_window@5%": "46/49",
+   "malicious_userday_recall@5%": 0.6024653312788906,
+   "users_ever_flagged@5%": "429/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.554,
+    "2": 0.045,
+    "3": 0.438,
+    "4": 0.279
+   },
+   "recall@10%": 0.27091136079900124,
+   "flag_rate@10%": 0.13280430226830542,
+   "precision@10%": 0.0016129391914491925,
+   "alerts_per_day_per_1000_users@10%": 260.22630560928434,
+   "insiders_with_a_flagged_malicious_window@10%": "48/49",
+   "malicious_userday_recall@10%": 0.785824345146379,
+   "users_ever_flagged@10%": "888/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.793,
+    "2": 0.115,
+    "3": 0.75,
+    "4": 0.373
+   },
+   "insiders_in_top5%_users": "6/50",
+   "insiders_in_top10%_users": "8/50",
+   "roc_auc_ci95": [
+    0.701,
+    0.769
+   ],
+   "recall@1%_ci95": [
+    0.05,
+    0.114
+   ],
+   "recall@2%_ci95": [
+    0.064,
+    0.134
+   ],
+   "recall@5%_ci95": [
+    0.126,
+    0.228
+   ],
+   "recall@10%_ci95": [
+    0.217,
+    0.344
+   ]
+  },
+  "V3_app": {
+   "roc_auc": 0.7583204146935479,
+   "pr_auc": 0.0070794088977878915,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.20224719101123595,
+   "flag_rate@1%": 0.012994461263890027,
+   "precision@1%": 0.012306289881494986,
+   "alerts_per_day_per_1000_users@1%": 25.46228239845261,
+   "insiders_with_a_flagged_malicious_window@1%": "35/49",
+   "malicious_userday_recall@1%": 0.30970724191063176,
+   "users_ever_flagged@1%": "379/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.598,
+    "2": 0.016,
+    "3": 0.062,
+    "4": 0.48
+   },
+   "recall@2%": 0.24344569288389514,
+   "flag_rate@2%": 0.024163735739802794,
+   "precision@2%": 0.007966011683483803,
+   "alerts_per_day_per_1000_users@2%": 47.34816247582205,
+   "insiders_with_a_flagged_malicious_window@2%": "40/49",
+   "malicious_userday_recall@2%": 0.4637904468412943,
+   "users_ever_flagged@2%": "619/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.598,
+    "2": 0.037,
+    "3": 0.125,
+    "4": 0.588
+   },
+   "recall@5%": 0.317103620474407,
+   "flag_rate@5%": 0.05666469571500631,
+   "precision@5%": 0.004424778761061947,
+   "alerts_per_day_per_1000_users@5%": 111.03288201160541,
+   "insiders_with_a_flagged_malicious_window@5%": "46/49",
+   "malicious_userday_recall@5%": 0.6024653312788906,
+   "users_ever_flagged@5%": "996/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.641,
+    "2": 0.078,
+    "3": 0.375,
+    "4": 0.74
+   },
+   "recall@10%": 0.3533083645443196,
+   "flag_rate@10%": 0.10835331430822065,
+   "precision@10%": 0.0025781883444022336,
+   "alerts_per_day_per_1000_users@10%": 212.31528046421664,
+   "insiders_with_a_flagged_malicious_window@10%": "48/49",
+   "malicious_userday_recall@10%": 0.8443759630200308,
+   "users_ever_flagged@10%": "1000/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.685,
+    "2": 0.11,
+    "3": 0.438,
+    "4": 0.779
+   },
+   "insiders_in_top5%_users": "5/50",
+   "insiders_in_top10%_users": "11/50",
+   "roc_auc_ci95": [
+    0.715,
+    0.806
+   ],
+   "recall@1%_ci95": [
+    0.134,
+    0.292
+   ],
+   "recall@2%_ci95": [
+    0.163,
+    0.348
+   ],
+   "recall@5%_ci95": [
+    0.222,
+    0.437
+   ],
+   "recall@10%_ci95": [
+    0.253,
+    0.47
+   ]
+  },
+  "HDB_ext": {
+   "roc_auc": 0.5177234338601594,
+   "pr_auc": 0.0007962947693591231,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.0,
+   "flag_rate@1%": 0.0,
+   "precision@1%": 0.0,
+   "alerts_per_day_per_1000_users@1%": 0.0,
+   "insiders_with_a_flagged_malicious_window@1%": "0/49",
+   "malicious_userday_recall@1%": 0.0,
+   "users_ever_flagged@1%": "0/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@2%": 0.0,
+   "flag_rate@2%": 0.0,
+   "precision@2%": 0.0,
+   "alerts_per_day_per_1000_users@2%": 0.0,
+   "insiders_with_a_flagged_malicious_window@2%": "0/49",
+   "malicious_userday_recall@2%": 0.0,
+   "users_ever_flagged@2%": "0/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@5%": 0.0,
+   "flag_rate@5%": 0.0,
+   "precision@5%": 0.0,
+   "alerts_per_day_per_1000_users@5%": 0.0,
+   "insiders_with_a_flagged_malicious_window@5%": "0/49",
+   "malicious_userday_recall@5%": 0.0,
+   "users_ever_flagged@5%": "0/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@10%": 0.0,
+   "flag_rate@10%": 0.0,
+   "precision@10%": 0.0,
+   "alerts_per_day_per_1000_users@10%": 0.0,
+   "insiders_with_a_flagged_malicious_window@10%": "0/49",
+   "malicious_userday_recall@10%": 0.0,
+   "users_ever_flagged@10%": "0/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "insiders_in_top5%_users": "1/50",
+   "insiders_in_top10%_users": "6/50",
+   "roc_auc_ci95": [
+    0.471,
+    0.569
+   ],
+   "recall@1%_ci95": [
+    0.0,
+    0.0
+   ],
+   "recall@2%_ci95": [
+    0.0,
+    0.0
+   ],
+   "recall@5%_ci95": [
+    0.0,
+    0.0
+   ],
+   "recall@10%_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "paper_OR_maxrank": {
+   "roc_auc": 0.4831298675471363,
+   "pr_auc": 0.0007847608679585288,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.0,
+   "flag_rate@1%": 0.0,
+   "precision@1%": 0.0,
+   "alerts_per_day_per_1000_users@1%": 0.0,
+   "insiders_with_a_flagged_malicious_window@1%": "0/49",
+   "malicious_userday_recall@1%": 0.0,
+   "users_ever_flagged@1%": "0/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@2%": 0.0,
+   "flag_rate@2%": 0.0,
+   "precision@2%": 0.0,
+   "alerts_per_day_per_1000_users@2%": 0.0,
+   "insiders_with_a_flagged_malicious_window@2%": "0/49",
+   "malicious_userday_recall@2%": 0.0,
+   "users_ever_flagged@2%": "0/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@5%": 0.0,
+   "flag_rate@5%": 0.0,
+   "precision@5%": 0.0,
+   "alerts_per_day_per_1000_users@5%": 0.0,
+   "insiders_with_a_flagged_malicious_window@5%": "0/49",
+   "malicious_userday_recall@5%": 0.0,
+   "users_ever_flagged@5%": "0/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@10%": 0.0,
+   "flag_rate@10%": 0.0,
+   "precision@10%": 0.0,
+   "alerts_per_day_per_1000_users@10%": 0.0,
+   "insiders_with_a_flagged_malicious_window@10%": "0/49",
+   "malicious_userday_recall@10%": 0.0,
+   "users_ever_flagged@10%": "0/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "insiders_in_top5%_users": "8/50",
+   "insiders_in_top10%_users": "10/50",
+   "roc_auc_ci95": [
+    0.429,
+    0.55
+   ],
+   "recall@1%_ci95": [
+    0.0,
+    0.0
+   ],
+   "recall@2%_ci95": [
+    0.0,
+    0.0
+   ],
+   "recall@5%_ci95": [
+    0.0,
+    0.0
+   ],
+   "recall@10%_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "frozen_IF_r62": {
+   "roc_auc": 0.8280589342364095,
+   "pr_auc": 0.0026112287448341394,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.06491885143570537,
+   "flag_rate@1%": 0.01648195986958157,
+   "precision@1%": 0.0031143319159130383,
+   "alerts_per_day_per_1000_users@1%": 32.295938104448744,
+   "insiders_with_a_flagged_malicious_window@1%": "28/49",
+   "malicious_userday_recall@1%": 0.14791987673343607,
+   "users_ever_flagged@1%": "283/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.196,
+    "2": 0.041,
+    "3": 0.125,
+    "4": 0.059
+   },
+   "recall@2%": 0.1111111111111111,
+   "flag_rate@2%": 0.026958275381102754,
+   "precision@2%": 0.0032588795313072136,
+   "alerts_per_day_per_1000_users@2%": 52.823984526112184,
+   "insiders_with_a_flagged_malicious_window@2%": "34/49",
+   "malicious_userday_recall@2%": 0.23728813559322035,
+   "users_ever_flagged@2%": "294/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.196,
+    "2": 0.117,
+    "3": 0.125,
+    "4": 0.059
+   },
+   "recall@5%": 0.2009987515605493,
+   "flag_rate@5%": 0.054681569561925554,
+   "precision@5%": 0.0029063994945392182,
+   "alerts_per_day_per_1000_users@5%": 107.14700193423597,
+   "insiders_with_a_flagged_malicious_window@5%": "37/49",
+   "malicious_userday_recall@5%": 0.46687211093990755,
+   "users_ever_flagged@5%": "315/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.196,
+    "2": 0.252,
+    "3": 0.188,
+    "4": 0.083
+   },
+   "recall@10%": 0.38202247191011235,
+   "flag_rate@10%": 0.10120655803728751,
+   "precision@10%": 0.002984579671696236,
+   "alerts_per_day_per_1000_users@10%": 198.31141199226306,
+   "insiders_with_a_flagged_malicious_window@10%": "40/49",
+   "malicious_userday_recall@10%": 0.6394453004622496,
+   "users_ever_flagged@10%": "328/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.207,
+    "2": 0.532,
+    "3": 0.312,
+    "4": 0.108
+   },
+   "insiders_in_top5%_users": "6/50",
+   "insiders_in_top10%_users": "11/50",
+   "roc_auc_ci95": [
+    0.797,
+    0.855
+   ],
+   "recall@1%_ci95": [
+    0.045,
+    0.091
+   ],
+   "recall@2%_ci95": [
+    0.084,
+    0.139
+   ],
+   "recall@5%_ci95": [
+    0.151,
+    0.254
+   ],
+   "recall@10%_ci95": [
+    0.3,
+    0.45
+   ]
+  },
+  "night_rule": {
+   "roc_auc": 0.33566688277920365,
+   "pr_auc": 0.0007492485737097146,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.03495630461922597,
+   "flag_rate@1%": 0.012617381029705433,
+   "precision@1%": 0.002190580503833516,
+   "alerts_per_day_per_1000_users@1%": 24.72340425531915,
+   "insiders_with_a_flagged_malicious_window@1%": "13/49",
+   "malicious_userday_recall@1%": 0.0662557781201849,
+   "users_ever_flagged@1%": "174/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.304,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@2%": 0.07116104868913857,
+   "flag_rate@2%": 0.02538381733522729,
+   "precision@2%": 0.002216605094302936,
+   "alerts_per_day_per_1000_users@2%": 49.73887814313346,
+   "insiders_with_a_flagged_malicious_window@2%": "15/49",
+   "malicious_userday_recall@2%": 0.11710323574730354,
+   "users_ever_flagged@2%": "175/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.62,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@5%": 0.11735330836454431,
+   "flag_rate@5%": 0.07716621242647183,
+   "precision@5%": 0.001202461207833907,
+   "alerts_per_day_per_1000_users@5%": 151.20502901353964,
+   "insiders_with_a_flagged_malicious_window@5%": "22/49",
+   "malicious_userday_recall@5%": 0.19722650231124808,
+   "users_ever_flagged@5%": "938/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.88,
+    "2": 0.002,
+    "3": 0.375,
+    "4": 0.029
+   },
+   "recall@10%": 0.13607990012484394,
+   "flag_rate@10%": 0.1330352885897693,
+   "precision@10%": 0.0008087793368009438,
+   "alerts_per_day_per_1000_users@10%": 260.678916827853,
+   "insiders_with_a_flagged_malicious_window@10%": "25/49",
+   "malicious_userday_recall@10%": 0.28659476117103233,
+   "users_ever_flagged@10%": "971/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.902,
+    "2": 0.004,
+    "3": 0.438,
+    "4": 0.083
+   },
+   "insiders_in_top5%_users": "6/50",
+   "insiders_in_top10%_users": "11/50",
+   "roc_auc_ci95": [
+    0.287,
+    0.411
+   ],
+   "recall@1%_ci95": [
+    0.017,
+    0.061
+   ],
+   "recall@2%_ci95": [
+    0.038,
+    0.118
+   ],
+   "recall@5%_ci95": [
+    0.072,
+    0.199
+   ],
+   "recall@10%_ci95": [
+    0.085,
+    0.218
+   ]
+  },
+  "random": {
+   "roc_auc": 0.497784808878415,
+   "pr_auc": 0.0007576877828987139,
+   "prevalence": 0.0007906839465493704,
+   "recall@1%": 0.0012484394506866417,
+   "flag_rate@1%": 0.00998966484279604,
+   "precision@1%": 9.881422924901186e-05,
+   "alerts_per_day_per_1000_users@1%": 19.574468085106382,
+   "insiders_with_a_flagged_malicious_window@1%": "1/49",
+   "malicious_userday_recall@1%": 0.02773497688751926,
+   "users_ever_flagged@1%": "991/1000",
+   "per_scenario_recall@1%": {
+    "1": 0.011,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "recall@2%": 0.00749063670411985,
+   "flag_rate@2%": 0.019982291048687772,
+   "precision@2%": 0.0002963987551252285,
+   "alerts_per_day_per_1000_users@2%": 39.154738878143135,
+   "insiders_with_a_flagged_malicious_window@2%": "6/49",
+   "malicious_userday_recall@2%": 0.07087827426810478,
+   "users_ever_flagged@2%": "999/1000",
+   "per_scenario_recall@2%": {
+    "1": 0.011,
+    "2": 0.008,
+    "3": 0.0,
+    "4": 0.005
+   },
+   "recall@5%": 0.03870162297128589,
+   "flag_rate@5%": 0.04997102799771383,
+   "precision@5%": 0.000612369871402327,
+   "alerts_per_day_per_1000_users@5%": 97.91682785299807,
+   "insiders_with_a_flagged_malicious_window@5%": "20/49",
+   "malicious_userday_recall@5%": 0.1926040061633282,
+   "users_ever_flagged@5%": "1000/1000",
+   "per_scenario_recall@5%": {
+    "1": 0.043,
+    "2": 0.041,
+    "3": 0.0,
+    "4": 0.034
+   },
+   "recall@10%": 0.07865168539325842,
+   "flag_rate@10%": 0.09999832189424578,
+   "precision@10%": 0.0006218966861790865,
+   "alerts_per_day_per_1000_users@10%": 195.9439071566731,
+   "insiders_with_a_flagged_malicious_window@10%": "28/49",
+   "malicious_userday_recall@10%": 0.3713405238828968,
+   "users_ever_flagged@10%": "1000/1000",
+   "per_scenario_recall@10%": {
+    "1": 0.076,
+    "2": 0.084,
+    "3": 0.062,
+    "4": 0.069
+   },
+   "insiders_in_top5%_users": "2/50",
+   "insiders_in_top10%_users": "4/50",
+   "roc_auc_ci95": [
+    0.481,
+    0.516
+   ],
+   "recall@1%_ci95": [
+    0.0,
+    0.004
+   ],
+   "recall@2%_ci95": [
+    0.003,
+    0.014
+   ],
+   "recall@5%_ci95": [
+    0.025,
+    0.057
+   ],
+   "recall@10%_ci95": [
+    0.061,
+    0.101
+   ]
+  }
+ }
+}

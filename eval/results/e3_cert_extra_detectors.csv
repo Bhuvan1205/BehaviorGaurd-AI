@@ -1,0 +1,2 @@
+detector,positives,roc_auc,pr_auc,base_rate,recall@0.5%,recall@1%,recall@2%,recall@5%,recall@6.35%,recall@11.8%,median_rank_pct_of_positives
+ECOD,18,0.8,2.5e-05,5.37e-06,0.0,0.0,0.1111,0.3333,0.3333,0.3889,17.83

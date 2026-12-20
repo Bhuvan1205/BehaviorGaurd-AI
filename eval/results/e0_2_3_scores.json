@@ -1,0 +1,53 @@
+{
+  "sample_users": 150,
+  "sample_rows": 130620,
+  "stored_flag_rate_pct": 6.34,
+  "A_research_path_raw_features": {
+    "spearman_vs_stored": 0.1463,
+    "max_abs_diff_vs_stored": 0.232627,
+    "flag_rate_pct": 82.56,
+    "flag_agreement_with_stored_pct": 23.28,
+    "jaccard_with_stored_flags": 0.0736
+  },
+  "B_app_scaler_on_research_features": {
+    "spearman_vs_stored": 1.0,
+    "max_abs_diff_vs_stored": 5.7e-05,
+    "flag_rate_pct": 6.34,
+    "flag_agreement_with_stored_pct": 100.0,
+    "jaccard_with_stored_flags": 0.9999
+  },
+  "C_full_app_path_app_features_plus_scaler": {
+    "spearman_vs_stored": 0.407,
+    "max_abs_diff_vs_stored": 0.297069,
+    "flag_rate_pct": 23.61,
+    "flag_agreement_with_stored_pct": 79.42,
+    "jaccard_with_stored_flags": 0.1855
+  },
+  "app_scaler_type": "StandardScaler",
+  "app_scaler_n_samples_seen": 3366264,
+  "app_scaler_mean": [
+    -0.0,
+    0.0,
+    -0.0,
+    0.0,
+    0.5028,
+    0.3645,
+    4.3432,
+    13.9835,
+    0.557,
+    0.039
+  ],
+  "app_scaler_scale": [
+    0.9994,
+    0.9508,
+    0.502,
+    0.1168,
+    0.056,
+    0.3208,
+    1.6608,
+    16.0163,
+    0.4916,
+    0.1935
+  ],
+  "app_path_prediction_for_all_zero_row": -1
+}

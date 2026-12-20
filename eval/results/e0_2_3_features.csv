@@ -1,0 +1,11 @@
+feature,research_mean,app_mean,research_min,app_min,pct_equal_within_1e-6,spearman
+z_logon,0.0002,0.0353,-1.3728,0.0,0.0,0.1738
+z_pcs,0.0001,0.0226,-0.3642,0.0,7.74,0.207
+logon_deviation,0.0001,0.0362,-0.8861,0.0,0.0,0.1358
+device_deviation,-0.0,0.0226,-0.166,0.0,53.76,0.1869
+device_ratio,0.5032,0.0113,0.4617,0.0,0.0,0.1869
+burst_score,0.3704,0.0179,0.0,0.0,41.4,0.1404
+hour_deviation,4.2332,2.4696,0.0,0.0,0.0,0.9382
+session_gap,13.5188,4.5525,0.0,0.0,0.32,-0.7038
+logon_logoff_ratio,0.5689,0.5883,0.0,0.0,99.75,0.9942
+night_activity_flag,0.0351,0.0377,0.0,0.0,99.74,0.9629

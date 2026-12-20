@@ -1,0 +1,6 @@
+scenario,user,span,users_active,insider_windows,insider_or_flags,rank_by_OR_flag_rate (app email gate),rank_by_OR_flag_count,rank_by_max_IF_score,rank_by_max_HDB_risk,rank_by_newPC_rule,rank_by_max_z_rule,selected_by_top5pct_email_gate,logon_visible
+1,ACM2278,2010-08-18..2010-08-24,3860,18,3,708,623,557,1458,867,2724,False,True
+2,CMP2946,2011-02-02..2011-03-30,3718,123,15,794,682,1804,2443,679,3658,False,False
+3,PLJ1771,2010-08-12..2010-08-18,3864,11,11,52,98,89,1513,107,462,True,True
+4,CDE1846,2011-02-21..2011-04-25,3704,97,23,218,418,706,2531,341,1507,False,True
+5,MBG3183,2010-10-12..2010-10-18,3815,15,6,134,156,1110,1418,675,2076,True,False

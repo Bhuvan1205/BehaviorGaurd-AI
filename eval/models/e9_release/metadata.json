@@ -1,0 +1,49 @@
+{
+ "name": "BehaviorGuard E9 window scorer",
+ "frozen": "2026-12-20",
+ "trained_on": "CERT r4.2 (1,000 users, 70 insiders), logon + device logs; labels used only by the GBM combiner",
+ "selected_on": "CERT r5.2 validation half (e9_split_r52.csv)",
+ "features_app": [
+  "z_logon",
+  "z_pcs",
+  "logon_deviation",
+  "device_deviation",
+  "device_ratio",
+  "burst_score",
+  "hour_deviation",
+  "session_gap",
+  "logon_logoff_ratio",
+  "night_activity_flag"
+ ],
+ "features_new": [
+  "new_pc_logons",
+  "foreign_pc",
+  "hour_rarity",
+  "weekend_rarity",
+  "usb_connects",
+  "usb_rarity",
+  "usb_day_burst",
+  "usb_offhours"
+ ],
+ "history_window": 20,
+ "score": "max(rank(GBM), rank(0.3*rank(IF) + 0.7*rank(V3))), ranks relative to r4.2 training scores",
+ "userday_thresholds_alerts_per_day_per_1000_users": {
+  "2": 0.9992308557942369,
+  "5": 0.9982242576726006,
+  "10": 0.9966064738196734,
+  "20": 0.9929868502151022,
+  "50": 0.9796574262679781,
+  "100": 0.9473151705177218
+ },
+ "recommended_userday_budget": 50,
+ "window_thresholds_flag_rate": {
+  "1%": 0.9947388471509143,
+  "2%": 0.9893102789670547,
+  "5%": 0.9720712898599951,
+  "10%": 0.9404054680474785
+ },
+ "sklearn_version": "1.10.0",
+ "hdbscan_version": "unknown",
+ "sha256": "229c6b1b0a34119a1d25a15bb93b4cbcab90b428ba067edd885ab6d143fa43c2",
+ "size_mb": 99.1
+}

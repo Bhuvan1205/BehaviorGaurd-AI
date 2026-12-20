@@ -1,0 +1,17 @@
+{
+ "events": 2647054,
+ "event_loop_seconds": 19.58765090199745,
+ "us_per_event_state_update": 7.3997927137102035,
+ "windows_scored": 1013047,
+ "us_per_window_features": 18.154809031564152,
+ "hourly_batches": 11911,
+ "batch_rows_median": 18.0,
+ "batch_rows_max": 628,
+ "batch_latency_ms_p50": 45.47969500004001,
+ "batch_latency_ms_p95": 81.81281999998191,
+ "batch_latency_ms_max": 224.44158100000777,
+ "ms_per_window_in_batches": 0.5669414482990431,
+ "single_window_latency_ms_p50": 22.87664299996095,
+ "single_window_latency_ms_p95": 25.189884850016142,
+ "windows_per_second_batched": 1763.850575752106
+}

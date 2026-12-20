@@ -1,0 +1,9 @@
+detector,flag_rate_pct,recall,fpr,precision,lift,label
+HDBSCAN flag,5.377,0.4155,0.0536,0.00265996,7.745,y_win_logon
+IF flag,6.0,0.3621,0.0599,0.00207738,6.045,y_win_logon
+OR flag (paper),10.87,0.6207,0.1085,0.00196554,5.719,y_win_logon
+V3 calibrated flag,0.969,0.4759,0.0095,0.01690555,49.939,y_win_logon
+HDBSCAN flag,5.377,0.2705,0.0536,0.00364226,5.045,y_win_any
+IF flag,6.0,0.1959,0.0599,0.00236425,3.271,y_win_any
+OR flag (paper),10.87,0.3885,0.1085,0.00258796,3.581,y_win_any
+V3 calibrated flag,0.969,0.227,0.0095,0.0169668,23.82,y_win_any

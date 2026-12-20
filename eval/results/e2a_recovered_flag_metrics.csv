@@ -1,0 +1,6 @@
+detector,flag_rate_pct,recall,fpr,precision,lift
+HDBSCAN flag,6.346,0.0681,0.0634,0.00535978,1.074
+IF flag,6.0,0.2536,0.059,0.02110678,4.297
+OR flag (paper),11.795,0.3067,0.117,0.01298306,2.621
+V3 calibrated flag,0.988,0.5353,0.0072,0.27043439,73.872
+Stored is_injected tag (sanity),0.502,0.0049,0.005,0.00491502,0.984

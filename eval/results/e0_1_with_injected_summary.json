@@ -1,0 +1,18 @@
+{
+  "mode": "with_injected",
+  "rows": 3366264,
+  "contexts": 27,
+  "clusters_total_true": 23733,
+  "clusters_as_reported_nunique_minus_noise": 2760,
+  "largest_context_clusters": 2760,
+  "hdbscan_noise_rate_pct": 6.3256,
+  "if_rate_pct": 5.9999,
+  "union_rate_pct": 11.774,
+  "both_count": 18568,
+  "union_count": 396343,
+  "runtime_s": 386,
+  "label_exact_match_pct": 13.1972,
+  "hdbscan_flag_agreement_pct": 99.3187,
+  "if_flag_agreement_pct": 100.0,
+  "if_score_max_abs_diff": 2.1087732254843061e-16
+}

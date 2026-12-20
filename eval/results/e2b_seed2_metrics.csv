@@ -1,0 +1,199 @@
+detector,positives,roc_auc,pr_auc,base_rate,recall@0.5%,recall@1%,recall@2%,recall@5%,recall@6.35%,recall@11.8%,median_rank_pct_of_positives,type,severity,flag_recall,flag_fpr
+HDBSCAN risk (V6),14480,0.7283,0.011696,0.00430087,0.0186,0.0343,0.067,0.17,0.2479,0.4837,12.08,ALL,all,,
+Isolation Forest (V6),14480,0.9671,0.16493,0.00430087,0.149,0.1929,0.3403,0.7073,0.8659,0.9952,3.67,ALL,all,,
+Hybrid rank-average,14480,0.9377,0.136697,0.00430087,0.2127,0.2881,0.4479,0.6043,0.6068,0.6694,2.55,ALL,all,,
+V3 KMeans + per-cluster IF,14480,0.9451,0.14249,0.00430087,0.2101,0.4009,0.6716,0.8224,0.8518,0.909,1.29,ALL,all,,
+"Rule: max(z_logon, z_pcs)",14480,0.9158,0.518506,0.00430087,0.4939,0.8146,0.8244,0.8283,0.8298,0.8443,0.54,ALL,all,,
+HDBSCAN flag,14480,,,,,,,,,,,ALL,all,0.2479,0.0606
+IF flag,14480,,,,,,,,,,,ALL,all,0.8412,0.0566
+OR flag (paper),14480,,,,,,,,,,,ALL,all,0.8603,0.1122
+V3 calibrated flag,14480,,,,,,,,,,,ALL,all,0.4945,0.0077
+HDBSCAN risk (V6),4000,0.7248,0.003402,0.00119179,0.027,0.0415,0.0845,0.2255,0.2772,0.4675,12.43,login_burst,all,,
+Isolation Forest (V6),4000,0.9566,0.012193,0.00119179,0.0107,0.032,0.0835,0.662,0.837,1.0,4.1,login_burst,all,,
+Hybrid rank-average,4000,0.9311,0.035966,0.00119179,0.2612,0.2805,0.3545,0.596,0.596,0.601,2.97,login_burst,all,,
+V3 KMeans + per-cluster IF,4000,0.9759,0.043579,0.00119179,0.198,0.3787,0.613,0.8485,0.8872,0.9998,1.29,login_burst,all,,
+"Rule: max(z_logon, z_pcs)",4000,0.9964,0.140471,0.00119179,0.5447,0.9955,1.0,1.0,1.0,1.0,0.48,login_burst,all,,
+HDBSCAN flag,4000,,,,,,,,,,,login_burst,all,0.2772,0.0606
+IF flag,4000,,,,,,,,,,,login_burst,all,0.7592,0.0566
+OR flag (paper),4000,,,,,,,,,,,login_burst,all,0.7732,0.1122
+V3 calibrated flag,4000,,,,,,,,,,,login_burst,all,0.4305,0.0077
+HDBSCAN risk (V6),800,0.7365,0.000576,0.00023859,0.0138,0.0238,0.0413,0.1187,0.1588,0.43,12.76,login_burst,1.5,,
+Isolation Forest (V6),800,0.9431,0.001907,0.00023859,0.0025,0.0187,0.025,0.2612,0.6312,1.0,6.01,login_burst,1.5,,
+Hybrid rank-average,800,0.9287,0.002992,0.00023859,0.1237,0.1625,0.2,0.6462,0.6462,0.6525,3.37,login_burst,1.5,,
+V3 KMeans + per-cluster IF,800,0.9651,0.004673,0.00023859,0.1,0.265,0.5025,0.715,0.7388,1.0,2.0,login_burst,1.5,,
+"Rule: max(z_logon, z_pcs)",800,0.9945,0.020886,0.00023859,0.0013,0.9912,1.0,1.0,1.0,1.0,0.55,login_burst,1.5,,
+HDBSCAN flag,800,,,,,,,,,,,login_burst,1.5,0.1588,0.0606
+IF flag,800,,,,,,,,,,,login_burst,1.5,0.3988,0.0566
+OR flag (paper),800,,,,,,,,,,,login_burst,1.5,0.4338,0.1122
+V3 calibrated flag,800,,,,,,,,,,,login_burst,1.5,0.2888,0.0077
+HDBSCAN risk (V6),800,0.723,0.000538,0.00023859,0.0138,0.02,0.04,0.12,0.15,0.3862,12.92,login_burst,2,,
+Isolation Forest (V6),800,0.9443,0.001939,0.00023859,0.015,0.0238,0.0612,0.2812,0.62,1.0,6.03,login_burst,2,,
+Hybrid rank-average,800,0.9253,0.003085,0.00023859,0.115,0.155,0.2075,0.6188,0.6188,0.6288,3.52,login_burst,2,,
+V3 KMeans + per-cluster IF,800,0.9674,0.005815,0.00023859,0.1225,0.3312,0.57,0.7312,0.7412,0.9988,1.53,login_burst,2,,
+"Rule: max(z_logon, z_pcs)",800,0.9946,0.021476,0.00023859,0.0063,1.0,1.0,1.0,1.0,1.0,0.55,login_burst,2,,
+HDBSCAN flag,800,,,,,,,,,,,login_burst,2,0.15,0.0606
+IF flag,800,,,,,,,,,,,login_burst,2,0.3975,0.0566
+OR flag (paper),800,,,,,,,,,,,login_burst,2,0.4325,0.1122
+V3 calibrated flag,800,,,,,,,,,,,login_burst,2,0.325,0.0077
+HDBSCAN risk (V6),800,0.7534,0.000724,0.00023859,0.025,0.035,0.0862,0.2037,0.2462,0.5587,11.16,login_burst,3,,
+Isolation Forest (V6),800,0.9602,0.002768,0.00023859,0.0063,0.0312,0.0862,0.81,1.0,1.0,4.34,login_burst,3,,
+Hybrid rank-average,800,0.9411,0.007157,0.00023859,0.2462,0.2537,0.4113,0.6613,0.6613,0.67,2.28,login_burst,3,,
+V3 KMeans + per-cluster IF,800,0.9807,0.009871,0.00023859,0.2213,0.415,0.6538,0.895,0.9762,1.0,1.18,login_burst,3,,
+"Rule: max(z_logon, z_pcs)",800,0.9957,0.026213,0.00023859,0.9275,1.0,1.0,1.0,1.0,1.0,0.43,login_burst,3,,
+HDBSCAN flag,800,,,,,,,,,,,login_burst,3,0.2462,0.0606
+IF flag,800,,,,,,,,,,,login_burst,3,1.0,0.0566
+OR flag (paper),800,,,,,,,,,,,login_burst,3,1.0,0.1122
+V3 calibrated flag,800,,,,,,,,,,,login_burst,3,0.5025,0.0077
+HDBSCAN risk (V6),800,0.6966,0.000843,0.00023859,0.0387,0.0625,0.1263,0.3287,0.3962,0.4625,13.37,login_burst,5,,
+Isolation Forest (V6),800,0.9676,0.003304,0.00023859,0.0163,0.0475,0.12,1.0,1.0,1.0,3.63,login_burst,5,,
+Hybrid rank-average,800,0.9278,0.016633,0.00023859,0.3962,0.3975,0.4813,0.5112,0.5112,0.5162,2.54,login_burst,5,,
+V3 KMeans + per-cluster IF,800,0.9827,0.017444,0.00023859,0.275,0.4675,0.6613,0.9775,0.9925,1.0,1.06,login_burst,5,,
+"Rule: max(z_logon, z_pcs)",800,0.998,0.053835,0.00023859,1.0,1.0,1.0,1.0,1.0,1.0,0.2,login_burst,5,,
+HDBSCAN flag,800,,,,,,,,,,,login_burst,5,0.3962,0.0606
+IF flag,800,,,,,,,,,,,login_burst,5,1.0,0.0566
+OR flag (paper),800,,,,,,,,,,,login_burst,5,1.0,0.1122
+V3 calibrated flag,800,,,,,,,,,,,login_burst,5,0.5012,0.0077
+HDBSCAN risk (V6),800,0.7143,0.000965,0.00023859,0.0437,0.0663,0.1338,0.3588,0.435,0.5038,11.63,login_burst,8,,
+Isolation Forest (V6),800,0.968,0.003359,0.00023859,0.0138,0.0387,0.125,1.0,1.0,1.0,3.6,login_burst,8,,
+Hybrid rank-average,800,0.9327,0.019474,0.00023859,0.435,0.4375,0.5088,0.5425,0.5425,0.5425,1.81,login_burst,8,,
+V3 KMeans + per-cluster IF,800,0.9834,0.019638,0.00023859,0.2838,0.495,0.6863,0.9738,0.9912,1.0,1.01,login_burst,8,,
+"Rule: max(z_logon, z_pcs)",800,0.9993,0.128209,0.00023859,1.0,1.0,1.0,1.0,1.0,1.0,0.08,login_burst,8,,
+HDBSCAN flag,800,,,,,,,,,,,login_burst,8,0.435,0.0606
+IF flag,800,,,,,,,,,,,login_burst,8,1.0,0.0566
+OR flag (paper),800,,,,,,,,,,,login_burst,8,1.0,0.1122
+V3 calibrated flag,800,,,,,,,,,,,login_burst,8,0.535,0.0077
+HDBSCAN risk (V6),4000,0.7335,0.002937,0.00119179,0.0097,0.0217,0.0457,0.1175,0.1547,0.5497,11.06,device_explosion,all,,
+Isolation Forest (V6),4000,0.9829,0.031375,0.00119179,0.025,0.2042,0.6412,1.0,1.0,1.0,1.54,device_explosion,all,,
+Hybrid rank-average,4000,0.9479,0.051176,0.00119179,0.1547,0.2582,0.6035,0.63,0.63,0.667,1.52,device_explosion,all,,
+V3 KMeans + per-cluster IF,4000,0.965,0.029345,0.00119179,0.053,0.2397,0.6755,0.877,0.896,0.9303,1.52,device_explosion,all,,
+"Rule: max(z_logon, z_pcs)",4000,0.9994,0.775954,0.00119179,0.9603,0.9978,1.0,1.0,1.0,1.0,0.06,device_explosion,all,,
+HDBSCAN flag,4000,,,,,,,,,,,device_explosion,all,0.1548,0.0606
+IF flag,4000,,,,,,,,,,,device_explosion,all,1.0,0.0566
+OR flag (paper),4000,,,,,,,,,,,device_explosion,all,1.0,0.1122
+V3 calibrated flag,4000,,,,,,,,,,,device_explosion,all,0.3378,0.0077
+HDBSCAN risk (V6),800,0.7572,0.000663,0.00023859,0.01,0.0288,0.0525,0.125,0.1775,0.5875,10.91,device_explosion,1.5,,
+Isolation Forest (V6),800,0.9789,0.005078,0.00023859,0.0112,0.065,0.5125,1.0,1.0,1.0,1.98,device_explosion,1.5,,
+Hybrid rank-average,800,0.9513,0.011718,0.00023859,0.1775,0.245,0.6388,0.6787,0.6787,0.6925,1.52,device_explosion,1.5,,
+V3 KMeans + per-cluster IF,800,0.9593,0.00569,0.00023859,0.0112,0.1825,0.6538,0.845,0.87,0.9225,1.54,device_explosion,1.5,,
+"Rule: max(z_logon, z_pcs)",800,0.9989,0.39903,0.00023859,0.9463,0.9925,1.0,1.0,1.0,1.0,0.04,device_explosion,1.5,,
+HDBSCAN flag,800,,,,,,,,,,,device_explosion,1.5,0.1775,0.0606
+IF flag,800,,,,,,,,,,,device_explosion,1.5,1.0,0.0566
+OR flag (paper),800,,,,,,,,,,,device_explosion,1.5,1.0,0.1122
+V3 calibrated flag,800,,,,,,,,,,,device_explosion,1.5,0.2612,0.0077
+HDBSCAN risk (V6),800,0.7492,0.000636,0.00023859,0.0112,0.02,0.045,0.1062,0.1638,0.5863,10.8,device_explosion,2,,
+Isolation Forest (V6),800,0.9795,0.00523,0.00023859,0.0187,0.07,0.5312,1.0,1.0,1.0,1.93,device_explosion,2,,
+Hybrid rank-average,800,0.9498,0.011541,0.00023859,0.1638,0.2338,0.6338,0.6625,0.6625,0.6763,1.51,device_explosion,2,,
+V3 KMeans + per-cluster IF,800,0.9598,0.005298,0.00023859,0.0163,0.2188,0.6288,0.86,0.8925,0.9187,1.52,device_explosion,2,,
+"Rule: max(z_logon, z_pcs)",800,0.999,0.425324,0.00023859,0.9487,1.0,1.0,1.0,1.0,1.0,0.04,device_explosion,2,,
+HDBSCAN flag,800,,,,,,,,,,,device_explosion,2,0.1638,0.0606
+IF flag,800,,,,,,,,,,,device_explosion,2,1.0,0.0566
+OR flag (paper),800,,,,,,,,,,,device_explosion,2,1.0,0.1122
+V3 calibrated flag,800,,,,,,,,,,,device_explosion,2,0.2662,0.0077
+HDBSCAN risk (V6),800,0.7599,0.000679,0.00023859,0.0125,0.0262,0.055,0.1325,0.18,0.6262,10.78,device_explosion,3,,
+Isolation Forest (V6),800,0.98,0.005416,0.00023859,0.0163,0.0737,0.5575,1.0,1.0,1.0,1.83,device_explosion,3,,
+Hybrid rank-average,800,0.9525,0.014399,0.00023859,0.18,0.2512,0.655,0.6825,0.6825,0.6875,1.43,device_explosion,3,,
+V3 KMeans + per-cluster IF,800,0.9593,0.005941,0.00023859,0.015,0.2037,0.6312,0.855,0.8838,0.9163,1.6,device_explosion,3,,
+"Rule: max(z_logon, z_pcs)",800,0.9991,0.430098,0.00023859,0.9762,1.0,1.0,1.0,1.0,1.0,0.04,device_explosion,3,,
+HDBSCAN flag,800,,,,,,,,,,,device_explosion,3,0.18,0.0606
+IF flag,800,,,,,,,,,,,device_explosion,3,1.0,0.0566
+OR flag (paper),800,,,,,,,,,,,device_explosion,3,1.0,0.1122
+V3 calibrated flag,800,,,,,,,,,,,device_explosion,3,0.2588,0.0077
+HDBSCAN risk (V6),800,0.7012,0.000499,0.00023859,0.0025,0.0075,0.0225,0.09,0.1075,0.475,12.11,device_explosion,5,,
+Isolation Forest (V6),800,0.9874,0.008893,0.00023859,0.0375,0.3088,0.8213,1.0,1.0,1.0,1.08,device_explosion,5,,
+Hybrid rank-average,800,0.9426,0.009678,0.00023859,0.1075,0.3162,0.565,0.5675,0.5675,0.6538,1.36,device_explosion,5,,
+V3 KMeans + per-cluster IF,800,0.9718,0.006791,0.00023859,0.0788,0.3038,0.74,0.9025,0.9263,0.9487,1.32,device_explosion,5,,
+"Rule: max(z_logon, z_pcs)",800,0.9998,0.743712,0.00023859,1.0,1.0,1.0,1.0,1.0,1.0,0.01,device_explosion,5,,
+HDBSCAN flag,800,,,,,,,,,,,device_explosion,5,0.1075,0.0606
+IF flag,800,,,,,,,,,,,device_explosion,5,1.0,0.0566
+OR flag (paper),800,,,,,,,,,,,device_explosion,5,1.0,0.1122
+V3 calibrated flag,800,,,,,,,,,,,device_explosion,5,0.4088,0.0077
+HDBSCAN risk (V6),800,0.7002,0.000517,0.00023859,0.0125,0.0262,0.0537,0.1338,0.145,0.4825,12.33,device_explosion,8,,
+Isolation Forest (V6),800,0.989,0.010094,0.00023859,0.0425,0.575,0.8875,1.0,1.0,1.0,0.98,device_explosion,8,,
+Hybrid rank-average,800,0.9432,0.013456,0.00023859,0.145,0.3463,0.555,0.5587,0.5587,0.7512,1.4,device_explosion,8,,
+V3 KMeans + per-cluster IF,800,0.9748,0.008398,0.00023859,0.1475,0.3337,0.7575,0.9313,0.9387,0.9513,1.32,device_explosion,8,,
+"Rule: max(z_logon, z_pcs)",800,1.0,0.8883,0.00023859,1.0,1.0,1.0,1.0,1.0,1.0,0.01,device_explosion,8,,
+HDBSCAN flag,800,,,,,,,,,,,device_explosion,8,0.145,0.0606
+IF flag,800,,,,,,,,,,,device_explosion,8,1.0,0.0566
+OR flag (paper),800,,,,,,,,,,,device_explosion,8,1.0,0.1122
+V3 calibrated flag,800,,,,,,,,,,,device_explosion,8,0.4938,0.0077
+HDBSCAN risk (V6),2000,0.7205,0.001452,0.00059625,0.017,0.0315,0.0595,0.1515,0.193,0.489,11.93,combined,all,,
+Isolation Forest (V6),2000,0.9998,0.763872,0.00059625,1.0,1.0,1.0,1.0,1.0,1.0,0.04,combined,all,,
+Hybrid rank-average,2000,0.9521,0.196363,0.00059625,0.193,0.459,0.5985,0.5985,0.5985,1.0,1.08,combined,all,,
+V3 KMeans + per-cluster IF,2000,0.9937,0.084092,0.00059625,0.532,0.9385,0.979,0.985,0.9875,0.994,0.46,combined,all,,
+"Rule: max(z_logon, z_pcs)",2000,0.9994,0.698609,0.00059625,0.9725,0.998,1.0,1.0,1.0,1.0,0.03,combined,all,,
+HDBSCAN flag,2000,,,,,,,,,,,combined,all,0.193,0.0606
+IF flag,2000,,,,,,,,,,,combined,all,1.0,0.0566
+OR flag (paper),2000,,,,,,,,,,,combined,all,1.0,0.1122
+V3 calibrated flag,2000,,,,,,,,,,,combined,all,0.943,0.0077
+HDBSCAN risk (V6),400,0.7927,0.000402,0.00011931,0.015,0.035,0.0525,0.1625,0.225,0.64,10.77,combined,1.5,,
+Isolation Forest (V6),400,0.9995,0.103739,0.00011931,1.0,1.0,1.0,1.0,1.0,1.0,0.05,combined,1.5,,
+Hybrid rank-average,400,0.9676,0.147487,0.00011931,0.225,0.5875,0.75,0.75,0.75,1.0,0.87,combined,1.5,,
+V3 KMeans + per-cluster IF,400,0.9926,0.009241,0.00011931,0.46,0.9,0.985,0.9875,0.99,1.0,0.84,combined,1.5,,
+"Rule: max(z_logon, z_pcs)",400,0.999,0.349635,0.00011931,0.965,0.995,1.0,1.0,1.0,1.0,0.03,combined,1.5,,
+HDBSCAN flag,400,,,,,,,,,,,combined,1.5,0.225,0.0606
+IF flag,400,,,,,,,,,,,combined,1.5,1.0,0.0566
+OR flag (paper),400,,,,,,,,,,,combined,1.5,1.0,0.1122
+V3 calibrated flag,400,,,,,,,,,,,combined,1.5,0.91,0.0077
+HDBSCAN risk (V6),400,0.7869,0.000391,0.00011931,0.0175,0.045,0.095,0.185,0.22,0.635,10.8,combined,2,,
+Isolation Forest (V6),400,0.9996,0.107372,0.00011931,1.0,1.0,1.0,1.0,1.0,1.0,0.05,combined,2,,
+Hybrid rank-average,400,0.9663,0.14872,0.00011931,0.22,0.61,0.7375,0.7375,0.7375,1.0,0.85,combined,2,,
+V3 KMeans + per-cluster IF,400,0.9927,0.009334,0.00011931,0.4625,0.9075,0.98,0.9875,0.9925,0.9975,0.84,combined,2,,
+"Rule: max(z_logon, z_pcs)",400,0.9991,0.328468,0.00011931,0.9575,1.0,1.0,1.0,1.0,1.0,0.03,combined,2,,
+HDBSCAN flag,400,,,,,,,,,,,combined,2,0.22,0.0606
+IF flag,400,,,,,,,,,,,combined,2,1.0,0.0566
+OR flag (paper),400,,,,,,,,,,,combined,2,1.0,0.1122
+V3 calibrated flag,400,,,,,,,,,,,combined,2,0.8975,0.0077
+HDBSCAN risk (V6),400,0.8745,0.000746,0.00011931,0.0425,0.0675,0.1375,0.3675,0.4625,0.8225,10.13,combined,3,,
+Isolation Forest (V6),400,0.9999,0.416171,0.00011931,1.0,1.0,1.0,1.0,1.0,1.0,0.01,combined,3,,
+Hybrid rank-average,400,0.9837,0.451836,0.00011931,0.4625,0.8075,0.885,0.885,0.885,1.0,0.72,combined,3,,
+V3 KMeans + per-cluster IF,400,0.9951,0.020055,0.00011931,0.535,0.975,0.9775,0.9925,0.995,1.0,0.29,combined,3,,
+"Rule: max(z_logon, z_pcs)",400,0.9991,0.319099,0.00011931,0.9675,1.0,1.0,1.0,1.0,1.0,0.04,combined,3,,
+HDBSCAN flag,400,,,,,,,,,,,combined,3,0.4625,0.0606
+IF flag,400,,,,,,,,,,,combined,3,1.0,0.0566
+OR flag (paper),400,,,,,,,,,,,combined,3,1.0,0.1122
+V3 calibrated flag,400,,,,,,,,,,,combined,3,0.955,0.0077
+HDBSCAN risk (V6),400,0.6113,0.000156,0.00011931,0.0075,0.0075,0.01,0.0325,0.0425,0.25,30.22,combined,5,,
+Isolation Forest (V6),400,1.0,0.998687,0.00011931,1.0,1.0,1.0,1.0,1.0,1.0,0.01,combined,5,,
+Hybrid rank-average,400,0.9294,0.043859,0.00011931,0.0425,0.245,0.3875,0.3875,0.3875,1.0,10.99,combined,5,,
+V3 KMeans + per-cluster IF,400,0.9928,0.0369,0.00011931,0.5825,0.975,0.975,0.9775,0.9775,0.9825,0.08,combined,5,,
+"Rule: max(z_logon, z_pcs)",400,0.9998,0.600741,0.00011931,1.0,1.0,1.0,1.0,1.0,1.0,0.01,combined,5,,
+HDBSCAN flag,400,,,,,,,,,,,combined,5,0.0425,0.0606
+IF flag,400,,,,,,,,,,,combined,5,1.0,0.0566
+OR flag (paper),400,,,,,,,,,,,combined,5,1.0,0.1122
+V3 calibrated flag,400,,,,,,,,,,,combined,5,0.975,0.0077
+HDBSCAN risk (V6),400,0.5373,0.00012,0.00011931,0.0025,0.0025,0.0025,0.01,0.015,0.105,43.21,combined,8,,
+Isolation Forest (V6),400,1.0,0.99991,0.00011931,1.0,1.0,1.0,1.0,1.0,1.0,0.01,combined,8,,
+Hybrid rank-average,400,0.9134,0.015806,0.00011931,0.015,0.1025,0.2325,0.2325,0.2325,1.0,10.99,combined,8,,
+V3 KMeans + per-cluster IF,400,0.9954,0.05438,0.00011931,0.6275,0.9775,0.9775,0.98,0.9825,0.9925,0.06,combined,8,,
+"Rule: max(z_logon, z_pcs)",400,1.0,0.814394,0.00011931,1.0,1.0,1.0,1.0,1.0,1.0,0.01,combined,8,,
+HDBSCAN flag,400,,,,,,,,,,,combined,8,0.015,0.0606
+IF flag,400,,,,,,,,,,,combined,8,1.0,0.0566
+OR flag (paper),400,,,,,,,,,,,combined,8,1.0,0.1122
+V3 calibrated flag,400,,,,,,,,,,,combined,8,0.9775,0.0077
+HDBSCAN risk (V6),1992,0.7561,0.002852,0.00059387,0.0366,0.0733,0.1325,0.3384,0.4759,0.5522,10.72,off_hours,all,,
+Isolation Forest (V6),1992,0.9521,0.005573,0.00059387,0.0105,0.0251,0.0412,0.4799,0.9187,1.0,5.04,off_hours,all,,
+Hybrid rank-average,1992,0.9382,0.018541,0.00059387,0.365,0.4819,0.5196,0.6285,0.6285,0.6381,1.74,off_hours,all,,
+V3 KMeans + per-cluster IF,1992,0.7454,0.014875,0.00059387,0.372,0.3996,0.4091,0.4372,0.4583,0.495,13.09,off_hours,all,,
+"Rule: max(z_logon, z_pcs)",1992,0.4837,0.000578,0.00059387,0.007,0.012,0.0211,0.0502,0.0597,0.113,52.84,off_hours,all,,
+HDBSCAN flag,1992,,,,,,,,,,,off_hours,all,0.4759,0.0606
+IF flag,1992,,,,,,,,,,,off_hours,all,0.7711,0.0566
+OR flag (paper),1992,,,,,,,,,,,off_hours,all,0.869,0.1122
+V3 calibrated flag,1992,,,,,,,,,,,off_hours,all,0.4001,0.0077
+HDBSCAN risk (V6),1989,0.6633,0.000961,0.00059298,0.0085,0.0206,0.0377,0.0709,0.083,0.279,14.79,slow_drift,all,,
+Isolation Forest (V6),1989,0.9395,0.004466,0.00059298,0.004,0.0141,0.0231,0.2871,0.5837,0.9663,5.43,slow_drift,all,,
+Hybrid rank-average,1989,0.9053,0.005056,0.00059298,0.0699,0.0784,0.1453,0.4832,0.4987,0.4997,12.46,slow_drift,all,,
+V3 KMeans + per-cluster IF,1989,0.9929,0.043655,0.00059298,0.3947,0.7436,0.9784,0.9975,0.9975,0.9985,0.6,slow_drift,all,,
+"Rule: max(z_logon, z_pcs)",1989,0.9748,0.046566,0.00059298,0.094,0.9442,0.9553,0.9553,0.9553,0.9553,0.57,slow_drift,all,,
+HDBSCAN flag,1989,,,,,,,,,,,slow_drift,all,0.083,0.0606
+IF flag,1989,,,,,,,,,,,slow_drift,all,0.5571,0.0566
+OR flag (paper),1989,,,,,,,,,,,slow_drift,all,0.5701,0.1122
+V3 calibrated flag,1989,,,,,,,,,,,slow_drift,all,0.6812,0.0077
+HDBSCAN risk (V6),499,0.8946,0.001465,0.00014883,0.0,0.0,0.0,0.0,0.7255,0.7435,6.07,after_hours_multiday,all,,
+Isolation Forest (V6),499,0.9638,0.001949,0.00014883,0.0,0.0,0.022,1.0,1.0,1.0,3.72,after_hours_multiday,all,,
+Hybrid rank-average,499,0.9791,0.02096,0.00014883,0.7255,0.7255,0.7435,0.8898,0.8898,0.8898,0.2,after_hours_multiday,all,,
+V3 KMeans + per-cluster IF,499,0.9499,0.001538,0.00014883,0.0,0.0301,0.1202,0.6513,0.7816,0.9699,3.94,after_hours_multiday,all,,
+"Rule: max(z_logon, z_pcs)",499,0.7545,0.000292,0.00014883,0.0,0.0,0.0,0.0,0.0,0.2204,21.53,after_hours_multiday,all,,
+HDBSCAN flag,499,,,,,,,,,,,after_hours_multiday,all,0.7255,0.0606
+IF flag,499,,,,,,,,,,,after_hours_multiday,all,1.0,0.0566
+OR flag (paper),499,,,,,,,,,,,after_hours_multiday,all,1.0,0.1122
+V3 calibrated flag,499,,,,,,,,,,,after_hours_multiday,all,0.1002,0.0077

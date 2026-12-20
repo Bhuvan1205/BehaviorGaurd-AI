@@ -1,0 +1,12 @@
+scenario,event_type,events,insiders,events_inside_a_logon_window,user_days
+1,device,138,30,85,68
+1,http,69,30,41,68
+1,logon,138,30,138,85
+2,device,2607,30,372,207
+2,email,420,30,55,228
+2,http,3738,30,569,651
+3,device,40,10,39,10
+3,email,50,12,12,30
+3,file,10,10,9,10
+3,http,53,10,10,10
+3,logon,60,12,60,30

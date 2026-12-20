@@ -1,0 +1,72 @@
+{
+  "week": "2011-03-07..2011-03-13",
+  "users": 3695,
+  "rows": 45246,
+  "all_users_one_batch_flag_rate_pct": 18.76,
+  "runs": [
+    {
+      "batch_size": 60,
+      "seed": 1,
+      "flag_rate_pct": 15.5,
+      "jaccard_vs_one_batch": 0.166,
+      "row_agreement_pct": 75.5
+    },
+    {
+      "batch_size": 60,
+      "seed": 2,
+      "flag_rate_pct": 16.28,
+      "jaccard_vs_one_batch": 0.1712,
+      "row_agreement_pct": 75.2
+    },
+    {
+      "batch_size": 60,
+      "seed": 3,
+      "flag_rate_pct": 16.58,
+      "jaccard_vs_one_batch": 0.1693,
+      "row_agreement_pct": 74.9
+    },
+    {
+      "batch_size": 500,
+      "seed": 1,
+      "flag_rate_pct": 13.61,
+      "jaccard_vs_one_batch": 0.2647,
+      "row_agreement_pct": 81.19
+    },
+    {
+      "batch_size": 500,
+      "seed": 2,
+      "flag_rate_pct": 12.73,
+      "jaccard_vs_one_batch": 0.2596,
+      "row_agreement_pct": 81.5
+    },
+    {
+      "batch_size": 500,
+      "seed": 3,
+      "flag_rate_pct": 13.13,
+      "jaccard_vs_one_batch": 0.2378,
+      "row_agreement_pct": 80.37
+    },
+    {
+      "batch_size": 2000,
+      "seed": 1,
+      "flag_rate_pct": 14.4,
+      "jaccard_vs_one_batch": 0.4284,
+      "row_agreement_pct": 86.73
+    },
+    {
+      "batch_size": 2000,
+      "seed": 2,
+      "flag_rate_pct": 15.43,
+      "jaccard_vs_one_batch": 0.4112,
+      "row_agreement_pct": 85.74
+    },
+    {
+      "batch_size": 2000,
+      "seed": 3,
+      "flag_rate_pct": 16.65,
+      "jaccard_vs_one_batch": 0.4142,
+      "row_agreement_pct": 85.33
+    }
+  ],
+  "jaccard_two_different_60_user_splits": 0.2312
+}

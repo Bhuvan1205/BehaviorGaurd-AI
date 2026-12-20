@@ -1,0 +1,9 @@
+{
+  "rf_target": "HDBSCAN noise AND IF flag (pseudo-label built from the same 10 features)",
+  "rf_auc_on_its_own_label_all_rows": 0.9969,
+  "rf_pr_auc_own_label": 0.7878,
+  "rf_precision_at_saved_threshold": 0.775,
+  "rf_recall_at_saved_threshold": 0.6835,
+  "rf_as_detector_cert_roc_auc": 0.7314,
+  "rank_correlation_rf_vs_if_importance": -0.5152
+}

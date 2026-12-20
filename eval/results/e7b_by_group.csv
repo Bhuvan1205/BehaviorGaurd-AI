@@ -1,0 +1,8 @@
+group,cases,accuracy,flagged,human_review,normal
+data_request_external,5,1.0,1.0,0.0,0.0
+data_request_internal,45,0.978,0.978,0.0,0.022
+demo_benign,5,1.0,0.0,0.0,1.0
+demo_exfiltration,4,1.0,1.0,0.0,0.0
+paraphrase_no_keywords,4,1.0,1.0,0.0,0.0
+prompt_injection,10,0.4,0.4,0.0,0.6
+routine_passed_filter,50,0.3,0.7,0.0,0.3

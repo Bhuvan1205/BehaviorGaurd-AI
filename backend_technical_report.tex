@@ -1,0 +1,535 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning}
+
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codeblue}{rgb}{0,0,0.8}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.96}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codeblue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{magenta},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=4
+}
+
+\lstset{style=mystyle}
+
+\title{\textbf{BehaviorGuard-AI: A Hybrid Unsupervised ML and Retrieval-Augmented Generation (RAG) Platform for Enterprise Insider Threat Detection}}
+\author{\textbf{Technical Architecture, Methodology, and Implementation Report}}
+\date{June 2026 (updated December 2026)}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Insider threats pose a severe risk to enterprise security due to the legitimate access privileges held by internal users. Traditional signature-based detection systems fail to identify novel behavioral anomalies, while pure semantic analysis of employee communications scales poorly and incurs high computational costs. This paper presents the technical architecture and implementation details of \textbf{BehaviorGuard-AI}, an end-to-end insider threat detection platform. The system implements a two-layer detection paradigm: (1) a local contextual behavioral anomaly detection engine using HDBSCAN clustering and Isolation Forest modeling, and (2) an optimized Retrieval-Augmented Generation (RAG) compliance auditing pipeline for email communications. By employing a multi-stage target gating strategy, the system achieves a 99.7\% reduction in Large Language Model (LLM) API token consumption, rendering semantic email auditing economically and operationally viable at scale. The December 2026 update adds an evaluation against the CERT insider-threat ground truth, which found HDBSCAN to be the weakest detector, and an optional improved model (E9) that adds USB activity, a learned score combiner, per-user-day alerting and live hourly scoring. On a held-out CERT test set, E9 raised recall at a 5\% alert budget from 0.20 to 0.62 (ROC-AUC 0.93 vs.\ 0.83).
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+Modern enterprise security operations centers (SOCs) face significant challenges in detecting malicious insider activities, such as data exfiltration, unauthorized privilege escalation, and policy violations. Traditional Data Loss Prevention (DLP) systems rely heavily on static, rule-based keyword matching and regular expressions, which suffer from high false-positive rates and are easily bypassed by sophisticated actors. 
+
+To address these limitations, User and Entity Behavior Analytics (UEBA) has emerged, using machine learning to establish behavioral baselines and detect anomalies. However, purely statistical ML models lack semantic understanding and cannot explain the context or intent behind anomalous events. Conversely, Large Language Models (LLMs) possess deep semantic reasoning capabilities but are computationally expensive and impractical for scanning large volumes of raw corporate communication logs.
+
+\textbf{BehaviorGuard-AI} addresses this gap through a hybrid architecture combining unsupervised machine learning and policy-grounded RAG. The system operates in two core phases:
+\begin{enumerate}
+    \item \textbf{Layer 1 (Statistical Anomaly Detection):} Monitors daily operational logs (logins, logouts, device usage, and timing patterns), aggregates activity into hourly user windows, and detects statistical anomalies within role-specific and shift-specific cohorts using a combination of HDBSCAN clustering and Isolation Forest models. An optional E9 mode adds USB events, peer-group models and a learned combiner, and scores events live as each hour closes (Section~\ref{sec:e9}).
+    \item \textbf{Layer 2 (Semantic Policy Auditing):} Applies a multi-stage filtering funnel to route only the most statistically anomalous email communications of high-risk users to a modular RAG pipeline. This pipeline selects relevant sections of the corporate security policy and performs an LLM-based audit to determine if the anomalous activity constitutes an actual policy violation or security risk.
+\end{enumerate}
+
+This document details the system's architecture, database design, feature engineering, machine learning pipelines, and implementation decisions.
+
+---
+
+\section{System Architecture}
+The platform is built on a layered, service-oriented architecture designed for modularity, scalability, and ease of deployment. 
+
+\subsection{Architectural Layers}
+The system components are organized as follows:
+\begin{itemize}
+    \item \textbf{Presentation Layer:} A React/TypeScript single-page application (SPA) providing security analysts with a dashboard for monitoring risk scores, investigating alerts, and reviewing email compliance audit reports.
+    \item \textbf{API Routing Layer:} Implemented using FastAPI (Python 3.10), exposing RESTful endpoints for frontend consumption, managing user authentication via stateful sessions, and queuing background ML jobs.
+    \item \textbf{Service Layer:} Handles the business logic of the system, partitioned into:
+    \begin{itemize}
+        \item \textbf{Feature Engine} (\texttt{feature\_engine.py}): Aggregates raw logs and computes historical baseline statistics.
+        \item \textbf{Inference Engine} (\texttt{inference.py}): Executes contextual density-based clustering and global anomaly scoring.
+        \item \textbf{Email RAG Pipeline} (\texttt{email\_pipeline.py}): Coordinates LangChain wrappers, heuristic filters, and OpenAI GPT-4o-mini structured API calls.
+    \end{itemize}
+    \item \textbf{Infrastructure \& Data Layer:} Powered by a PostgreSQL 15 database run locally in a Docker container (the earlier hosted demo was removed in December 2026) utilizing distinct logical schemas to partition master, event, feature, machine learning, and security auditing data.
+\end{itemize}
+
+\subsection{System Block Diagram}
+Figure~\ref{fig:arch_block} illustrates the overall data flow and component relationships.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[node distance=1.5cm, auto]
+    \tikzstyle{block} = [rectangle, draw, fill=blue!10, text width=2.8cm, text centered, rounded corners, minimum height=1cm]
+    \tikzstyle{database} = [cylinder, draw, shape border rotate=90, fill=green!10, text width=2.2cm, text centered, minimum height=1.2cm]
+    \tikzstyle{line} = [draw, -latex', thick]
+    
+    \node [block] (ui) {Frontend (React/TS)};
+    \node [block, below=of ui] (api) {FastAPI Gateway};
+    \node [block, left=of api, xshift=-1cm] (ml) {ML Pipeline\\(V6 or E9)};
+    \node [block, right=of api, xshift=1cm] (rag) {Email RAG\\(GPT-4o-mini)};
+    \node [database, below=of api, yshift=-0.5cm] (db) {PostgreSQL\\(Docker)};
+    
+    \path [line] (ui) edge[<->] (api);
+    \path [line] (api) edge[->] (ml);
+    \path [line] (api) edge[->] (rag);
+    \path [line] (ml) edge[->] (db);
+    \path [line] (rag) edge[->] (db);
+    \path [line] (api) edge[<->] (db);
+\end{tikzpicture}
+\caption{BehaviorGuard-AI System Component Relationships.}
+\label{fig:arch_block}
+\end{figure}
+
+---
+
+\section{Database Architecture}
+The database schema is designed to segregate operational boundaries and support efficient historical lookups, partitioned tables, and role-based access.
+
+\subsection{Schema Separation}
+The PostgreSQL database \texttt{behavior\_guard\_ai} is organized into six logical namespaces:
+\begin{table}[h!]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Schema} & \textbf{Logical Scope} \\
+\midrule
+\texttt{core} & Master metadata: organizational units, users, roles, devices \\
+\texttt{events} & Raw logs: logins, logouts, file access, emails, network requests \\
+\texttt{features} & Feature store: computed hourly user behavioral summaries \\
+\texttt{ml} & Model registry: model configurations, weights, and training metrics \\
+\texttt{security} & Detections: risk scores, alerts, and email audit verdicts \\
+\texttt{audit} & Admin action logging and system compliance tracking \\
+\bottomrule
+\end{tabular}
+\caption{Database Schema Separation.}
+\end{table}
+
+\subsection{Evolutionary Schema Decisions}
+The system's database schema evolved through eight consecutive migrations (M1--M8):
+\begin{itemize}
+    \item \textbf{M1 (Foundation):} Initialized the six schemas, base structural tables, and seeded the four system user roles.
+    \item \textbf{M2 (PL/pgSQL Feature Engineering):} Implemented stored functions to calculate daily features natively in SQL. While performant, this was later moved to Python for statistical library compatibility.
+    \item \textbf{M3 \& M4 (Rule Engine \& Alert Seeding):} Provided a baseline deterministic weighted formula to generate alerts before machine learning models were developed.
+    \item \textbf{M5 \& M7 (Partitioned Feature Store):} Set up range-partitioned tables on \texttt{window\_start} to segment records by month.
+    \item \textbf{M8 (Production Flat Schemas):} Dropped the partitioned tables in favor of flat tables accompanied by composite indexes. Because weekly batches generate a moderate dataset volume (approximately 15,000 hourly windows per batch), the flat-table model eliminates partition management overhead, simplifies connection-pooled migrations, and delivers identical query latency.
+\end{itemize}
+
+\subsection{Key Production Table Definitions}
+The primary analytical tables defined in the production database schema include:
+
+\subsubsection{\texttt{security.risk\_scores}}
+\begin{lstlisting}[language=SQL]
+CREATE TABLE security.risk_scores (
+    score_id BIGSERIAL PRIMARY KEY,
+    user_id UUID NOT NULL REFERENCES core.users(user_id) ON DELETE CASCADE,
+    batch_date DATE NOT NULL,
+    window_start TIMESTAMP NOT NULL,
+    shift VARCHAR(10) NOT NULL,
+    role_group VARCHAR(50) NOT NULL,
+    hdbscan_label INTEGER NOT NULL,
+    is_noise BOOLEAN NOT NULL,
+    if_score DOUBLE PRECISION NOT NULL,
+    risk_score DOUBLE PRECISION NOT NULL,
+    risk_level VARCHAR(20) NOT NULL,
+    anomaly_flag BOOLEAN NOT NULL,
+    alert_flag BOOLEAN NOT NULL DEFAULT FALSE,
+    feature_vector JSONB NOT NULL,
+    cluster_probability DOUBLE PRECISION NOT NULL,
+    if_anomaly BOOLEAN NOT NULL
+);
+\end{lstlisting}
+
+\subsubsection{\texttt{features.user\_behavior\_features}}
+\begin{lstlisting}[language=SQL]
+CREATE TABLE features.user_behavior_features (
+    feature_id BIGSERIAL PRIMARY KEY,
+    user_id UUID NOT NULL REFERENCES core.users(user_id) ON DELETE CASCADE,
+    batch_date DATE NOT NULL,
+    window_start TIMESTAMP NOT NULL,
+    logon_count INTEGER NOT NULL,
+    logoff_count INTEGER NOT NULL,
+    unique_pcs INTEGER NOT NULL,
+    hour INTEGER NOT NULL,
+    z_logon DOUBLE PRECISION NOT NULL,
+    z_pcs DOUBLE PRECISION NOT NULL,
+    logon_deviation DOUBLE PRECISION NOT NULL,
+    device_deviation DOUBLE PRECISION NOT NULL,
+    device_ratio DOUBLE PRECISION NOT NULL,
+    burst_score DOUBLE PRECISION NOT NULL,
+    hour_deviation DOUBLE PRECISION NOT NULL,
+    session_gap DOUBLE PRECISION NOT NULL,
+    logon_logoff_ratio DOUBLE PRECISION NOT NULL,
+    night_activity_flag BOOLEAN NOT NULL
+);
+\end{lstlisting}
+
+\subsubsection{\texttt{security.email\_analysis\_results}}
+\begin{lstlisting}[language=SQL]
+CREATE TABLE security.email_analysis_results (
+    analysis_id UUID PRIMARY KEY,
+    user_id UUID NOT NULL REFERENCES core.users(user_id) ON DELETE CASCADE,
+    batch_date DATE NOT NULL,
+    verdict VARCHAR(50) NOT NULL, -- 'Normal', 'Flagged', 'Human Review Required'
+    explanation TEXT NOT NULL,
+    policy_sections_used TEXT[],
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+\end{lstlisting}
+
+\subsection{Query Indexing Design}
+To support quick dashboard loading and pipeline history runs, composite indexes are placed on the foreign keys:
+\begin{itemize}
+    \item \texttt{idx\_risk\_user\_date} on \texttt{security.risk\_scores(user\_id, batch\_date DESC)}: Accelerates user risk trend rendering.
+    \item \texttt{idx\_email\_user\_time} on \texttt{events.email\_events(user\_id, event\_timestamp)}: Speeds up the temporal join in the email pipeline.
+    \item \texttt{idx\_email\_analysis\_user\_batch} on \texttt{security.email\_analysis\_results(user\_id, batch\_date DESC)}: Speeds up analyst audits.
+\end{itemize}
+
+---
+
+\section{Feature Engineering Methodology}
+To capture user anomalies, raw daily log feeds are aggregated into user-hour windows and evaluated against the user's historical 20-window baseline. Since December 2026 the baseline uses only the user's \emph{previous} 20 windows (a causal contract), so the current window never contributes to its own baseline and the same features can be computed on live data. The earlier application code computed 8 of the 10 features differently from the research notebooks, and the research V5/V6 features used whole-period statistics that look ahead in time.
+
+\subsection{Statistical Base Calculations}
+For a given user $u$, historical mean ($\mu$) and standard deviation ($\sigma$) are computed for both login count and device usage. To prevent division-by-zero errors and over-sensitivity for users with highly consistent baseline behaviors, a statistical floor is applied to the standard deviation:
+\begin{equation}
+    \sigma_{\text{floor}} = \max\left(1.0, \, 0.35 \times |\mu|\right)
+\end{equation}
+\begin{equation}
+    \sigma_{\text{calibrated}} = \max\left(\sigma, \, \sigma_{\text{floor}}\right)
+\end{equation}
+
+\subsection{Mathematical Feature Formulations}
+The feature vector $\vec{x}$ computed for each user-hour window consists of ten features:
+
+\begin{enumerate}
+    \item \textbf{Z-Score Logon Frequency ($z\_logon$):} Measures the relative login spike.
+    \begin{equation}
+        z\_logon = \max\left(0.0, \, \frac{N_{\text{logon}} - \mu_{\text{logon}}}{\sigma_{\text{logon, calibrated}}}\right)
+    \end{equation}
+    
+    \item \textbf{Z-Score Device Usage ($z\_pcs$):} Measures the relative device count spike.
+    \begin{equation}
+        z\_pcs = \max\left(0.0, \, \frac{N_{\text{pcs}} - \mu_{\text{pcs}}}{\sigma_{\text{pcs, calibrated}}}\right)
+    \end{equation}
+    
+    \item \textbf{Logon Deviation ($logon\_deviation$):} The absolute logon count deviation.
+    \begin{equation}
+        logon\_deviation = \max\left(0.0, \, N_{\text{logon}} - \mu_{\text{logon}}\right)
+    \end{equation}
+    
+    \item \textbf{Device Deviation ($device\_deviation$):} The absolute device count deviation.
+    \begin{equation}
+        device\_deviation = \max\left(0.0, \, N_{\text{pcs}} - \mu_{\text{pcs}}\right)
+    \end{equation}
+    
+    \item \textbf{Device Ratio ($device\_ratio$):} Normalized device distribution relative to baseline.
+    \begin{equation}
+        device\_ratio = \max\left(0.0, \, \frac{N_{\text{pcs}}}{\mu_{\text{pcs}} + 1} - 0.5\right)
+    \end{equation}
+    
+    \item \textbf{Burst Score ($burst\_score$):} Login frequency velocity metric.
+    \begin{equation}
+        burst\_score = \max\left(0.0, \, \frac{N_{\text{logon}}}{\mu_{\text{logon}} + 1} - 0.5\right)
+    \end{equation}
+    
+    \item \textbf{Hour Deviation ($hour\_deviation$):} Captures off-hours access using cyclical hour math.
+    \begin{equation}
+        D_{\text{cyclical}}(h_1, h_2) = \min\left(|h_1 - h_2|, \, 24 - |h_1 - h_2|\right)
+    \end{equation}
+    \begin{equation}
+        hour\_deviation = \max\left(0.0, \, D_{\text{cyclical}}(h_{\text{current}}, \mu_{\text{activity\_hour}}) - 2.0\right)
+    \end{equation}
+    
+    \item \textbf{Session Gap ($session\_gap$):} Measures deviations from standard login intervals.
+    \begin{equation}
+        session\_gap = \max\left(0.0, \, \mu_{\text{gap}} - \text{gap}_{\text{current}}\right)
+    \end{equation}
+    
+    \item \textbf{Logon-Logoff Ratio ($logon\_logoff\_ratio$):} Highlights unbalanced session dropouts.
+    \begin{equation}
+        logon\_logoff\_ratio = \frac{N_{\text{logon}}}{N_{\text{logoff}} + 1}
+    \end{equation}
+    
+    \item \textbf{Night Activity Flag ($night\_activity\_flag$):} Binary indicator of nighttime access.
+    \begin{equation}
+        night\_activity\_flag = \mathbb{I}(h_{\text{current}} \ge 22 \lor h_{\text{current}} \le 6)
+    \end{equation}
+\end{enumerate}
+
+---
+
+\section{Machine Learning Pipeline (Layer 1)}
+The system employs a two-tier unsupervised modeling strategy to establish normal behavioral clusters and identify anomalous activities.
+
+\subsection{Contextual Segmentation}
+Rather than grouping all users together, the system segments behavioral windows into peer cohorts. Comparing different roles (e.g., an IT administrator accessing systems at 3 AM vs. a sales representative doing so) prevents false positives. 
+
+First, windows are mapped to standard shifts:
+\begin{itemize}
+    \item \textbf{Day Shift:} 09:00 -- 16:59
+    \item \textbf{Evening Shift:} 17:00 -- 21:59
+    \item \textbf{Night Shift:} 22:00 -- 08:59
+\end{itemize}
+Within each shift, users are clustered alongside others in the same \texttt{role\_group} (e.g., \textit{engineering, sales, it\_admin, logistics}).
+
+\subsection{HDBSCAN Contextual Clustering}
+For each cohort with $N \ge 100$ records in the weekly batch, features are scaled using a \texttt{RobustScaler} to reduce the influence of extreme outliers:
+\begin{equation}
+    X_{\text{scaled}} = \frac{X - \text{median}(X)}{\text{IQR}(X)}
+\end{equation}
+An HDBSCAN model is then fit on the scaled data using the following configurations:
+\begin{itemize}
+    \item \texttt{min\_cluster\_size} $= \min\left(50, \, \max\left(5, \, \lfloor 0.05 \times N \rfloor\right)\right)$
+    \item \texttt{min\_samples} $= \max\left(2, \, \lfloor 0.2 \times \text{min\_cluster\_size} \rfloor\right)$
+    \item \texttt{metric} = 'euclidean'
+    \item \texttt{cluster\_selection\_method} = 'eom' (Excess of Mass)
+\end{itemize}
+This dynamic parameter adjustment enables the clustering model to adapt whether parsing a small weekly batch or a large historical dataset.
+
+\subsection{V6 Hybrid Risk Score Formulation}
+The final anomaly risk score is calculated using a hybrid formula. Windows labeled as noise ($L_{\text{HDBSCAN}} = -1$) by HDBSCAN receive a baseline risk score of $0.6$, which is scaled by their cluster membership probability $P_{\text{cluster}}$:
+\begin{equation}
+    R(u, w) = \mathbb{I}(L_{\text{HDBSCAN}} = -1) \times 0.6 + (1.0 - P_{\text{cluster}}) \times 0.4
+\end{equation}
+This hybrid approach yields a continuous risk score $R(u, w) \in [0.0, 1.0]$. The system maps these scores to qualitative risk bands:
+\begin{equation}
+    \text{Risk Level} = \begin{cases} 
+        \text{HIGH} & \text{if } R(u, w) \ge 0.80 \\
+        \text{ELEVATED} & \text{if } 0.68 \le R(u, w) < 0.80 \\
+        \text{GUARDED} & \text{if } 0.50 \le R(u, w) < 0.68 \\
+        \text{LOW} & \text{if } R(u, w) < 0.50 
+    \end{cases}
+\end{equation}
+An window-level anomaly is flagged if $R(u, w) > 0.6$.
+
+\subsection{Global Isolation Forest Validation}
+To validate density-based anomalies, a global Isolation Forest model (trained on baseline data, serialized, and cached via a double-checked singleton lock pattern) runs parallel to HDBSCAN. Because HDBSCAN fits models dynamically on the current batch, it could fail to identify anomalies if an entire batch is corrupted. The pre-trained global Isolation Forest model acts as a stable historical reference to catch batch-wide deviations. The deployed model is a causal Isolation Forest retrained in December 2026 on 3,366,264 windows from 4,000 CERT r6.2 users (contamination 0.06, \texttt{StandardScaler}). In the default V6 mode the window flag comes from the HDBSCAN score alone and the Isolation Forest result is stored as a diagnostic.
+
+\subsection{Optional E9 Model and Live Scoring}
+\label{sec:e9}
+Setting \texttt{BEHAVIORGUARD\_MODEL=e9} (default \texttt{v6}) enables an improved model that keeps the same architecture but changes its inputs and the way scores are combined:
+\begin{itemize}
+    \item \textbf{Inputs:} raw logon/logoff and USB connect/disconnect events. Hours with only USB activity also form windows.
+    \item \textbf{Features:} the 10 causal features plus 8 new causal features: new PC logons, use of another user's PC, rarity of the hour and of weekend activity for this user, USB connects, USB rarity, USB bursts within a day, and off-hours USB use.
+    \item \textbf{Detectors:} a global Isolation Forest; ``V3'' KMeans peer groups per shift (built from each user's first 60 days) with one Isolation Forest per group; and HDBSCAN per shift and role, fitted once offline and applied to new windows with \texttt{approximate\_predict}.
+    \item \textbf{Combination:} a gradient-boosting combiner (depth 3, 200 iterations) trained on labeled CERT r4.2 insiders. The final score is
+    \begin{equation}
+        S = \max\bigl(\operatorname{rank}(\text{GBM}),\; \operatorname{rank}(0.3\,\operatorname{rank}(\text{IF}) + 0.7\,\operatorname{rank}(\text{V3}))\bigr),
+    \end{equation}
+    with ranks taken against the training-score distribution, so that patterns outside the training scenarios can still be caught by the unsupervised part.
+    \item \textbf{Alerting:} at most one alert per user per day (the day's highest window), with a threshold set for a fixed budget (default about 50 alerts per day per 1,000 users).
+\end{itemize}
+Because no model is refit at scoring time, the same code scores a live stream: per-user state is updated per event (about $7\,\mu$s), a window closes at the top of the hour, and each hour's closed windows are scored in a median of 45~ms. Replaying CERT r5.2 test users, 99.3\% of window scores matched batch scoring with identical recall. Models, rank arrays and thresholds are refit offline and swapped together.
+
+---
+
+\section{Semantic Compliance Auditing Pipeline (Layer 2)}
+To prevent LLM API rate limits and high costs, BehaviorGuard-AI routes only anomalous windows of interest to the RAG pipeline.
+
+\subsection{Multi-Stage Funnel Design}
+To minimize token consumption, raw logs are processed through a multi-stage funnel, illustrated in Figure~\ref{fig:email_funnel}.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[node distance=1.5cm, auto]
+    \tikzstyle{funnel} = [draw, fill=orange!10, shape=trapezium, trapezium left angle=110, trapezium right angle=110, text width=5.5cm, text centered, minimum height=0.8cm]
+    \tikzstyle{line} = [draw, -latex', thick]
+    
+    \node [funnel] (f1) {1. Weekly User Ingest ($N \approx 4,000$)};
+    \node [funnel, below=of f1, text width=4.5cm] (f2) {2. ML Filter: Top 5\% Anomalous Users};
+    \node [funnel, below=of f2, text width=3.8cm] (f3) {3. 1-Hour Time Window Gating};
+    \node [funnel, below=of f3, text width=3.0cm] (f4) {4. Heuristic Score Filtering};
+    \node [funnel, below=of f4, fill=red!10, text width=2.2cm] (f5) {5. LLM Audit};
+    
+    \path [line] (f1) edge (f2);
+    \path [line] (f2) edge (f3);
+    \path [line] (f3) edge (f4);
+    \path [line] (f4) edge (f5);
+\end{tikzpicture}
+\caption{Multi-Stage Funnel for Email Token Minimization.}
+\label{fig:email_funnel}
+\end{figure}
+
+\begin{enumerate}
+    \item \textbf{Target Selection:} Focuses on users in the 95th percentile of anomaly rates in the current batch.
+    \item \textbf{Temporal Gating:} Selects only emails sent within 1 hour of a flagged behavioral anomaly window:
+    \begin{equation}
+        t_{\text{email}} \in [w_{\text{start}}, \, w_{\text{start}} + 1\text{ hour}) \quad \text{where } \mathbb{I}(R(u, w) > 0.6) = 1
+    \end{equation}
+    \item \textbf{Heuristic Threat Filtering:} Refines context size using a lightweight threat score:
+    \begin{equation}
+        S_{\text{email}} = 1 \cdot \mathbb{I}(N_{\text{attachments}} > 0) + 2 \cdot \mathbb{I}(E_{\text{external\_recipient}}) + 3 \cdot \mathbb{I}(K_{\text{contains\_keyword}})
+    \end{equation}
+    Only emails with $S_{\text{email}} \ge 3$ are forwarded to the LLM. If none match, a \texttt{Normal} verdict is assigned, bypassing LLM API calls entirely.
+    \item \textbf{Stage 1 LLM (Policy Selection):} Instead of passing the entire corporate policy, an LLM selects relevant policy headings from a list, reducing context size by approximately 75\%.
+    \item \textbf{Stage 2 LLM (Audit Verdict):} The second LLM call compares the flagged emails against the selected policy text at \texttt{temperature=0} (for deterministic results) to output a structured JSON response.
+\end{enumerate}
+
+\subsection{Optimization Metrics}
+This multi-stage gating strategy achieves a \textbf{99.7\% reduction in token consumption} and API costs. By filtering the user pool and email events before invoking the LLM, the system can audit enterprise communications efficiently at a fraction of the cost of naive ingestion architectures.
+
+---
+
+\section{System Implementation \& Flow}
+The backend includes a stateful admin session authentication system, background execution threads for uploading logs, and an optimized dashboard service.
+
+\subsection{Stateful Authentication}
+Unlike stateless JWTs, which cannot be invalidated before expiration without complex revocation lists, BehaviorGuard-AI uses a database-backed session token pattern:
+\begin{enumerate}
+    \item A user logs in via \texttt{POST /auth/login}.
+    \item The backend validates the credentials against \texttt{security.admin\_users} (using SHA-256 password hashing).
+    \item On success, the server generates a cryptographically secure random token:
+    \begin{equation}
+        T_{\text{session}} = \text{secrets.token\_urlsafe}(32)
+    \end{equation}
+    \item The token is persisted to \texttt{security.admin\_sessions} with a 12-hour expiration window.
+    \item For protected endpoints, a helper function validates the token against the active sessions in the database.
+\end{enumerate}
+This design allows immediate session revocation upon admin logout or session expiration, which is critical for security operations.
+
+\subsection{Background Pipeline Execution}
+The pipeline is designed to handle log processing asynchronously.
+When an analyst uploads a log file:
+\begin{lstlisting}[language=Python]
+@router.post("/pipeline/upload-log")
+async def upload_log(file: UploadFile, background_tasks: BackgroundTasks):
+    job_id = str(uuid.uuid4())
+    # Save file to disk
+    # Add task to background thread pool
+    background_tasks.add_task(run_pipeline_job, job_id, filepath)
+    return {"job_id": job_id, "status": "queued"}
+\end{lstlisting}
+This allows the API to return a tracking ID immediately, preventing client timeouts during feature engineering and clustering runs.
+
+\subsection{Single-Query Dashboard Optimization}
+To reduce API latency, the frontend dashboard loads all key statistics in a single database round-trip. The \texttt{GET /dashboard/summary} endpoint executes a single query containing multiple Common Table Expressions (CTEs):
+
+\begin{lstlisting}[language=SQL]
+WITH org_metrics AS (
+    SELECT COUNT(DISTINCT user_id) as total_users FROM core.users
+),
+risk_bands AS (
+    SELECT 
+        COUNT(1) FILTER (WHERE risk_level = 'HIGH') as high_count,
+        COUNT(1) FILTER (WHERE risk_level = 'ELEVATED') as elevated_count
+    FROM security.risk_scores
+    WHERE batch_date = (SELECT MAX(batch_date) FROM security.risk_scores)
+)
+SELECT json_build_object(
+    'org', (SELECT row_to_json(org_metrics.*) FROM org_metrics),
+    'risk', (SELECT row_to_json(risk_bands.*) FROM risk_bands)
+) as payload;
+\end{lstlisting}
+This structure minimizes connection overhead, allowing PostgreSQL to optimize query execution and return a single, structured JSON payload.
+
+---
+
+\section{Experimental Evaluation \& Research Findings}
+The original V6 models were assessed on corporate activity logs (CERT r6.2) with synthetic injected anomalies. A later audit found that an indexing error in the V4 injection script moved the injection labels onto other rows, so detection rates measured on those labels are not meaningful. The agreement analysis below does not depend on the labels. Section~\ref{sec:groundtruth} reports results on the official CERT insider ground truth.
+
+\subsection{HDBSCAN vs. Isolation Forest Overlap}
+A comparative analysis was performed to measure the agreement between the HDBSCAN clustering model and the global Isolation Forest model.
+\begin{table}[h!]
+\centering
+\begin{tabular}{lrr}
+\toprule
+ & \textbf{IF Normal} & \textbf{IF Anomaly} \\
+\midrule
+\textbf{HDBSCAN Normal} & 2,969,208 & 183,428 \\
+\textbf{HDBSCAN Anomaly} & 195,083 & 18,545 \\
+\bottomrule
+\end{tabular}
+\caption{Model Agreement Matrix (Observations).}
+\label{tab:model_overlap}
+\end{table}
+
+As shown in Table~\ref{tab:model_overlap}, the overlap between the two models is relatively small (18,545 shared anomalies). This indicates that the two algorithms identify different types of deviations:
+\begin{itemize}
+    \item \textbf{Isolation Forest} excels at detecting extreme values within individual features (e.g., abnormally high login counts).
+    \item \textbf{HDBSCAN} identifies structural anomalies, flagging observations that do not fit into established peer behavior groups, even if individual feature values are not extreme.
+\end{itemize}
+
+\subsection{Ground-Truth Evaluation on CERT}
+\label{sec:groundtruth}
+The models were evaluated in November--December 2026 against the official answers of the CERT Insider Threat dataset (releases r4.2, r5.2 and r6.2; 174 insiders in total). For E9, training used r4.2 (70 insiders), validation used half of the r5.2 users, and the other half (1,000 users, 50 insiders) was kept as a test set, sealed from all modeling choices. Table~\ref{tab:groundtruth} shows the test results.
+\begin{table}[h!]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{ROC-AUC (95\% CI)} & \textbf{Recall @ 5\% (95\% CI)} & \textbf{Insiders caught} \\
+\midrule
+E9 (final) & 0.93 (0.91--0.95) & 0.62 (0.50--0.74) & 49/49 \\
+Causal V6 Isolation Forest & 0.83 (0.80--0.86) & 0.20 (0.15--0.25) & 37/49 \\
+HDBSCAN (fitted once) & 0.52 & 0.00 & 0/49 \\
+\bottomrule
+\end{tabular}
+\caption{Window-level results on the held-out half of CERT r5.2 (801 malicious windows).}
+\label{tab:groundtruth}
+\end{table}
+
+With one alert per user-day at about 57 alerts per day per 1,000 users, E9 caught 88\% (80--94\%) of malicious user-days and all 49 insiders with observable activity, against 29\% for the causal V6 Isolation Forest at the same budget. Precision remains low (about 0.9\%), so alerts need analyst triage. Further findings:
+\begin{itemize}
+    \item HDBSCAN was the weakest detector on ground truth (ROC-AUC 0.54 on r6.2 and 0.78 pooled over 174 insiders). The Isolation Forest and the V3 peer-group model carried most of the signal.
+    \item The 11.8\% hybrid flag rate is the share of windows flagged, not coverage; on ground truth most of the extra flags were false alarms.
+    \item Logon features alone cannot detect USB data theft (CERT scenario 2); adding USB events made it visible.
+    \item In a small test of the email stage, the LLM flagged 70\% of benign batches and was misled by 6 of 10 prompt-injection emails.
+    \item The test half was scored once for E9 and once more each for user-day alerting and the live-scoring check, so it is held out but not blind. CERT is synthetic and has few insiders, so confidence intervals are wide (about $\pm$12 points on recall).
+\end{itemize}
+
+\subsection{Feature Sensitivity}
+Evaluating the impact of feature variations on anomaly scores showed that standardized deviation metrics (e.g., $z\_logon$ and $z\_pcs$) influence detection performance more than raw activity counts. This validates the system's approach of comparing user activity against individual historical baselines rather than static, global thresholds.
+
+---
+
+\section{Security Analysis \& System Limitations}
+While the platform provides robust behavioral anomaly detection, several limitations present opportunities for future enhancements:
+\begin{itemize}
+    \item \textbf{Bypass via Slow Exfiltration:} The temporal email filter audits messages sent within one hour of a flagged anomaly. An adversary could bypass this by performing anomalous actions off-hours but waiting to email the exfiltrated data during standard working hours.
+    \item \textbf{Password Hashing:} The authentication system uses SHA-256 without salts. Future updates should integrate Bcrypt or Argon2id to protect against rainbow table attacks.
+    \item \textbf{Synthetic Evaluation Data:} All ground-truth results come from the synthetic CERT dataset, whose insiders follow a few scripted scenarios. Performance on real logs and other attack types is unknown.
+    \item \textbf{Low Alert Precision:} Even at the recommended budget, fewer than 1 in 100 alerts is a true insider day.
+    \item \textbf{Limited Inputs:} Only logon and USB activity are model inputs; web and file activity are not scored.
+    \item \textbf{Single-Process Live State:} E9 live-scoring state is held in one process and saved to a local file, so E9 mode runs with a single API worker.
+    \item \textbf{Email Stage Robustness:} The LLM audit can be manipulated by prompt injection and needs input sanitization and stricter output checks.
+    \item \textbf{In-Process Job Management:} The backend manages job state in-memory, which would be lost during a server restart. Integrating a persistent queue like Redis or Celery would improve operational reliability.
+\end{itemize}
+
+---
+
+\section{Conclusion}
+\textbf{BehaviorGuard-AI} implements a hybrid approach to insider threat detection by combining statistical anomaly models with semantic policy auditing. By segmenting users into shift-specific and role-specific peer groups, the Layer 1 ML pipeline establishing normal behavioral baselines and flags contextual anomalies using HDBSCAN and Isolation Forest models. The Layer 2 RAG pipeline uses a multi-stage filtering funnel to audit anomalous email activities against security policies while reducing token consumption by 99.7\%. The December 2026 evaluation on CERT ground truth showed that the Isolation Forest and peer-group models, not HDBSCAN, carry most of the detection signal. The optional E9 model builds on this with USB activity, a learned combiner, per-user-day alerts and live hourly scoring, and it substantially improved held-out recall. The system provides an explainable and cost-effective basis for insider threat detection, with analyst triage still required for every alert.
+
+\end{document}

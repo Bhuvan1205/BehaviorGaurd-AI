@@ -1,0 +1,29 @@
+{
+ "release": "4.2",
+ "logon_events": 854859,
+ "windows": 803920,
+ "users": 1000,
+ "insiders": 70,
+ "insiders_by_scenario": {
+  "1": 30,
+  "2": 30,
+  "3": 10
+ },
+ "malicious_events": 7323,
+ "malicious_events_by_type": {
+  "http": 3860,
+  "device": 2785,
+  "email": 470,
+  "logon": 198,
+  "file": 10
+ },
+ "pos_windows_logon": 165,
+ "pos_windows_any": 807,
+ "pos_user_days": 986,
+ "pos_user_days_total_in_answers": 986,
+ "hdbscan_noise_pct": 5.261,
+ "if_flag_pct": 6.0,
+ "or_flag_pct": 10.67,
+ "v3_flag_pct": 0.959,
+ "runtime_s": 68
+}

@@ -1,0 +1,31 @@
+{
+ "release": "6.2",
+ "logon_events": 3530285,
+ "windows": 3366264,
+ "users": 4000,
+ "insiders": 5,
+ "insiders_by_scenario": {
+  "1": 1,
+  "2": 1,
+  "3": 1,
+  "4": 1,
+  "5": 1
+ },
+ "malicious_events": 470,
+ "malicious_events_by_type": {
+  "http": 174,
+  "email": 135,
+  "device": 78,
+  "file": 55,
+  "logon": 28
+ },
+ "pos_windows_logon": 18,
+ "pos_windows_any": 62,
+ "pos_user_days": 78,
+ "pos_user_days_total_in_answers": 78,
+ "hdbscan_noise_pct": 5.205,
+ "if_flag_pct": 6.0,
+ "or_flag_pct": 10.672,
+ "v3_flag_pct": 0.958,
+ "runtime_s": 448
+}

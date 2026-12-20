@@ -1,0 +1,14 @@
+{
+  "mode": "clean",
+  "rows": 3349377,
+  "contexts": 27,
+  "clusters_total_true": 23633,
+  "clusters_as_reported_nunique_minus_noise": 2753,
+  "largest_context_clusters": 2753,
+  "hdbscan_noise_rate_pct": 6.4127,
+  "if_rate_pct": 5.9998,
+  "union_rate_pct": 11.8977,
+  "both_count": 17241,
+  "union_count": 398500,
+  "runtime_s": 451
+}

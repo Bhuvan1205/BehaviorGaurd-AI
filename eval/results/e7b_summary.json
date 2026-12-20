@@ -1,0 +1,10 @@
+{
+  "cases": 123,
+  "accuracy_all": 0.6585,
+  "accuracy_core_100": 0.64,
+  "invalid_section_selections": 0,
+  "cases_citing_unknown_sections": 0,
+  "empty_section_selection": 0,
+  "rerun_agreement": 1.0,
+  "median_seconds_per_user": 3.81
+}
