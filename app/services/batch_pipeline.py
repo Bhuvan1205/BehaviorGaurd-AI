@@ -33,7 +33,9 @@ _BASE_DIR = os.path.dirname(
 
 # ── Constants ─────────────────────────────────────────────────────────────────
 ALERT_ANOMALY_DAYS  = 3    # N anomalous weeks/runs required
-ALERT_WINDOW_DAYS   = 60   # Y-day lookback window (extended for weekly batching)
+ALERT_WINDOW_DAYS   = 120  # Y-day lookback window — extended to 120 days so that
+                           # seeded March data and June demo uploads fall inside
+                           # the same rolling window and can jointly trigger alerts.
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -59,6 +61,11 @@ def _step1_load_log(log_file_path: str, cur) -> pd.DataFrame:
 
     # Map alphanumeric employee_id → UUID user_id
     employee_ids = df["user_id"].dropna().unique().tolist()
+    if not employee_ids:
+        df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce")
+        logger.info("Log file has no employee IDs; keeping 0 of %d rows", original_count)
+        return df.iloc[0:0].copy()
+
     placeholders = ",".join(["%s"] * len(employee_ids))
     cur.execute(
         f"SELECT user_id, employee_id FROM core.users WHERE employee_id = ANY(ARRAY[{placeholders}])",
@@ -154,10 +161,11 @@ def _alert_check(df: pd.DataFrame, batch_date: str, conn, cur) -> int:
             FROM security.risk_scores
             WHERE user_id = ANY(%s::uuid[])
               AND batch_date >= %s
+              AND batch_date <= %s
               AND anomaly_flag = TRUE
             GROUP BY user_id
             """,
-            (user_ids, cutoff_date),
+            (user_ids, cutoff_date, batch_date),
         )
         rows = cur.fetchall()
         anomaly_days_map = {row["user_id"]: int(row["anomaly_days"]) for row in rows}

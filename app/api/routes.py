@@ -36,12 +36,6 @@ def resolve_risk_level(risk_value: float) -> str:
     return "LOW"
 
 
-
-
-
-
-
-
 class LoginRequest(BaseModel):
     username: str
     password: str
@@ -911,7 +905,8 @@ async def upload_log(
 
     # Save file
     os.makedirs(_LOG_DIR, exist_ok=True)
-    dest_path = os.path.join(_LOG_DIR, f"{batch_date}_log{ext}")
+    job_id = str(uuid.uuid4())
+    dest_path = os.path.join(_LOG_DIR, f"{batch_date}_{job_id}_log{ext}")
     try:
         with open(dest_path, "wb") as fh:
             shutil.copyfileobj(file.file, fh)
@@ -923,7 +918,6 @@ async def upload_log(
         await file.close()
 
     # Register job
-    job_id = str(uuid.uuid4())
     with _jobs_lock:
         _jobs[job_id] = {
             "job_id":     job_id,

@@ -11,19 +11,7 @@ IF_FEATURES = [
     "logon_logoff_ratio", "night_activity_flag",
 ]
 
-def _safe_mean_std(values: list) -> tuple[float, float]:
-    if len(values) < 2:
-        return (float(values[0]) if values else 0.0), 1.0
-    arr  = np.array(values, dtype=float)
-    mean = float(arr.mean())
-    std  = float(arr.std())
-    floor = max(1.0, abs(mean) * 0.35)
-    return mean, std if std > floor else floor
-
-
-def _cyclical_hour_dist(h1: float, h2: float) -> float:
-    direct = abs(h1 - h2)
-    return min(direct, 24 - direct)
+HISTORY_WINDOW = 20
 
 
 def _compute_features_for_window(
@@ -35,48 +23,39 @@ def _compute_features_for_window(
     pcs_hist    = user_history.get("unique_pcs_history", [])
     ts_hist     = user_history.get("past_timestamps", [])
 
-    avg_logon, std_logon = _safe_mean_std(logon_hist)
-    avg_pcs,   std_pcs   = _safe_mean_std(pcs_hist)
-    if avg_pcs == 0:
-        avg_pcs = 1.0
-
-    logon_count  = int(row.get("logon_count",  1))
+    logon_count  = int(row.get("logon_count",  0) or 0)
     logoff_count = int(row.get("logoff_count", 0))
-    unique_pcs   = int(row.get("unique_pcs",   1))
+    unique_pcs   = int(row.get("unique_pcs",   0) or 0)
     hour         = int(row["hour"])
 
-    # Mean activity hour from history
+    # Baselines use only earlier windows. For a user's first window, use the
+    # current value as a neutral baseline so the first observation is not
+    # automatically treated as anomalous.
+    avg_logon = float(np.mean(logon_hist)) if logon_hist else float(logon_count)
+    avg_pcs = float(np.mean(pcs_hist)) if pcs_hist else float(unique_pcs)
+    std_logon = float(np.std(logon_hist, ddof=1)) if len(logon_hist) > 1 else 0.0
+    std_pcs = float(np.std(pcs_hist, ddof=1)) if len(pcs_hist) > 1 else 0.0
+
     if ts_hist:
         hours_hist = [pd.Timestamp(t).hour for t in ts_hist if pd.notnull(t)]
-        mean_activity_hour = float(np.mean(hours_hist)) if hours_hist else 12.0
+        mean_activity_hour = float(np.mean(hours_hist)) if hours_hist else float(hour)
     else:
-        mean_activity_hour = 12.0
+        mean_activity_hour = float(hour)
 
-    _sl = std_logon if std_logon > 0 else 1.0
-    _sp = std_pcs   if std_pcs   > 0 else 1.0
+    logon_deviation = logon_count - avg_logon
+    device_deviation = unique_pcs - avg_pcs
+    z_logon = logon_deviation / std_logon if std_logon > 0 else 0.0
+    z_pcs = device_deviation / std_pcs if std_pcs > 0 else 0.0
+    device_ratio = unique_pcs / (avg_pcs + 1.0)
+    burst_score = logon_count / (avg_logon + 1.0)
+    hour_deviation = abs(hour - mean_activity_hour)
 
-    up_logon  = max(0.0, logon_count  - avg_logon)
-    up_device = max(0.0, unique_pcs   - avg_pcs)
-
-    z_logon           = up_logon  / _sl
-    z_pcs             = up_device / _sp
-    logon_deviation   = up_logon
-    device_deviation  = up_device
-    device_ratio      = max(0.0, (unique_pcs / (avg_pcs + 1)) - 0.5)
-    burst_score       = max(0.0, (logon_count / (avg_logon + 1)) - 0.5)
-    hour_deviation    = max(0.0, _cyclical_hour_dist(hour, mean_activity_hour) - 2.0)
-
-    # Session gap
+    # Time since the previous active window, in hours.
     session_gap = 0.0
-    if len(ts_hist) > 1:
-        parsed = sorted(pd.to_datetime(ts_hist, errors="coerce").dropna())
-        gaps   = [(parsed[i] - parsed[i-1]).total_seconds() / 3600
-                  for i in range(1, len(parsed))]
-        typical_gap = float(np.mean(gaps)) if gaps else 4.0
-        last_ts = parsed[-1]
-        cur_ts  = pd.Timestamp(row["window_start"])
-        cur_gap = abs((cur_ts - last_ts).total_seconds()) / 3600.0
-        session_gap = max(0.0, typical_gap - cur_gap)
+    if ts_hist:
+        last_ts = pd.Timestamp(ts_hist[-1])
+        cur_ts = pd.Timestamp(row["window_start"])
+        session_gap = max(0.0, (cur_ts - last_ts).total_seconds() / 3600.0)
 
     logon_logoff_ratio  = logon_count / (logoff_count + 1)
     night_activity_flag = bool(hour >= 22 or hour <= 6)
@@ -114,7 +93,8 @@ def compute_features(df: pd.DataFrame, batch_date: str, cur) -> pd.DataFrame:
     )
     agg["batch_date"] = batch_date
 
-    # Fetch per-user history from DB (last 20 records per user)
+    # Fetch each user's 20 most recent windows before this upload. The SQL
+    # cutoff prevents a backfilled upload from using future records as history.
     user_ids = agg["user_id"].unique().tolist()
     history_map: dict[str, dict] = {}
 
@@ -122,15 +102,22 @@ def compute_features(df: pd.DataFrame, batch_date: str, cur) -> pd.DataFrame:
         placeholders = ",".join(["%s"] * len(user_ids))
         cur.execute(
             f"""
-            SELECT DISTINCT ON (user_id, window_start)
-                user_id, window_start,
-                logon_count, unique_pcs
-            FROM features.user_behavior_features
-            WHERE user_id = ANY(ARRAY[{placeholders}]::uuid[])
+            SELECT user_id, window_start, logon_count, unique_pcs
+            FROM (
+                SELECT
+                    user_id, window_start, logon_count, unique_pcs,
+                    ROW_NUMBER() OVER (
+                        PARTITION BY user_id
+                    ORDER BY window_start DESC
+                    ) AS rn
+                FROM features.user_behavior_features
+                WHERE user_id = ANY(ARRAY[{placeholders}]::uuid[])
+                  AND window_start < %s
+            ) ranked
+            WHERE rn <= 20
             ORDER BY user_id, window_start DESC
-            LIMIT 20
             """,
-            user_ids,
+            [*user_ids, agg["window_start"].min()],
         )
         rows = cur.fetchall()
         for row in rows:
@@ -141,17 +128,30 @@ def compute_features(df: pd.DataFrame, batch_date: str, cur) -> pd.DataFrame:
                     "unique_pcs_history":  [],
                     "past_timestamps":     [],
                 }
-            history_map[uid]["logon_counts"].append(int(row["logon_count"] or 1))
-            history_map[uid]["unique_pcs_history"].append(int(row["unique_pcs"] or 1))
+            history_map[uid]["logon_counts"].append(int(row["logon_count"] or 0))
+            history_map[uid]["unique_pcs_history"].append(int(row["unique_pcs"] or 0))
             history_map[uid]["past_timestamps"].append(str(row["window_start"]))
 
-    # Compute features row-by-row
+    # Process chronologically and add each current window to history so later
+    # windows in this upload receive the same causal rolling baseline as training.
     feature_rows = []
-    for _, row in agg.iterrows():
-        uid   = str(row["user_id"])
-        hist  = history_map.get(uid, {})
-        feats = _compute_features_for_window(row, hist)
-        feature_rows.append({**row.to_dict(), **feats})
+    for uid, user_windows in agg.sort_values(["user_id", "window_start"]).groupby("user_id", sort=False):
+        uid = str(uid)
+        hist = history_map.setdefault(uid, {
+            "logon_counts": [], "unique_pcs_history": [], "past_timestamps": [],
+        })
+        # The database query is descending for an efficient top-20 lookup;
+        # reverse its values before appending new windows.
+        for key in ("logon_counts", "unique_pcs_history", "past_timestamps"):
+            hist[key].reverse()
+        for _, row in user_windows.iterrows():
+            feats = _compute_features_for_window(row, hist)
+            feature_rows.append({**row.to_dict(), **feats})
+            hist["logon_counts"].append(int(row["logon_count"] or 0))
+            hist["unique_pcs_history"].append(int(row["unique_pcs"] or 0))
+            hist["past_timestamps"].append(str(row["window_start"]))
+            for key in ("logon_counts", "unique_pcs_history", "past_timestamps"):
+                hist[key] = hist[key][-HISTORY_WINDOW:]
 
     result = pd.DataFrame(feature_rows)
     logger.info("Computed %d hourly windows for %d users",

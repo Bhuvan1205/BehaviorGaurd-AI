@@ -1,0 +1,28 @@
+{
+  "model": "IsolationForest",
+  "feature_contract": "causal_previous_20_user_windows_v1",
+  "history_window": 20,
+  "features": [
+    "z_logon",
+    "z_pcs",
+    "logon_deviation",
+    "device_deviation",
+    "device_ratio",
+    "burst_score",
+    "hour_deviation",
+    "session_gap",
+    "logon_logoff_ratio",
+    "night_activity_flag"
+  ],
+  "training_windows": 3366264,
+  "training_users": 4000,
+  "first_window": "2010-01-02 02:00:00",
+  "last_window": "2011-06-01 07:00:00",
+  "contamination": 0.06,
+  "random_state": 42,
+  "sklearn_version": "1.3.2",
+  "scaler": "StandardScaler",
+  "contamination_threshold_isolation_forest_predict": 0.06,
+  "primary_alert_rule": "hdbscan_risk_score_gt_0.6",
+  "isolation_forest_role": "separate_diagnostic_only"
+}
