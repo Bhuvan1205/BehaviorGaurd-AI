@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software or its evaluation, please cite it as below."
+title: "BehaviorGuard-AI: A Context Aware UEBA Framework for Insider Threat Detection Using Unsupervised Behavioral Analytics"
+type: software
+authors:
+  - given-names: Bhuvanesh
+    family-names: Vinjamuri
+    affiliation: "MVSR Engineering College, Hyderabad"
+  - given-names: Sreehitha
+    family-names: Gennepally
+    affiliation: "MVSR Engineering College, Hyderabad"
+  - given-names: Mohammed Abrar Hamed
+    family-names: Khan
+    affiliation: "MVSR Engineering College, Hyderabad"
+repository-code: "https://github.com/Bhuvan1205/BehaviorGaurd-AI"
+keywords:
+  - insider threat detection
+  - UEBA
+  - anomaly detection
+  - isolation forest
+  - HDBSCAN
+  - CERT insider threat dataset
+references:
+  - type: dataset
+    title: "Insider Threat Test Dataset"
+    authors:
+      - family-names: Lindauer
+        given-names: Brian
+    year: 2020
+    publisher:
+      name: "Carnegie Mellon University"
+    doi: "10.1184/R1/12841247.v1"
+    license: CC-BY-4.0
