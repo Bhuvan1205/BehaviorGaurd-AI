@@ -850,7 +850,9 @@ def _run_pipeline_job(job_id: str, file_path: str, batch_date: str) -> None:
 @router.post("/pipeline/upload-log")
 async def upload_log(
     background_tasks: BackgroundTasks,
-    file: UploadFile = File(..., description="CSV log file (columns: user_id, timestamp, logon_count, logoff_count, unique_pcs)"),
+    file: UploadFile = File(..., description="CSV log file (columns: user_id, timestamp, logon_count, logoff_count, unique_pcs). "
+                                              "With BEHAVIORGUARD_MODEL=e9, raw events are also accepted: user_id, timestamp, pc, "
+                                              "activity (Logon/Logoff/Connect/Disconnect, so USB events can be in the same file)."),
     batch_date: Optional[str] = Query(
         default=None,
         description="Date for this batch (YYYY-MM-DD). Defaults to today's UTC date.",
@@ -944,6 +946,109 @@ async def upload_log(
         "batch_date":  batch_date,
         "file_saved":  dest_path,
         "message":     "Pipeline started. Poll /pipeline/status/{job_id} for results.",
+    }
+
+
+# ---------------------------------------------------------------------------
+# LIVE (STREAMING) SCORING — only when BEHAVIORGUARD_MODEL=e9
+# ---------------------------------------------------------------------------
+
+class StreamEvent(BaseModel):
+    user_id: str            # employee id, as in uploads
+    timestamp: str          # e.g. 2026-06-13 08:25:00
+    pc: str
+    activity: str           # Logon | Logoff | Connect | Disconnect (USB)
+
+
+class StreamBatch(BaseModel):
+    events: list[StreamEvent]
+
+
+def _stream_guard(authorization: Optional[str], require_e9: bool = True):
+    from app.services import e9_scorer
+    conn, cur = get_cursor()
+    try:
+        get_current_admin(cur, authorization)
+        if require_e9 and not e9_scorer.is_enabled():
+            raise HTTPException(status_code=409, detail="Live scoring needs BEHAVIORGUARD_MODEL=e9 (default model is v6).")
+    except Exception:
+        cur.close()
+        conn.close()
+        raise
+    return conn, cur
+
+
+def _stream_score(events, authorization: Optional[str], flush: bool) -> dict:
+    import pandas as pd
+    from app.services import e9_scorer
+    from app.services.batch_pipeline import persist_e9_windows, score_e9_events
+    conn, cur = _stream_guard(authorization)
+    try:
+        df_events = pd.DataFrame([e.model_dump() for e in events]) if events else \
+            pd.DataFrame(columns=["user_id", "timestamp", "pc", "activity"])
+        scored = score_e9_events(df_events, cur, flush=flush)
+        alerts = persist_e9_windows(scored, conn, cur, batch_date=None)
+        conn.commit()
+        flagged = scored[scored["new_userday_alert"]] if not scored.empty else scored
+        employee_of = {}
+        if not flagged.empty:
+            cur.execute(
+                "SELECT user_id::text AS user_id, employee_id FROM core.users WHERE user_id = ANY(%s::uuid[])",
+                (flagged["user_id"].astype(str).unique().tolist(),),
+            )
+            employee_of = {row["user_id"]: row["employee_id"] for row in cur.fetchall()}
+        e9_scorer.save_scorer()
+    except HTTPException:
+        conn.rollback()
+        raise
+    except Exception as exc:
+        conn.rollback()
+        logger.exception("Live scoring failed")
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+    finally:
+        cur.close()
+        conn.close()
+    return {
+        "events_received": len(events),
+        "windows_closed": int(len(scored)),
+        "new_alerts_created": alerts,
+        "flagged_user_days": [
+            {"employee_id": employee_of.get(str(r.user_id), str(r.user_id)), "window_start": r.window_start.isoformat(), "risk_score": round(float(r.risk_score), 4)}
+            for r in flagged.itertuples()
+        ],
+    }
+
+
+@router.post("/stream/events")
+def stream_events(batch: StreamBatch, authorization: Optional[str] = Header(default=None)):
+    """Add raw logon/logoff/USB events. Windows close when event time passes the top of the hour;
+    closed windows are scored at once and alerts raised (max one per user per day)."""
+    return _stream_score(batch.events, authorization, flush=False)
+
+
+@router.post("/stream/flush")
+def stream_flush(authorization: Optional[str] = Header(default=None)):
+    """Close and score all open windows now (e.g. at the top of each hour from a scheduler)."""
+    return _stream_score([], authorization, flush=True)
+
+
+@router.get("/stream/status")
+def stream_status(authorization: Optional[str] = Header(default=None)):
+    from app.services import e9_scorer
+    conn, cur = _stream_guard(authorization, require_e9=False)
+    cur.close()
+    conn.close()
+    if not e9_scorer.is_enabled():
+        return {"model": e9_scorer.model_mode(), "live_scoring": False}
+    sc = e9_scorer.get_scorer()
+    import pandas as pd
+    return {
+        "model": "e9",
+        "live_scoring": True,
+        "open_windows": len(sc.open),
+        "users_tracked": len(sc.users),
+        "current_hour": pd.Timestamp(sc.watermark).isoformat() if sc.watermark is not None else None,
+        "alert_budget_per_day_per_1000_users": int(e9_scorer.os.getenv("BEHAVIORGUARD_E9_BUDGET", "50")),
     }
 
 

@@ -81,8 +81,18 @@ paper_visuals/, BehaviorGuard-Paper1.pdf    Paper material
 
 - **Run the app:** see `DEPLOYMENT.md` (Docker Compose locally, or free-tier cloud). It needs PostgreSQL. An OpenAI key is optional and only used by the email stage.
 - **Reproduce the evaluation:** see `eval/docs/01_TESTING_PIPELINE.md`, section 1.9.
-- **Load the current model:** `cd eval/models/e9_release && python reassemble.py`, then `joblib.load("e9_release.joblib")`
-  (scikit-learn 1.10, hdbscan 0.8.44). Streaming use: `eval/scripts/e9c_stream.py`.
+- **Choose the model (switch).** The app still runs the V6 pipeline by default. Set `BEHAVIORGUARD_MODEL=e9` to use the
+  improved E9 model. In E9 mode:
+  - `POST /pipeline/upload-log` also accepts raw event files with columns `user_id, timestamp, pc, activity` (or CERT's
+    `date, user, pc, activity`), where activity is Logon, Logoff, Connect or Disconnect (USB). Pre-aggregated window files
+    still go through V6.
+  - Live scoring: `POST /stream/events` takes event batches and scores each user-hour window as soon as it closes;
+    `POST /stream/flush` closes all open windows; `GET /stream/status` shows the stream state. All need an admin login.
+  - Other settings: `BEHAVIORGUARD_E9_BUDGET` (alerts per day per 1,000 users, default 50), `BEHAVIORGUARD_E9_BUNDLE`
+    and `BEHAVIORGUARD_E9_STATE` (default `data/e9_state/state.pkl`).
+  - The app's model copy is `notebooks/models/e9_release/` (rebuilt for scikit-learn 1.3.2, see its `metadata.json`).
+    The evaluated copy is `eval/models/e9_release/` (scikit-learn 1.10, hdbscan 0.8.44); streaming prototype `eval/scripts/e9c_stream.py`.
+  - Try it: upload `data/demo_raw_events.csv`, or replay it live with `tools/stream_smoke_test.py`.
 
 ## Data
 
@@ -94,4 +104,5 @@ CERT is synthetic. Results describe its scripted insider scenarios, not a real o
 - Scored inputs are logon and USB only. Email has its own stage, which still needs hardening against prompt injection. Web and file activity are not used.
 - Alerts arrive within about an hour, because windows are hourly. Faster per-event scoring has not been tested.
 - The combiner was trained on three CERT scenarios. Performance on other attack types is unknown.
-- Next: move the E9 model and streaming loop into the app, ingest device logs, harden the email stage, and schedule monthly refits with a held-out recall check.
+- E9 mode keeps its stream state in one process and one file. Run a single API worker in E9 mode, or move the state to a shared store first.
+- Next: make E9 the default once it has run alongside V6 for a while, harden the email stage, and schedule monthly refits with a held-out recall check.

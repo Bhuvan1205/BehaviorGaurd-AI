@@ -34,7 +34,12 @@ The easiest way to run the entire stack (PostgreSQL + FastAPI + React) locally i
    - **FastAPI Documentation (Swagger)**: [http://localhost:8000/docs](http://localhost:8000/docs)
    - **Database Connection**: `postgresql://postgres:<DB_PASSWORD>@localhost:5433/behavior_guard_ai` (use the password set for `POSTGRES_PASSWORD` / `DB_PASSWORD`; do not commit real passwords)
 
-3. **Shutdown**:
+3. **Optional: switch to the improved E9 model**. Add `- BEHAVIORGUARD_MODEL=e9` to the backend's `environment:` list in
+   `docker-compose.yml` (default is `v6`, the original pipeline). E9 mode adds raw logon/USB event uploads and the live
+   `/stream/*` endpoints. Run one backend worker in this mode, since stream state is kept in `data/e9_state/state.pkl`.
+   The model parts in `notebooks/models/e9_release/` must be present (they are git-ignored because of their size).
+
+4. **Shutdown**:
    ```bash
    docker compose down
    ```

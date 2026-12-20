@@ -1,2 +1,4 @@
 # Runtime version used to train the causal Isolation Forest artifacts.
 scikit-learn==1.3.2
+# Needed only when BEHAVIORGUARD_MODEL=e9 (HDBSCAN approximate_predict inside the E9 bundle).
+hdbscan==0.8.33

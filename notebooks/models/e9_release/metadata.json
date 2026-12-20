@@ -1,0 +1,50 @@
+{
+ "name": "BehaviorGuard E9 window scorer",
+ "frozen": "2026-12-20",
+ "trained_on": "CERT r4.2 (1,000 users, 70 insiders), logon + device logs; labels used only by the GBM combiner",
+ "selected_on": "CERT r5.2 validation half (e9_split_r52.csv)",
+ "features_app": [
+  "z_logon",
+  "z_pcs",
+  "logon_deviation",
+  "device_deviation",
+  "device_ratio",
+  "burst_score",
+  "hour_deviation",
+  "session_gap",
+  "logon_logoff_ratio",
+  "night_activity_flag"
+ ],
+ "features_new": [
+  "new_pc_logons",
+  "foreign_pc",
+  "hour_rarity",
+  "weekend_rarity",
+  "usb_connects",
+  "usb_rarity",
+  "usb_day_burst",
+  "usb_offhours"
+ ],
+ "history_window": 20,
+ "score": "max(rank(GBM), rank(0.3*rank(IF) + 0.7*rank(V3))), ranks relative to r4.2 training scores",
+ "userday_thresholds_alerts_per_day_per_1000_users": {
+  "2": 0.9992225965275978,
+  "5": 0.9982170308142915,
+  "10": 0.9965868580614056,
+  "20": 0.9929104519986909,
+  "50": 0.9795448937600209,
+  "100": 0.9472067676430841
+ },
+ "recommended_userday_budget": 50,
+ "window_thresholds_flag_rate": {
+  "1%": 0.9947202638009764,
+  "2%": 0.9892576261422307,
+  "5%": 0.9716603913447015,
+  "10%": 0.9399813547055624
+ },
+ "sklearn_version": "1.3.2",
+ "hdbscan_version": "0.8.33",
+ "sha256": "09e069adf5fea29689a1c06ec6f3dbf3ee935572cd8ce4a10d40f25718d9d823",
+ "size_mb": 98.9,
+ "note": "App build: refit with scikit-learn 1.3.2 to match the app's pinned runtime (same code, data and seeds as eval/models/e9_release, which was built with scikit-learn 1.10). Validation (r5.2 half A) at 50 alerts/day/1000 users: malicious user-day recall 0.489 and 48/49 insiders vs 0.521 and 49/49 for the 1.10 build; window-score Spearman 0.989. The sealed test half was not re-scored."
+}

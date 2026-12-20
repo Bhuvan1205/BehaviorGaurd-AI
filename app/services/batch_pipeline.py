@@ -23,6 +23,7 @@ import pandas as pd
 from app.api.db import get_cursor
 from app.services.feature_engine import compute_features, write_features_to_db, IF_FEATURES
 from app.services.inference import run_inference
+from app.services import e9_scorer
 
 logger = logging.getLogger(__name__)
 
@@ -95,13 +96,13 @@ def _step1_load_log(log_file_path: str, cur) -> pd.DataFrame:
 # Step 4 — Bulk insert risk scores with V6 columns
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _write_risk_scores(df: pd.DataFrame, batch_date: str, conn, cur) -> None:
+def _write_risk_scores(df: pd.DataFrame, batch_date: str, conn, cur, features: list | None = None) -> None:
     logger.info("Step 4 — Writing %d risk scores to DB ...", len(df))
 
     records = []
     for _, row in df.iterrows():
         fv = {f: (bool(row[f]) if f == "night_activity_flag" else float(row.get(f, 0)))
-              for f in IF_FEATURES}
+              for f in (features or IF_FEATURES)}
         records.append((
             str(row["user_id"]),
             batch_date,
@@ -209,6 +210,116 @@ def _alert_check(df: pd.DataFrame, batch_date: str, conn, cur) -> int:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# E9 model path (only when BEHAVIORGUARD_MODEL=e9; see app/services/e9_scorer.py)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _read_log_file(log_file_path: str) -> pd.DataFrame:
+    ext = os.path.splitext(log_file_path.lower())[1]
+    return pd.read_excel(log_file_path) if ext in [".xlsx", ".xls"] else pd.read_csv(log_file_path)
+
+
+def _map_employee_ids(df: pd.DataFrame, cur) -> pd.DataFrame:
+    """Map employee_id (as uploaded) to the internal UUID; drop unknown users."""
+    employee_ids = df["user_id"].dropna().astype(str).unique().tolist()
+    if not employee_ids:
+        return df.iloc[0:0].copy()
+    cur.execute(
+        "SELECT user_id::text AS user_id, employee_id FROM core.users WHERE employee_id = ANY(%s)",
+        (employee_ids,),
+    )
+    id_map = {row["employee_id"]: str(row["user_id"]) for row in cur.fetchall()}
+    df = df.copy()
+    df["user_id"] = df["user_id"].astype(str).map(id_map)
+    dropped = int(df["user_id"].isna().sum())
+    if dropped:
+        logger.info("E9: dropped %d events from unknown employee ids", dropped)
+    return df.dropna(subset=["user_id"])
+
+
+def _role_names(user_ids: list, cur) -> dict:
+    if not user_ids:
+        return {}
+    cur.execute(
+        """
+        SELECT u.user_id::text AS user_id, r.role_name
+        FROM core.users u LEFT JOIN core.roles r ON r.role_id = u.role_id
+        WHERE u.user_id = ANY(%s::uuid[])
+        """,
+        (list(user_ids),),
+    )
+    return {str(row["user_id"]): row["role_name"] for row in cur.fetchall()}
+
+
+def persist_e9_windows(df: pd.DataFrame, conn, cur, batch_date: str | None = None) -> int:
+    """Write E9-scored windows (features, risk scores) and raise one alert per flagged user-day.
+    batch_date=None uses each window's own date (streaming). Returns the number of new alerts."""
+    if df.empty:
+        return 0
+    feats = e9_scorer.APP_FEATURES + e9_scorer.NEW_FEATURES
+    df = df.copy()
+    df["night_activity_flag"] = df["night_activity_flag"].astype(bool)
+    dates = df["window_start"].dt.strftime("%Y-%m-%d") if batch_date is None else pd.Series(batch_date, index=df.index)
+    alerts = 0
+    for bd, part in df.groupby(dates.values):
+        write_features_to_db(part, bd, cur)
+        _write_risk_scores(part, bd, conn, cur, features=feats)
+        for user_id, rows in part[part["new_userday_alert"]].groupby("user_id"):
+            cur.execute(
+                "UPDATE security.risk_scores SET alert_flag = TRUE "
+                "WHERE user_id = %s::uuid AND batch_date = %s AND anomaly_flag = TRUE",
+                (user_id, bd),
+            )
+            cur.execute(
+                """
+                INSERT INTO security.alerts (user_id, batch_date, anomaly_count, window_days, severity, status)
+                SELECT %s::uuid, %s, %s, 1, 'HIGH', 'OPEN'
+                WHERE NOT EXISTS (SELECT 1 FROM security.alerts WHERE user_id = %s::uuid AND status = 'OPEN')
+                """,
+                (user_id, bd, int(rows["window_start"].dt.normalize().nunique()), user_id),
+            )
+            alerts += max(cur.rowcount, 0)
+    return alerts
+
+
+def score_e9_events(events: pd.DataFrame, cur, flush: bool) -> pd.DataFrame:
+    """Feed raw events (employee ids) to the shared E9 scorer; return the windows that closed, scored."""
+    events = _map_employee_ids(e9_scorer.normalize_event_columns(events), cur)
+    scorer = e9_scorer.get_scorer()
+    closed = scorer.add_events(events) if not events.empty else []
+    if flush:
+        closed += scorer.flush()
+    roles = _role_names(sorted({r["user_id"] for r in closed}), cur)
+    return scorer.score(closed, roles)
+
+
+def _run_e9_batch(raw: pd.DataFrame, batch_date: str, conn, cur, t_start: float) -> dict:
+    logger.info("E9 model: scoring %d raw events (logon/logoff/USB)", len(raw))
+    df_scored = score_e9_events(raw, cur, flush=True)
+    alerts_generated = persist_e9_windows(df_scored, conn, cur, batch_date=batch_date)
+    conn.commit()
+    e9_scorer.save_scorer()
+    email_summary = {}
+    if not df_scored.empty:
+        try:
+            from app.services.email_pipeline import run_email_pipeline_for_batch
+            email_summary = run_email_pipeline_for_batch(batch_date, df_scored)
+        except Exception as e:
+            logger.error("Failed to run email RAG pipeline in batch: %s", e)
+    return {
+        "model":                    "e9",
+        "batch_date":               batch_date,
+        "total_records":            int(len(df_scored)),
+        "total_users":              int(df_scored["user_id"].nunique()) if not df_scored.empty else 0,
+        "anomalies_detected":       int(df_scored["anomaly_flag"].sum()) if not df_scored.empty else 0,
+        "alerts_generated":         alerts_generated,
+        "noise_points":             int(df_scored["is_noise"].sum()) if not df_scored.empty else 0,
+        "processing_time_seconds":  round(time.perf_counter() - t_start, 2),
+        "email_audits_status":      email_summary.get("status", "skipped"),
+        "email_audited_count":      email_summary.get("analyzed_users_count", 0),
+    }
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Main entry point
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -236,6 +347,15 @@ def run_batch_pipeline(log_file_path: str, batch_date: str) -> dict:
 
     conn, cur = get_cursor()
     try:
+        # Optional E9 model (BEHAVIORGUARD_MODEL=e9) for raw event files (user_id, timestamp, pc, activity).
+        # Pre-aggregated window files always use the V6 pipeline below.
+        if e9_scorer.is_enabled():
+            raw = _read_log_file(log_file_path)
+            if e9_scorer.is_raw_event_file(raw):
+                return _run_e9_batch(raw, batch_date, conn, cur, t_start)
+            logger.warning("BEHAVIORGUARD_MODEL=e9 but this upload has no pc/activity columns "
+                           "(pre-aggregated windows); using the V6 pipeline for it.")
+
         # Step 1: Load Log Data
         df = _step1_load_log(log_file_path, cur)
         if df.empty:
