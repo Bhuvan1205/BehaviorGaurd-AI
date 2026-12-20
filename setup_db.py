@@ -45,7 +45,7 @@ def setup_db():
     conn = psycopg2.connect(
         dbname=os.getenv("DB_NAME", "behavior_guard_ai"),
         user=os.getenv("DB_USER", "postgres"),
-        password=os.getenv("DB_PASSWORD", "REDACTED_DB_PASSWORD"),
+        password=os.getenv("DB_PASSWORD", ""),
         host=os.getenv("DB_HOST", "localhost"),
         port=os.getenv("DB_PORT", "5433")
     )
@@ -164,7 +164,7 @@ def setup_db():
                 success_count += 1
             except Exception as e:
                 err_msg = str(e).lower()
-                # Ignore expected warnings when running on cloud databases (e.g. Supabase, Neon)
+                # Ignore expected warnings when running on cloud databases (e.g. hosted PostgreSQL)
                 if any(x in err_msg for x in ["already exists", "permission denied", "must be superuser", "role", "grant", "connect", "empty query", "does not exist", "multiple primary keys", "not partitioned"]):
                     ignored_count += 1
                 else:

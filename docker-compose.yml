@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: behavior_guard_ai
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: REDACTED_DB_PASSWORD
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     ports:
       # Map standard 5432 in container to 5433 on host
       # This allows existing local python scripts to connect on 5433
@@ -32,7 +32,7 @@ services:
       - DB_PORT=5432
       - DB_NAME=behavior_guard_ai
       - DB_USER=postgres
-      - DB_PASSWORD=REDACTED_DB_PASSWORD
+      - DB_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in .env}
       - SEED_DEMO_DATA=true # Auto-seeding initial demo database on first boot
       # Pass through OpenAI keys from host environment/.env if present
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}

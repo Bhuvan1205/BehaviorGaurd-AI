@@ -14,7 +14,7 @@ cur.execute(
     ('features', 'user_behavior_features')
 )
 rows = cur.fetchall()
-print('=== features.user_behavior_features columns in Supabase ===')
+print('=== features.user_behavior_features columns ===')
 for r in rows:
     print(f"  {r['column_name']} ({r['data_type']})")
 

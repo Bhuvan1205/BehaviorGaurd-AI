@@ -9,7 +9,7 @@ import pandas as pd
 DB_CONFIG = {
     "dbname": "behavior_guard_ai",
     "user": "postgres",
-    "password": "REDACTED_DB_PASSWORD",
+    "password": os.getenv("DB_PASSWORD", ""),
     "host": "localhost",
     "port": "5433"
 }

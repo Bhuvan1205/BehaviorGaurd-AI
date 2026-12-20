@@ -14,6 +14,7 @@ Run from the project root inside the backend venv:
     python notebooks/db_migration_flatten.py
 """
 
+import os
 import psycopg2
 
 # ─── Connection ──────────────────────────────────────────────────────────────
@@ -21,7 +22,7 @@ import psycopg2
 conn = psycopg2.connect(
     dbname="behavior_guard_ai",
     user="postgres",
-    password="REDACTED_DB_PASSWORD",
+    password=os.getenv("DB_PASSWORD", ""),
     host="localhost",
     port="5433",
 )

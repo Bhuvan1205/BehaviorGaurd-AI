@@ -6,7 +6,7 @@ python -c "
 import os, sys, time, psycopg2
 dbname = os.getenv('DB_NAME', 'behavior_guard_ai')
 user = os.getenv('DB_USER', 'postgres')
-password = os.getenv('DB_PASSWORD', 'REDACTED_DB_PASSWORD')
+password = os.getenv('DB_PASSWORD', '')
 host = os.getenv('DB_HOST', 'localhost')
 port = os.getenv('DB_PORT', '5433')
 attempts = 0

@@ -79,7 +79,7 @@ paper_visuals/, BehaviorGuard-Paper1.pdf    Paper material
 
 ## Getting started
 
-- **Run the app:** see `DEPLOYMENT.md` (Docker Compose locally, or free-tier cloud). It needs PostgreSQL. An OpenAI key is optional and only used by the email stage.
+- **Run the app:** see `DEPLOYMENT.md` (Docker Compose, local). It needs PostgreSQL and a `DB_PASSWORD` in `.env`. An OpenAI key is optional and only used by the email stage.
 - **Reproduce the evaluation:** see `eval/docs/01_TESTING_PIPELINE.md`, section 1.9.
 - **Choose the model (switch).** The app still runs the V6 pipeline by default. Set `BEHAVIORGUARD_MODEL=e9` to use the
   improved E9 model. In E9 mode:
