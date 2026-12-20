@@ -7,6 +7,11 @@ export const useAppStore = create((set, get) => ({
   isLoadingUsers: false,
   usersError: "",
   _refreshInterval: null,
+  mobileSidebarOpen: false,
+
+  setMobileSidebarOpen(open) {
+    set({ mobileSidebarOpen: open });
+  },
 
   async loadUsers() {
     if (get().isLoadingUsers) {

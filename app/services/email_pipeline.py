@@ -400,6 +400,24 @@ def run_email_pipeline_for_batch(batch_date: str, df_scored: pd.DataFrame) -> di
 
     conn, cur = get_cursor()
     try:
+        # Check if there are any email events at all matching this batch's anomalous windows
+        cur.execute(
+            """
+            SELECT COUNT(1) AS email_count
+            FROM events.email_events e
+            JOIN security.risk_scores r 
+              ON r.user_id = e.user_id 
+             AND e.email_date >= r.window_start 
+             AND e.email_date < r.window_start + INTERVAL '1 hour'
+            WHERE r.batch_date = %s
+            """,
+            (batch_date,),
+        )
+        total_emails_for_batch = cur.fetchone()["email_count"]
+        if total_emails_for_batch == 0:
+            logger.info("No email events found for batch_date=%s. Skipping email RAG audit.", batch_date)
+            return {"status": "skipped", "analyzed_users_count": 0}
+
         for user_id in top_users:
             logger.info("Evaluating emails for top anomalous user user_id=%s", user_id)
 

@@ -48,6 +48,7 @@ export function EmailSecurityDashboard() {
   
   // Policies Tab State
   const [rawPolicy, setRawPolicy] = useState("");
+  const [policyError, setPolicyError] = useState("");
   const [policySearch, setPolicySearch] = useState("");
   const [selectedPolicySection, setSelectedPolicySection] = useState(0);
   const [isLoadingPolicy, setIsLoadingPolicy] = useState(false);
@@ -94,15 +95,19 @@ export function EmailSecurityDashboard() {
   }, [selectedBatch]);
 
   // Fetch Policy Document
+  // Guard: skip if not on policies tab OR already fetched successfully.
+  // policyError is intentionally NOT in the guard so a tab-click retry works.
   useEffect(() => {
     if (activeTab !== "policies" || rawPolicy) return;
     const fetchPolicy = async () => {
       setIsLoadingPolicy(true);
+      setPolicyError("");
       try {
         const data = await getEmailPolicy();
         setRawPolicy(data.policy || "");
       } catch (err) {
         console.error("Error fetching policy document:", err);
+        setPolicyError(err.message || "Failed to load policy document.");
       } finally {
         setIsLoadingPolicy(false);
       }
@@ -248,13 +253,15 @@ export function EmailSecurityDashboard() {
             Audit Center
           </button>
           <button
-            onClick={() => setActiveTab("policies")}
+            onClick={() => {
+              // Clear error so the fetch guard allows a fresh retry
+              setPolicyError("");
+              setActiveTab("policies");
+            }}
             className={`flex items-center gap-2 border-b-2 px-6 py-3.5 text-sm font-semibold transition-all ${
               activeTab === "policies"
-                ? "border-transparent text-slate-400 hover:text-slate-200"
-                : "border-transparent text-slate-400"
-            } ${
-              activeTab === "policies" ? "border-cyan-400 text-cyan-300" : ""
+                ? "border-cyan-400 text-cyan-300"
+                : "border-transparent text-slate-400 hover:text-slate-200"
             }`}
           >
             <BookOpen size={16} />
@@ -474,6 +481,21 @@ export function EmailSecurityDashboard() {
               <div className="py-24 text-center text-slate-500 space-y-3">
                 <RefreshCw size={28} className="animate-spin mx-auto text-cyan-400" />
                 <p className="text-sm">Loading security policy documents...</p>
+              </div>
+            ) : policyError ? (
+              <div className="py-24 text-center space-y-4">
+                <RefreshCw size={28} className="mx-auto text-rose-500 opacity-60" />
+                <p className="text-sm font-semibold text-rose-400">Failed to load policy document</p>
+                <p className="text-xs text-slate-500 max-w-xs mx-auto">{policyError}</p>
+                <button
+                  onClick={() => {
+                    setPolicyError("");
+                    // rawPolicy is still "" so the useEffect guard will allow a re-fetch
+                  }}
+                  className="mt-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/[0.08] transition"
+                >
+                  Retry
+                </button>
               </div>
             ) : filteredPolicySections[selectedPolicySection] ? (
               <article className="space-y-6">
