@@ -32,7 +32,7 @@ The easiest way to run the entire stack (PostgreSQL + FastAPI + React) locally i
 2. **Access the Services**:
    - **Frontend Dashboard**: [http://localhost:3000](http://localhost:3000)
    - **FastAPI Documentation (Swagger)**: [http://localhost:8000/docs](http://localhost:8000/docs)
-   - **Database Connection**: `postgresql://postgres:REDACTED_DB_PASSWORD@localhost:5433/behavior_guard_ai`
+   - **Database Connection**: `postgresql://postgres:<DB_PASSWORD>@localhost:5433/behavior_guard_ai` (use the password set for `POSTGRES_PASSWORD` / `DB_PASSWORD`; do not commit real passwords)
 
 3. **Shutdown**:
    ```bash
