@@ -8,6 +8,8 @@
 ![React](https://img.shields.io/badge/React-dashboard-61DAFB?logo=react&logoColor=black)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-4169E1?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
+[![CI](https://github.com/Bhuvan1205/BehaviorGaurd-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Bhuvan1205/BehaviorGaurd-AI/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <p align="center"><img src="docs/images/ui/dashboard.png" alt="BehaviorGuard-AI organization dashboard (synthetic demo data)" width="900"></p>
 
@@ -147,6 +149,7 @@ docker compose up --build
 - **Citation:** see [CITATION.cff](CITATION.cff).
 - **Team:** Vinjamuri Bhuvanesh, Gennepally Sreehitha, Mohammed Abrar Hamed Khan. Faculty mentor: Dr. Namitha Parati, Department of CSE (Data Science), MVSR Engineering College, Hyderabad.
 - **Contributing:** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **License:** code is released under the [MIT License](LICENSE). The CERT dataset keeps its own CC BY 4.0 license.
 
 ### Limitations
 

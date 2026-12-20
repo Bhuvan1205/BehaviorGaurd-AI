@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Evaluation details
+    url: https://github.com/Bhuvan1205/BehaviorGaurd-AI/blob/main/docs/EVALUATION.md
+    about: Read the evaluation protocol and known limitations before opening a results question.
