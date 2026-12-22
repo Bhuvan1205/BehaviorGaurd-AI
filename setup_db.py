@@ -2,10 +2,54 @@ import psycopg2
 import glob
 import os
 import sqlparse
+from datetime import datetime
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
 load_dotenv()
+
+# Tables that M8 creates in the current flat layout. The old versions have no batch_date column.
+FLAT_TABLES = [
+    ("security", "alerts"),
+    ("security", "risk_scores"),
+    ("features", "user_behavior_features"),
+]
+
+# Migrations that only build or fill the old layout.
+OLD_LAYOUT_FILES = {"DB M2.sql", "DB M3.sql", "DB M4.sql", "DB M5.sql", "DB M7.sql"}
+
+
+def _table_exists(cur, schema, table):
+    cur.execute("SELECT to_regclass(%s)", (f"{schema}.{table}",))
+    return cur.fetchone()[0] is not None
+
+
+def _has_batch_date(cur, schema, table):
+    cur.execute(
+        "SELECT 1 FROM information_schema.columns "
+        "WHERE table_schema = %s AND table_name = %s AND column_name = 'batch_date'",
+        (schema, table),
+    )
+    return cur.fetchone() is not None
+
+
+def _retire_old_tables(cur):
+    """Clear old-layout tables: drop the empty ones, and rename any that hold rows so no data is lost."""
+    for schema, table in FLAT_TABLES + [("security", "risk_scores_old")]:
+        if not _table_exists(cur, schema, table):
+            continue
+        if table != "risk_scores_old" and _has_batch_date(cur, schema, table):
+            continue  # already the current layout
+
+        cur.execute(f"SELECT EXISTS (SELECT 1 FROM {schema}.{table})")
+        if cur.fetchone()[0]:
+            kept_as = f"{table}_legacy_{datetime.now():%Y%m%d%H%M%S}"
+            cur.execute(f"ALTER TABLE {schema}.{table} RENAME TO {kept_as}")
+            print(f"  {schema}.{table} uses the old layout and has data. Kept as {schema}.{kept_as}.")
+        else:
+            cur.execute(f"DROP TABLE {schema}.{table} CASCADE")
+            print(f"  Dropped empty old-layout table {schema}.{table}.")
+
 
 def _tables_ready(cur):
     """Return True if all required flat tables exist with the correct schema."""
@@ -65,31 +109,9 @@ def setup_db():
     except Exception as e:
         print(f"Schema check warning (will run full migrations): {e}")
 
-    # Pre-migration cleanup: check if we need to migrate from partitioned to flat tables
-    try:
-        cur.execute(
-            """
-            SELECT EXISTS (
-                SELECT 1 FROM information_schema.tables
-                WHERE table_schema = 'security' AND table_name = 'risk_scores_old'
-            ) OR EXISTS (
-                SELECT 1 FROM pg_class c
-                JOIN pg_namespace n ON n.oid = c.relnamespace
-                WHERE n.nspname = 'features' AND c.relname = 'user_behavior_features' AND c.relkind = 'p'
-            );
-            """
-        )
-        needs_flattening = cur.fetchone()[0]
-        if needs_flattening:
-            print("Detected legacy partitioned tables or risk_scores_old. Performing one-time flattening drop...")
-            cur.execute("DROP TABLE IF EXISTS security.alerts CASCADE;")
-            cur.execute("DROP TABLE IF EXISTS security.risk_scores CASCADE;")
-            cur.execute("DROP TABLE IF EXISTS security.risk_scores_old CASCADE;")
-            cur.execute("DROP TABLE IF EXISTS security.risk_scores_new CASCADE;")
-            cur.execute("DROP TABLE IF EXISTS features.user_behavior_features CASCADE;")
-            print("One-time flattening drop complete.")
-    except Exception as e:
-        print("Pre-migration cleanup warning:", e)
+    # Tables from the old layout get in the way of the current ones. Clear them first.
+    _retire_old_tables(cur)
+    has_current_tables = any(_table_exists(cur, schema, table) for schema, table in FLAT_TABLES)
 
     sql_files = sorted(glob.glob("Database/DB M*.sql"))
     print(f"Found SQL files: {sql_files}")
@@ -97,6 +119,15 @@ def setup_db():
     db_name = os.getenv("DB_NAME", "behavior_guard_ai")
 
     for file_path in sql_files:
+        name = os.path.basename(file_path)
+        if has_current_tables and name in OLD_LAYOUT_FILES:
+            # These files build the old layout, and M7 would rename the current risk_scores table.
+            print(f"Skipping {name}: current tables already exist.")
+            continue
+        if name == "DB M8.sql":
+            # M1 to M7 leave old-layout tables behind, and M8 only creates tables that are missing.
+            _retire_old_tables(cur)
+
         print(f"Executing {file_path}...")
         with open(file_path, "r", encoding="utf-8") as f:
             sql = f.read()
