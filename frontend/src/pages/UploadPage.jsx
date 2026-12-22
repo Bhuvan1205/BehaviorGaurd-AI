@@ -144,7 +144,7 @@ export function UploadPage() {
           Weekly Ingestion Pipeline
         </h1>
         <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
-          Upload weekly logon logs (CSV or Excel) to run the V6 behavioral anomaly detection pipeline. The pipeline segments users by context, computes deviation features, runs HDBSCAN density clustering, and checks Isolation Forest scores.
+          Upload activity logs (CSV or Excel). Raw events (logons, USB, file copies, email and web metadata) are scored per person per day with the E10 model. Files with weekly pre-aggregated windows are scored with the original V6 pipeline.
         </p>
       </section>
 

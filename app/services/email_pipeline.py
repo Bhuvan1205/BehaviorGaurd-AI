@@ -106,7 +106,7 @@ def fetch_user_emails_for_anomalies(user_id: str, batch_date: str, cur) -> pd.Da
         JOIN security.risk_scores r 
           ON r.user_id = e.user_id 
          AND e.email_date >= r.window_start 
-         AND e.email_date < r.window_start + INTERVAL '1 hour'
+         AND e.email_date < r.window_start + CASE WHEN r.shift = 'All day' THEN INTERVAL '1 day' ELSE INTERVAL '1 hour' END
         WHERE r.user_id = %s::uuid 
           AND r.batch_date = %s
           AND r.anomaly_flag = TRUE
@@ -255,7 +255,7 @@ def run_email_pipeline_for_batch(batch_date: str, df_scored: pd.DataFrame) -> di
             JOIN security.risk_scores r 
               ON r.user_id = e.user_id 
              AND e.email_date >= r.window_start 
-             AND e.email_date < r.window_start + INTERVAL '1 hour'
+             AND e.email_date < r.window_start + CASE WHEN r.shift = 'All day' THEN INTERVAL '1 day' ELSE INTERVAL '1 hour' END
             WHERE r.batch_date = %s
             """,
             (batch_date,),

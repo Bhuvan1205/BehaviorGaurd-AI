@@ -34,8 +34,10 @@ services:
       - DB_USER=postgres
       - DB_PASSWORD=${DB_PASSWORD:?Set DB_PASSWORD in .env}
       - SEED_DEMO_DATA=true # Auto-seeding initial demo database on first boot
-      # Model switch: v6 (default) or e9 (improved model + live /stream endpoints)
-      - BEHAVIORGUARD_MODEL=${BEHAVIORGUARD_MODEL:-v6}
+      # Model for raw event data: e10 (default), e9 or v6
+      - BEHAVIORGUARD_MODEL=${BEHAVIORGUARD_MODEL:-e10}
+      - BEHAVIORGUARD_E10_BUDGET=${BEHAVIORGUARD_E10_BUDGET:-5}
+      - BEHAVIORGUARD_COMPANY_DOMAINS=${BEHAVIORGUARD_COMPANY_DOMAINS:-dtaa.com,behaviorguard.demo}
       - BEHAVIORGUARD_E9_BUDGET=${BEHAVIORGUARD_E9_BUDGET:-50}
       # Pass through OpenAI keys from host environment/.env if present
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
@@ -48,6 +50,9 @@ services:
     volumes:
       # Optional: mount logs or daily upload folder if persistence outside container is needed
       - backend_logs:/workspace/data/daily_logs
+      # Learned history of the E10 / E9 scorers, so a rebuilt container keeps every user's baseline
+      - e10_state:/workspace/data/e10_state
+      - e9_state:/workspace/data/e9_state
 
   frontend:
     build:
@@ -66,3 +71,5 @@ services:
 volumes:
   postgres_data:
   backend_logs:
+  e10_state:
+  e9_state:

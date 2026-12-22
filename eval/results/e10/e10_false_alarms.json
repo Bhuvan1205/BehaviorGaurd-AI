@@ -1,0 +1,135 @@
+{
+ "test_user_days": 345856,
+ "normal_user_days": 345207,
+ "malicious_user_days": 649,
+ "days": 517,
+ "users": 1000,
+ "counts": {
+  "E10@1": {
+   "alerts": 517,
+   "real": 249,
+   "false": 268,
+   "false_alarm_share": 0.5183752417794971,
+   "false_positive_rate": 0.00077634578673086,
+   "false_per_day": 0.5183752417794971,
+   "recall": 0.38366718027734975
+  },
+  "E10@2": {
+   "alerts": 1034,
+   "real": 360,
+   "false": 674,
+   "false_alarm_share": 0.6518375241779497,
+   "false_positive_rate": 0.0019524517173753718,
+   "false_per_day": 1.3036750483558994,
+   "recall": 0.5546995377503852
+  },
+  "E10@5": {
+   "alerts": 2585,
+   "real": 440,
+   "false": 2145,
+   "false_alarm_share": 0.8297872340425532,
+   "false_positive_rate": 0.006213663106483936,
+   "false_per_day": 4.148936170212766,
+   "recall": 0.6779661016949152
+  },
+  "E10@10": {
+   "alerts": 5170,
+   "real": 491,
+   "false": 4679,
+   "false_alarm_share": 0.9050290135396518,
+   "false_positive_rate": 0.01355418632878244,
+   "false_per_day": 9.050290135396517,
+   "recall": 0.7565485362095532
+  },
+  "E10@20": {
+   "alerts": 10340,
+   "real": 531,
+   "false": 9809,
+   "false_alarm_share": 0.9486460348162475,
+   "false_positive_rate": 0.02841483515687689,
+   "false_per_day": 18.97292069632495,
+   "recall": 0.8181818181818182
+  },
+  "E10@50": {
+   "alerts": 25850,
+   "real": 605,
+   "false": 25245,
+   "false_alarm_share": 0.9765957446808511,
+   "false_positive_rate": 0.07313003502246478,
+   "false_per_day": 48.829787234042556,
+   "recall": 0.9322033898305084
+  },
+  "E10@100": {
+   "alerts": 51700,
+   "real": 640,
+   "false": 51060,
+   "false_alarm_share": 0.9876208897485493,
+   "false_positive_rate": 0.14791125324805116,
+   "false_per_day": 98.76208897485493,
+   "recall": 0.9861325115562404
+  },
+  "E9@1": {
+   "alerts": 517,
+   "real": 58,
+   "false": 459,
+   "false_alarm_share": 0.8878143133462283,
+   "false_positive_rate": 0.0013296370004084507,
+   "false_per_day": 0.8878143133462283,
+   "recall": 0.08936825885978428
+  },
+  "E9@2": {
+   "alerts": 1034,
+   "real": 68,
+   "false": 966,
+   "false_alarm_share": 0.9342359767891683,
+   "false_positive_rate": 0.0027983210073955628,
+   "false_per_day": 1.8684719535783365,
+   "recall": 0.10477657935285054
+  },
+  "E9@5": {
+   "alerts": 2585,
+   "real": 104,
+   "false": 2481,
+   "false_alarm_share": 0.9597678916827853,
+   "false_positive_rate": 0.007186992152534566,
+   "false_per_day": 4.7988394584139265,
+   "recall": 0.16024653312788906
+  },
+  "E9@10": {
+   "alerts": 5170,
+   "real": 125,
+   "false": 5045,
+   "false_alarm_share": 0.9758220502901354,
+   "false_positive_rate": 0.014614419753944735,
+   "false_per_day": 9.758220502901354,
+   "recall": 0.1926040061633282
+  },
+  "E9@20": {
+   "alerts": 10340,
+   "real": 165,
+   "false": 10175,
+   "false_alarm_share": 0.9840425531914894,
+   "false_positive_rate": 0.02947506858203918,
+   "false_per_day": 19.680851063829788,
+   "recall": 0.2542372881355932
+  },
+  "E9@50": {
+   "alerts": 25850,
+   "real": 327,
+   "false": 25523,
+   "false_alarm_share": 0.9873500967117989,
+   "false_positive_rate": 0.07393534893556619,
+   "false_per_day": 49.36750483558994,
+   "recall": 0.5038520801232665
+  },
+  "E9@100": {
+   "alerts": 51700,
+   "real": 536,
+   "false": 51164,
+   "false_alarm_share": 0.9896324951644101,
+   "false_positive_rate": 0.14821252176230493,
+   "false_per_day": 98.96324951644101,
+   "recall": 0.8258859784283513
+  }
+ }
+}

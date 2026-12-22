@@ -23,7 +23,7 @@ import pandas as pd
 from app.api.db import get_cursor
 from app.services.feature_engine import compute_features, write_features_to_db, IF_FEATURES
 from app.services.inference import run_inference
-from app.services import e9_scorer
+from app.services import e9_scorer, e10_scorer
 
 logger = logging.getLogger(__name__)
 
@@ -210,7 +210,7 @@ def _alert_check(df: pd.DataFrame, batch_date: str, conn, cur) -> int:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# E9 model path (only when BEHAVIORGUARD_MODEL=e9; see app/services/e9_scorer.py)
+# E9 model path (BEHAVIORGUARD_MODEL=e9; see app/services/e9_scorer.py)
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _read_log_file(log_file_path: str) -> pd.DataFrame:
@@ -320,6 +320,126 @@ def _run_e9_batch(raw: pd.DataFrame, batch_date: str, conn, cur, t_start: float)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# E10 model path (default for raw event files; see app/services/e10_scorer.py)
+# ─────────────────────────────────────────────────────────────────────────────
+
+ALL_DAY = "All day"   # value of risk_scores.shift for E10 rows, which cover a whole user-day
+
+
+def _directory(cur) -> tuple[dict, dict]:
+    """Role name and full name of every user, keyed by UUID."""
+    cur.execute("SELECT u.user_id::text AS user_id, u.full_name, r.role_name "
+                "FROM core.users u LEFT JOIN core.roles r ON r.role_id = u.role_id")
+    rows = cur.fetchall()
+    return {r["user_id"]: r["role_name"] for r in rows}, {r["user_id"]: r["full_name"] for r in rows}
+
+
+def score_e10_events(events: pd.DataFrame, cur, flush: bool) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Feed raw events (employee ids) to the shared E10 scorer. Returns (scored user-days, their logon/USB windows)."""
+    scorer = e10_scorer.get_scorer()
+    roles, names = _directory(cur)
+    parts = []
+    if not events.empty:
+        events = _map_employee_ids(e10_scorer.normalize_event_columns(events), cur)
+        parts.append(scorer.add_events(events, roles, names))
+    if flush:
+        parts.append(scorer.flush(roles, names))
+    join = lambda i: pd.concat([p[i] for p in parts if not p[i].empty], ignore_index=True) \
+        if any(not p[i].empty for p in parts) else pd.DataFrame()
+    return join(0), join(1)
+
+
+def persist_e10_days(days: pd.DataFrame, windows: pd.DataFrame, cur, batch_date: str | None = None) -> int:
+    """Write one risk score per user-day (window_start = midnight, shift = "All day") and the hourly logon features,
+    and raise an alert for each flagged user without an open one. batch_date=None uses each day's own date."""
+    if days.empty:
+        return 0
+    from psycopg2.extras import execute_values
+    if not windows.empty:
+        windows = windows.assign(night_activity_flag=windows["night_activity_flag"].astype(bool))
+        dates = windows["window_start"].dt.strftime("%Y-%m-%d") if batch_date is None else pd.Series(batch_date, index=windows.index)
+        for bd, part in windows.groupby(dates.values):
+            write_features_to_db(part, bd, cur)
+        # detector details shown for the day come from its most unusual hour
+        top = windows.assign(day=windows["window_start"].dt.normalize()).sort_values("e9_unsup").groupby(["user_id", "day"]).tail(1)
+        top = {(r["user_id"], r["day"]): r for r in top.to_dict("records")}
+    else:
+        top = {}
+
+    feats = e10_scorer.get_ranker().features
+    records = []
+    for r in days.to_dict("records"):
+        w = top.get((r["user_id"], r["day"]), {})
+        vector = {f: round(float(r[f]), 6) for f in feats}
+        vector.update({f: round(float(w[f]), 6) for f in e9_scorer.APP_FEATURES if f in w and f != "night_activity_flag"})
+        vector.update(model="e10", e10_rank=round(float(r["e10_rank"]), 6), reasons=r["reasons"],
+                      night_activity_flag=bool(w.get("night_activity_flag", False)))
+        label = int(w.get("hdbscan_label", -1))
+        records.append((
+            r["user_id"], batch_date or r["day"].strftime("%Y-%m-%d"), r["day"].isoformat(), ALL_DAY, r["role_group"],
+            label, label, bool(w.get("is_noise", False)), float(w.get("if_score", 0.0)), float(r["risk_score"]), r["risk_level"],
+            bool(r["anomaly_flag"]), bool(r["anomaly_flag"]), json.dumps(vector),
+            float(w.get("cluster_probability", 0.0)), bool(w.get("if_anomaly", False)),
+        ))
+    execute_values(
+        cur,
+        """
+        INSERT INTO security.risk_scores
+          (user_id, batch_date, window_start, shift, role_group,
+           cluster_id, hdbscan_label, is_noise, if_score, risk_score,
+           risk_level, anomaly_flag, alert_flag, feature_vector,
+           cluster_probability, if_anomaly)
+        VALUES %s
+        """,
+        records,
+        page_size=2000,
+    )
+    alerts = 0
+    for user_id, rows in days[days["anomaly_flag"]].groupby("user_id"):
+        cur.execute(
+            """
+            INSERT INTO security.alerts (user_id, batch_date, anomaly_count, window_days, severity, status)
+            SELECT %s::uuid, %s, %s, 1, 'HIGH', 'OPEN'
+            WHERE NOT EXISTS (SELECT 1 FROM security.alerts WHERE user_id = %s::uuid AND status = 'OPEN')
+            """,
+            (user_id, batch_date or rows["day"].max().strftime("%Y-%m-%d"), len(rows), user_id),
+        )
+        alerts += max(cur.rowcount, 0)
+    return alerts
+
+
+def _run_e10_batch(raw: pd.DataFrame, batch_date: str, conn, cur, t_start: float) -> dict:
+    logger.info("E10 model: scoring %d raw events", len(raw))
+    try:
+        days, windows = score_e10_events(raw, cur, flush=True)
+        alerts_generated = persist_e10_days(days, windows, cur, batch_date=batch_date)
+        conn.commit()
+    except Exception:
+        e10_scorer.discard_unsaved()
+        raise
+    e10_scorer.save_scorer()
+    email_summary = {}
+    if not days.empty:
+        try:
+            from app.services.email_pipeline import run_email_pipeline_for_batch
+            email_summary = run_email_pipeline_for_batch(batch_date, days.assign(window_start=days["day"]))
+        except Exception as e:
+            logger.error("Failed to run email RAG pipeline in batch: %s", e)
+    return {
+        "model":                    "e10",
+        "batch_date":               batch_date,
+        "total_records":            int(len(days)),
+        "total_users":              int(days["user_id"].nunique()) if not days.empty else 0,
+        "anomalies_detected":       int(days["anomaly_flag"].sum()) if not days.empty else 0,
+        "alerts_generated":         alerts_generated,
+        "noise_points":             int(windows["is_noise"].sum()) if not windows.empty else 0,
+        "processing_time_seconds":  round(time.perf_counter() - t_start, 2),
+        "email_audits_status":      email_summary.get("status", "skipped"),
+        "email_audited_count":      email_summary.get("analyzed_users_count", 0),
+    }
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Main entry point
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -347,14 +467,16 @@ def run_batch_pipeline(log_file_path: str, batch_date: str) -> dict:
 
     conn, cur = get_cursor()
     try:
-        # Optional E9 model (BEHAVIORGUARD_MODEL=e9) for raw event files (user_id, timestamp, pc, activity).
-        # Pre-aggregated window files always use the V6 pipeline below.
-        if e9_scorer.is_enabled():
+        # Raw event files (user_id, timestamp, pc, activity, ...) go to E10 (default) or E9.
+        # Pre-aggregated window files do not hold enough detail for them and always use the V6 pipeline below.
+        mode = e9_scorer.model_mode()
+        if mode != "v6":
             raw = _read_log_file(log_file_path)
             if e9_scorer.is_raw_event_file(raw):
-                return _run_e9_batch(raw, batch_date, conn, cur, t_start)
-            logger.warning("BEHAVIORGUARD_MODEL=e9 but this upload has no pc/activity columns "
-                           "(pre-aggregated windows); using the V6 pipeline for it.")
+                run = _run_e10_batch if mode == "e10" else _run_e9_batch
+                return run(raw, batch_date, conn, cur, t_start)
+            logger.warning("This upload has no pc/activity columns (pre-aggregated windows), so it is scored "
+                           "with the V6 pipeline instead of %s.", mode.upper())
 
         # Step 1: Load Log Data
         df = _step1_load_log(log_file_path, cur)

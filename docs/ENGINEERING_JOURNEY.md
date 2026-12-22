@@ -52,6 +52,14 @@ The paper had no evaluation against real insider labels. We built a separate eva
 - **Cleanup.** The hosted demo and every hard-coded credential were removed; configuration comes from `.env`.
 - **Documentation.** The technical report was updated, and this documentation set was written.
 
+## Phase 5: more data, fewer false alarms (Dec 22, 2026)
+
+- **Question.** E9 found every insider only at about 57 alerts a day per 1,000 users, with fewer than 1 in 100 alerts real. Would the logs it ignored help?
+- **Change (E10).** File, email and web logs were added, and a second-stage ranker now scores whole user-days.
+- **Result.** At 5 alerts a day per 1,000 held-out users, malicious days caught rose from 16% to 68%, and real alerts from 4.0% to 17.0%.
+- **What did not help.** Peer-group and event-sequence features added almost nothing once web data was in. Attack scenario 4, absent from training, stayed weak at small budgets.
+- **Integration.** E10 is now the app's default model for raw events, by upload or live stream. The trees are stored as plain arrays, so the app keeps scikit-learn 1.3.2. The app fixes its alert line in advance: at the default setting it caught 71% of malicious days on the held-out users at 6.6 alerts a day, with 86.5% of alerts false.
+
 ## Lessons
 
 1. **Evaluate against ground truth early.** Months of design rested on synthetic labels that turned out to be shuffled.

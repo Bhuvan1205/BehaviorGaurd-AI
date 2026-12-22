@@ -17,6 +17,7 @@
 │       ├── feature_engine.py    10 causal per-user features (previous 20 windows)
 │       ├── inference.py         V6: HDBSCAN per shift × role + IF diagnostic
 │       ├── e9_scorer.py         E9: 18 features, IF + V3 + offline HDBSCAN + combiner, live state
+│       ├── e10_scorer.py        E10 (default): daily ranker over logon, USB, file, email and web data
 │       ├── batch_pipeline.py    Upload → features → model → risk scores → alerts → email stage
 │       └── email_pipeline.py    Heuristic filter + policy-grounded LLM audit (RAG)
 │
@@ -26,9 +27,10 @@
 │
 ├── notebooks/                   Research notebooks V0–V6 and saved app models
 │   ├── V0.ipynb … V6.ipynb
-│   ├── models/causal_*          Causal Isolation Forest used by the app (V6 default)
+│   ├── models/causal_*          Causal Isolation Forest used by the app (V6 mode)
 │   ├── models/cluster_models/   V3 per-shift peer-group models (research)
-│   └── models/e9_release/       E9 model metadata + reassemble.py (the 99 MB parts are not in git)
+│   ├── models/e9_release/       E9 model metadata + reassemble.py (the 99 MB parts are not in git)
+│   └── models/e10_release/      E10 ranker used by the app (numeric arrays, 0.2 MB)
 │
 ├── docs/
 │   ├── ENGINEERING_JOURNEY.md   How the system was built and stress-tested
@@ -38,10 +40,11 @@
 │   └── images/                  UI screenshots (synthetic data) and result charts
 │
 ├── eval/                        Evaluation suite (ground truth: CERT answer key)
-│   ├── docs/                    Testing pipeline, all results E0–E9c, findings, fixes, data manifest
-│   ├── scripts/                 e0_* … e9c_* experiments; make_readme_charts.py
+│   ├── docs/                    Testing pipeline, all results E0–E9c (E10 is in RESULTS_E10.md), findings, fixes, data manifest
+│   ├── scripts/                 e0_* … e10_* experiments; make_readme_charts.py, make_e10_charts.py
 │   ├── results/                 Per-experiment metrics (JSON/CSV); row-level score files are not in git
 │   ├── models/e9_release/       Evaluated E9 release notes + metadata (parts not in git)
+│   ├── models/e10_release/      E10 daily ranker metadata (the 0.3 MB model file is not in git)
 │   └── RESULTS*.md              Experiment write-ups
 │
 ├── tools/                       Model training (train_causal_iforest.py), demo data generators,

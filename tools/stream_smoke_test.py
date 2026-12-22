@@ -1,18 +1,42 @@
-"""Replay data/demo_raw_events.csv through POST /stream/events (200 events per call), then flush.
-Needs the API on :8002 with BEHAVIORGUARD_MODEL=e9 and the demo admin account."""
-import httpx, pandas as pd, time
-b="http://127.0.0.1:8002"; c=httpx.Client(timeout=300)
-h={"Authorization":"Bearer "+c.post(b+"/auth/login",json={"username":"analyst","password":"Admin@123"}).json()["token"]}
-df=pd.read_csv("data/demo_raw_events.csv"); df["date"]=pd.to_datetime(df["date"],format="%m/%d/%Y %H:%M:%S")
-ev=[{"user_id":r.user,"timestamp":r.date.isoformat(),"pc":r.pc,"activity":r.activity} for r in df.itertuples()]
-t=time.time(); alerts=0; flagged=[]; lat=[]
-for i in range(0,len(ev),200):
-    t0=time.time(); r=c.post(b+"/stream/events",headers=h,json={"events":ev[i:i+200]}); lat.append(time.time()-t0)
-    assert r.status_code==200, r.text; j=r.json(); alerts+=j["new_alerts_created"]; flagged+=j["flagged_user_days"]
-r=c.post(b+"/stream/flush",headers=h).json(); alerts+=r["new_alerts_created"]; flagged+=r["flagged_user_days"]
-print("posts",len(lat),"median s %.3f max %.3f total %.1f"%(sorted(lat)[len(lat)//2],max(lat),time.time()-t))
-print("alerts created",alerts,"flagged user-days",len(flagged))
-print([f for f in flagged if f["employee_id"]=="DEMO-1007"] or "attacker not flagged")
-print(c.get(b+"/stream/status",headers=h).json())
-# late / duplicate event is ignored
-print(c.post(b+"/stream/events",headers=h,json={"events":ev[:5]}).json()["windows_closed"])
+"""Replay data/demo_raw_events.csv through POST /stream/events (500 events per call), then flush.
+Needs the API with BEHAVIORGUARD_MODEL=e10 (default) or e9, the demo admin account, and no earlier scorer state.
+Usage: python tools/stream_smoke_test.py [http://127.0.0.1:8000]"""
+import sys
+import time
+
+import httpx
+import pandas as pd
+
+base = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
+c = httpx.Client(base_url=base, timeout=300)
+login = c.post("/auth/login", json={"username": "analyst", "password": "Admin@123"})
+login.raise_for_status()
+c.headers["Authorization"] = "Bearer " + login.json()["token"]
+model = c.get("/stream/status").json()["model"]
+
+df = pd.read_csv("data/demo_raw_events.csv").rename(columns={"user": "user_id", "date": "timestamp"})
+df["timestamp"] = pd.to_datetime(df["timestamp"], format="%m/%d/%Y %H:%M:%S").dt.strftime("%Y-%m-%dT%H:%M:%S")
+events = [{k: v for k, v in r.items() if pd.notna(v)} for r in df.to_dict("records")]
+
+alerts, flagged, seconds = 0, [], []
+for i in range(0, len(events) + 1, 500):
+    t = time.time()
+    last = i + 500 > len(events)
+    r = c.post("/stream/events", json={"events": events[i:i + 500]})
+    if last and r.status_code == 200:
+        done = c.post("/stream/flush")
+        done.raise_for_status()
+        alerts += done.json()["new_alerts_created"]
+        flagged += done.json()["flagged_user_days"]
+    assert r.status_code == 200, r.text
+    seconds.append(time.time() - t)
+    alerts += r.json()["new_alerts_created"]
+    flagged += r.json()["flagged_user_days"]
+print(f"{model}: {len(events)} events in {len(seconds)} calls, median {sorted(seconds)[len(seconds) // 2]:.3f} s, slowest {max(seconds):.3f} s")
+print("alerts created", alerts, "| flagged user-days", len(flagged))
+night = [f for f in flagged if f["employee_id"] == "DEMO-1007"]
+print("DEMO-1007:", night[-1] if night else "NOT FLAGGED")
+print(c.get("/stream/status").json())
+again = c.post("/stream/events", json={"events": events[:5]}).json()
+assert again["windows_closed"] == 0 and again["new_alerts_created"] == 0, "old events must be ignored"
+sys.exit(0 if night else 1)

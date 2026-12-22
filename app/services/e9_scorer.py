@@ -1,8 +1,8 @@
 """
-BehaviorGuard-AI — E9 scorer (optional model, behind a switch)
-==============================================================
-Enabled only when the environment variable ``BEHAVIORGUARD_MODEL=e9`` is set.
-The default (unset or ``v6``) keeps the existing V6 pipeline unchanged.
+BehaviorGuard-AI — E9 scorer (logon and USB windows)
+====================================================
+Scores raw events on its own when ``BEHAVIORGUARD_MODEL=e9`` is set. The default model, E10
+(``e10_scorer.py``), also uses it as its first stage.
 
 What it does
 ------------
@@ -22,7 +22,7 @@ Evaluation (CERT r5.2 sealed test, see eval/RESULTS_E9.md): ROC-AUC 0.93; at ~57
 
 Configuration (environment variables)
 -------------------------------------
-BEHAVIORGUARD_MODEL          v6 (default) | e9
+BEHAVIORGUARD_MODEL          e10 (default) | e9 | v6
 BEHAVIORGUARD_E9_BUNDLE      path to e9_release.joblib (default notebooks/models/e9_release/e9_release.joblib;
                              rebuilt automatically from e9_release.joblib.part* if only the parts exist)
 BEHAVIORGUARD_E9_BUDGET      user-day alert budget: 2, 5, 10, 20, 50 (default) or 100
@@ -88,7 +88,10 @@ _ROLE_GROUPS = {
 
 
 def model_mode() -> str:
-    return os.getenv("BEHAVIORGUARD_MODEL", "v6").strip().lower()
+    mode = os.getenv("BEHAVIORGUARD_MODEL", "").strip().lower() or "e10"
+    if mode not in ("e10", "e9", "v6"):
+        raise ValueError(f"BEHAVIORGUARD_MODEL must be e10, e9 or v6, got {mode!r}")
+    return mode
 
 
 def is_enabled() -> bool:
@@ -390,7 +393,8 @@ class E9Scorer:
         r_if, r_hdb, r_v3 = _rank(s_if, B["ref"]["IF_ext"]), _rank(s_hdb, B["ref"]["HDB_ext"]), _rank(s_v3, B["ref"]["V3_ext"])
         G = np.column_stack([r_if, r_hdb, r_v3, X[NEW_FEATURES + APP_FEATURES].values])
         g = B["gbm"].predict_proba(G)[:, 1]
-        final = np.maximum(_rank(g, B["ref"]["gbm"]), _rank(0.3 * r_if + 0.7 * r_v3, B["ref"]["unsup"]))
+        unsup = _rank(0.3 * r_if + 0.7 * r_v3, B["ref"]["unsup"])
+        final = np.maximum(_rank(g, B["ref"]["gbm"]), unsup)
 
         thr = userday_threshold()
         out = df.drop(columns=["_v3_profile", "_shift"]).copy()
@@ -403,6 +407,7 @@ class E9Scorer:
         out["cluster_probability"] = probs
         out["is_noise"] = labels == -1
         out["e9_rank_if"], out["e9_rank_hdbscan"], out["e9_rank_v3"], out["e9_gbm"] = r_if, r_hdb, r_v3, g
+        out["e9_unsup"] = unsup
         # user-day alert rule: the first window of a user-day above the threshold raises the (single) alert
         flags, new_alert = [], []
         with self.lock:

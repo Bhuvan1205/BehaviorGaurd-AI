@@ -6,7 +6,7 @@ import shutil
 import threading
 import uuid
 from datetime import datetime, timezone
-from typing import Optional
+from typing import Optional, Union
 
 from fastapi import APIRouter, BackgroundTasks, File, Header, HTTPException, Query, UploadFile
 from pydantic import BaseModel
@@ -615,7 +615,7 @@ def get_history(user_id: str, authorization: Optional[str] = Header(default=None
             """
             SELECT r.score_id, r.if_score AS anomaly_score, r.anomaly_flag, r.risk_score, r.risk_level,
                    r.alert_flag, r.window_start AS event_timestamp, NULL AS model_version_id, r.window_start, r.created_at,
-                   r.feature_vector, COALESCE(f.logon_count, 0) AS logon_count,
+                   r.feature_vector, COALESCE(f.logon_count, (r.feature_vector->>'logons')::float::int, 0) AS logon_count,
                    COALESCE(f.unique_pcs, 0) AS device_count, r.cluster_probability, r.if_anomaly
             FROM security.risk_scores r
             LEFT JOIN features.user_behavior_features f
@@ -851,8 +851,9 @@ def _run_pipeline_job(job_id: str, file_path: str, batch_date: str) -> None:
 async def upload_log(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(..., description="CSV log file (columns: user_id, timestamp, logon_count, logoff_count, unique_pcs). "
-                                              "With BEHAVIORGUARD_MODEL=e9, raw events are also accepted: user_id, timestamp, pc, "
-                                              "activity (Logon/Logoff/Connect/Disconnect, so USB events can be in the same file)."),
+                                              "Raw events are also accepted and scored with E10: user_id, timestamp, pc, activity "
+                                              "(Logon, Logoff, Connect, Disconnect, File Copy, Email Send, WWW Visit) plus the "
+                                              "optional columns url, to, cc, bcc, size, attachments and filename."),
     batch_date: Optional[str] = Query(
         default=None,
         description="Date for this batch (YYYY-MM-DD). Defaults to today's UTC date.",
@@ -950,27 +951,35 @@ async def upload_log(
 
 
 # ---------------------------------------------------------------------------
-# LIVE (STREAMING) SCORING — only when BEHAVIORGUARD_MODEL=e9
+# LIVE (STREAMING) SCORING: BEHAVIORGUARD_MODEL=e10 (default) or e9
 # ---------------------------------------------------------------------------
 
 class StreamEvent(BaseModel):
     user_id: str            # employee id, as in uploads
     timestamp: str          # e.g. 2026-06-13 08:25:00
     pc: str
-    activity: str           # Logon | Logoff | Connect | Disconnect (USB)
+    activity: str           # Logon | Logoff | Connect | Disconnect | File Copy | Email Send | WWW Visit
+    # used by E10 only
+    url: Optional[str] = None                       # WWW Visit
+    to: Optional[str] = None                        # Email Send: addresses separated by ;
+    cc: Optional[str] = None
+    bcc: Optional[str] = None
+    size: Optional[float] = None                    # Email Send: bytes
+    attachments: Optional[Union[int, str]] = None   # Email Send: a count, or names separated by ;
+    filename: Optional[str] = None                  # File Copy (to removable media)
 
 
 class StreamBatch(BaseModel):
     events: list[StreamEvent]
 
 
-def _stream_guard(authorization: Optional[str], require_e9: bool = True):
+def _stream_guard(authorization: Optional[str], require_live: bool = True):
     from app.services import e9_scorer
     conn, cur = get_cursor()
     try:
         get_current_admin(cur, authorization)
-        if require_e9 and not e9_scorer.is_enabled():
-            raise HTTPException(status_code=409, detail="Live scoring needs BEHAVIORGUARD_MODEL=e9 (default model is v6).")
+        if require_live and e9_scorer.model_mode() == "v6":
+            raise HTTPException(status_code=409, detail="Live scoring needs BEHAVIORGUARD_MODEL=e10 or e9.")
     except Exception:
         cur.close()
         conn.close()
@@ -980,16 +989,22 @@ def _stream_guard(authorization: Optional[str], require_e9: bool = True):
 
 def _stream_score(events, authorization: Optional[str], flush: bool) -> dict:
     import pandas as pd
-    from app.services import e9_scorer
-    from app.services.batch_pipeline import persist_e9_windows, score_e9_events
+    from app.services import e9_scorer, e10_scorer
+    from app.services.batch_pipeline import persist_e9_windows, persist_e10_days, score_e9_events, score_e10_events
     conn, cur = _stream_guard(authorization)
+    e10 = e10_scorer.is_enabled()
     try:
         df_events = pd.DataFrame([e.model_dump() for e in events]) if events else \
             pd.DataFrame(columns=["user_id", "timestamp", "pc", "activity"])
-        scored = score_e9_events(df_events, cur, flush=flush)
-        alerts = persist_e9_windows(scored, conn, cur, batch_date=None)
+        if e10:
+            days, windows = score_e10_events(df_events, cur, flush=flush)
+            alerts = persist_e10_days(days, windows, cur)
+            flagged = days[days["anomaly_flag"]].assign(window_start=lambda d: d["day"]) if not days.empty else days
+        else:
+            windows = score_e9_events(df_events, cur, flush=flush)
+            alerts = persist_e9_windows(windows, conn, cur, batch_date=None)
+            flagged = windows[windows["new_userday_alert"]] if not windows.empty else windows
         conn.commit()
-        flagged = scored[scored["new_userday_alert"]] if not scored.empty else scored
         employee_of = {}
         if not flagged.empty:
             cur.execute(
@@ -997,53 +1012,72 @@ def _stream_score(events, authorization: Optional[str], flush: bool) -> dict:
                 (flagged["user_id"].astype(str).unique().tolist(),),
             )
             employee_of = {row["user_id"]: row["employee_id"] for row in cur.fetchall()}
-        e9_scorer.save_scorer()
+        (e10_scorer if e10 else e9_scorer).save_scorer()
     except HTTPException:
         conn.rollback()
         raise
     except Exception as exc:
         conn.rollback()
+        if e10:
+            e10_scorer.discard_unsaved()
         logger.exception("Live scoring failed")
         raise HTTPException(status_code=500, detail=str(exc)) from exc
     finally:
         cur.close()
         conn.close()
-    return {
+    result = {
         "events_received": len(events),
-        "windows_closed": int(len(scored)),
+        "windows_closed": int(len(windows)),
         "new_alerts_created": alerts,
         "flagged_user_days": [
-            {"employee_id": employee_of.get(str(r.user_id), str(r.user_id)), "window_start": r.window_start.isoformat(), "risk_score": round(float(r.risk_score), 4)}
+            {"employee_id": employee_of.get(str(r.user_id), str(r.user_id)), "window_start": r.window_start.isoformat(),
+             "risk_score": round(float(r.risk_score), 4), **({"reasons": r.reasons} if e10 else {})}
             for r in flagged.itertuples()
         ],
     }
+    if e10:
+        result["user_days_scored"] = int(len(days))
+    return result
 
 
 @router.post("/stream/events")
 def stream_events(batch: StreamBatch, authorization: Optional[str] = Header(default=None)):
-    """Add raw logon/logoff/USB events. Windows close when event time passes the top of the hour;
-    closed windows are scored at once and alerts raised (max one per user per day)."""
+    """Add raw events. E10 scores a day when the first event of a later day arrives (or on /stream/flush).
+    E9 scores each user-hour as soon as event time passes the top of the hour. Both raise at most one alert per user per day."""
     return _stream_score(batch.events, authorization, flush=False)
 
 
 @router.post("/stream/flush")
 def stream_flush(authorization: Optional[str] = Header(default=None)):
-    """Close and score all open windows now (e.g. at the top of each hour from a scheduler)."""
+    """Close and score what is still open. With E10 this ends the current day, so call it after midnight, not hourly:
+    later events for that day are ignored. With E9 it can be called at the top of each hour."""
     return _stream_score([], authorization, flush=True)
 
 
 @router.get("/stream/status")
 def stream_status(authorization: Optional[str] = Header(default=None)):
-    from app.services import e9_scorer
-    conn, cur = _stream_guard(authorization, require_e9=False)
+    import pandas as pd
+    from app.services import e9_scorer, e10_scorer
+    conn, cur = _stream_guard(authorization, require_live=False)
     cur.close()
     conn.close()
-    if not e9_scorer.is_enabled():
-        return {"model": e9_scorer.model_mode(), "live_scoring": False}
+    mode = e9_scorer.model_mode()
+    if mode == "v6":
+        return {"model": mode, "live_scoring": False}
+    if mode == "e10":
+        sc = e10_scorer.get_scorer()
+        as_date = lambda d: pd.Timestamp(d, unit="D").strftime("%Y-%m-%d") if d is not None else None
+        return {
+            "model": mode,
+            "live_scoring": True,
+            "users_tracked": len(sc.history),
+            "open_day": as_date(sc.day),
+            "closed_through": as_date(sc.closed_through),
+            "alert_budget_per_day_per_1000_users": int(e10_scorer.alert_budget()),
+        }
     sc = e9_scorer.get_scorer()
-    import pandas as pd
     return {
-        "model": "e9",
+        "model": mode,
         "live_scoring": True,
         "open_windows": len(sc.open),
         "users_tracked": len(sc.users),
@@ -1330,7 +1364,7 @@ def get_user_email_analysis_emails(
             JOIN security.risk_scores r 
               ON r.user_id = e.user_id 
              AND e.email_date >= r.window_start 
-             AND e.email_date < r.window_start + INTERVAL '1 hour'
+             AND e.email_date < r.window_start + CASE WHEN r.shift = 'All day' THEN INTERVAL '1 day' ELSE INTERVAL '1 hour' END
             WHERE r.user_id = %s::uuid 
               AND r.batch_date = %s
               AND r.anomaly_flag = TRUE

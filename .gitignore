@@ -42,6 +42,7 @@ notebooks/models/rf_validation_model.pkl
 # E9 live-scoring state (rebuilt from events) and the 99 MB E9 model parts
 # (reassembled at load time; keep them out of git or move them to Git LFS)
 data/e9_state/
+data/e10_state/
 notebooks/models/e9_release/*.part*
 
 # Keep the example env file

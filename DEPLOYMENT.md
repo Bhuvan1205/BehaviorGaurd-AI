@@ -43,10 +43,25 @@ The easiest way to run the entire stack (PostgreSQL + FastAPI + React) locally i
    - **FastAPI Documentation (Swagger)**: [http://localhost:8000/docs](http://localhost:8000/docs)
    - **Database Connection**: `postgresql://postgres:<DB_PASSWORD>@localhost:5433/behavior_guard_ai` (use the password set for `POSTGRES_PASSWORD` / `DB_PASSWORD`; do not commit real passwords)
 
-3. **Optional: switch to the improved E9 model**. Set `BEHAVIORGUARD_MODEL=e9` in `.env` (default is `v6`, the original
-   pipeline); `docker-compose.yml` passes it to the backend. E9 mode adds raw logon/USB event uploads and the live
-   `/stream/*` endpoints. Run one backend worker in this mode, since stream state is kept in `data/e9_state/state.pkl`.
-   The model parts in `notebooks/models/e9_release/` must be present (they are git-ignored because of their size).
+3. **Choose the model** (optional). `BEHAVIORGUARD_MODEL` in `.env` selects how raw event data is scored:
+
+   | Value | Scores | Notes |
+   |---|---|---|
+   | `e10` (default) | one user-day, from logon, USB, file, email and web events | alerts at the end of each day; budget `BEHAVIORGUARD_E10_BUDGET` (default 5 alerts a day per 1,000 users) |
+   | `e9` | one user-hour, from logon and USB events | alerts within the hour; budget `BEHAVIORGUARD_E9_BUDGET` (default 50) |
+   | `v6` | pre-aggregated windows only | the published pipeline |
+
+   Files with pre-aggregated windows (`logon_count`, `logoff_count`, `unique_pcs`) always use V6, whatever the setting.
+
+   - **Raw event file columns:** `user_id, timestamp, pc, activity`, plus `url` (WWW Visit), `to, cc, bcc, size, attachments`
+     (Email Send) and `filename` (File Copy to a USB drive) when you have them. `data/demo_raw_events.csv` is an example.
+   - **Live data:** send events to `POST /stream/events` in time order. E10 closes a day when the first event of the next day
+     arrives. `POST /stream/flush` closes it by hand; do that after midnight, because later events for a closed day are ignored.
+   - **Mail domains:** set `BEHAVIORGUARD_COMPANY_DOMAINS` to your own domains, or all mail counts as external.
+   - **Warm-up:** personal baselines start after 5 active days and web novelty after 30 days, so scores are weaker before that.
+   - **Model files:** E10 needs `notebooks/models/e10_release/` (in the repository) and the E9 bundle in
+     `notebooks/models/e9_release/` (99 MB, git-ignored, so copy it onto the machine first).
+   - Run one backend worker, since the learned history is kept in one file (`data/e10_state/` or `data/e9_state/`).
 
 4. **Shutdown**:
    ```bash

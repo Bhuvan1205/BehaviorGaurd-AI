@@ -1,0 +1,7 @@
+{
+ "params": {
+  "iters": 100
+ },
+ "size": "d4_i100",
+ "fusion": "max(ranker, E9 unsupervised)"
+}

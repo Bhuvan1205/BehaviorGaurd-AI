@@ -64,6 +64,8 @@ function StatRow({ label, value, accent = false }) {
 
 function AnomalyCard({ anom }) {
   const [isExpanded, setIsExpanded] = useState(false);
+  const isE10 = anom.feature_vector?.model === "e10";
+  const reasons = anom.feature_vector?.reasons ?? [];
 
   const features = [
     { label: "Z-Score Logon",       key: "z_logon" },
@@ -97,9 +99,22 @@ function AnomalyCard({ anom }) {
 
       {isExpanded && (
         <div className="p-3.5 border-t border-white/5 space-y-4 bg-slate-950/40">
+          {reasons.length > 0 && (
+            <div className="space-y-1">
+              <h4 className="text-[10px] font-semibold uppercase tracking-widest text-slate-500 mb-1">
+                What stood out on {String(anom.timestamp ?? anom.batch_date).slice(0, 10)}
+              </h4>
+              <ul className="list-disc space-y-1 pl-4 text-xs text-slate-300">
+                {reasons.map((reason) => (
+                  <li key={reason}>{reason}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* ML output */}
           <div className="space-y-1">
-            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-slate-500 mb-1">ML Output (V6)</h4>
+            <h4 className="text-[10px] font-semibold uppercase tracking-widest text-slate-500 mb-1">{isE10 ? "ML Output (E10, whole day)" : "ML Output"}</h4>
             <StatRow label="Risk Score" value={fmtRisk(anom.risk_score)} accent />
             <StatRow label="Risk Level" value={anom.risk_level} />
             <StatRow label="HDBSCAN Cluster ID" value={anom.hdbscan_label !== undefined ? anom.hdbscan_label : "0"} />
@@ -389,7 +404,7 @@ export function AlertsPage() {
           Security Cases
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
-          Review security alerts raised in the latest weekly batch run. Alerts indicate sustained anomalous behavior (&ge; 3 outliers in the lookback window). Resolve cases to mark them safe.
+          Review security alerts raised in the latest batch run. An alert opens when a person&apos;s behavior is far outside their normal pattern. Resolve cases to mark them safe.
         </p>
       </section>
 
