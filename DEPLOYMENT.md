@@ -22,7 +22,7 @@ The easiest way to run the entire stack (PostgreSQL + FastAPI + React) locally i
   DB_NAME=behavior_guard_ai
   # Optional, only for the email stage
   OPENAI_API_KEY=your-api-key-here
-  OPENAI_MODEL_NAME=gpt-4o-mini
+  OPENAI_MODEL_NAME=gpt-6-luna
   ```
   PostgreSQL sets its password only when its data volume is first created. If you change `DB_PASSWORD` later,
   run `docker compose down -v` (this deletes the local database) or change it inside the database with `ALTER USER`.

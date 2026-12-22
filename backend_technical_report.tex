@@ -46,7 +46,7 @@
 \maketitle
 
 \begin{abstract}
-Insider threats pose a severe risk to enterprise security due to the legitimate access privileges held by internal users. Traditional signature-based detection systems fail to identify novel behavioral anomalies, while pure semantic analysis of employee communications scales poorly and incurs high computational costs. This paper presents the technical architecture and implementation details of \textbf{BehaviorGuard-AI}, an end-to-end insider threat detection platform. The system implements a two-layer detection paradigm: (1) a local contextual behavioral anomaly detection engine using HDBSCAN clustering and Isolation Forest modeling, and (2) an optimized Retrieval-Augmented Generation (RAG) compliance auditing pipeline for email communications. By employing a multi-stage target gating strategy, the system achieves a 99.7\% reduction in Large Language Model (LLM) API token consumption, rendering semantic email auditing economically and operationally viable at scale. The December 2026 update adds an evaluation against the CERT insider-threat ground truth, which found HDBSCAN to be the weakest detector, and an optional improved model (E9) that adds USB activity, a learned score combiner, per-user-day alerting and live hourly scoring. On a held-out CERT test set, E9 raised recall at a 5\% alert budget from 0.20 to 0.62 (ROC-AUC 0.93 vs.\ 0.83).
+Insider threats pose a severe risk to enterprise security due to the legitimate access privileges held by internal users. Traditional signature-based detection systems fail to identify novel behavioral anomalies, while pure semantic analysis of employee communications scales poorly and incurs high computational costs. This paper presents the technical architecture and implementation details of \textbf{BehaviorGuard-AI}, an end-to-end insider threat detection platform. The system implements a two-layer detection paradigm: (1) a local contextual behavioral anomaly detection engine using HDBSCAN clustering and Isolation Forest modeling, and (2) an optimized Retrieval-Augmented Generation (RAG) compliance auditing pipeline for email communications. By employing a multi-stage target gating strategy, the original design was estimated to cut Large Language Model (LLM) API token consumption by 99.7\%, rendering semantic email auditing economically and operationally viable at scale. The December 2026 update adds an evaluation against the CERT insider-threat ground truth, which found HDBSCAN to be the weakest detector, and an optional improved model (E9) that adds USB activity, a learned score combiner, per-user-day alerting and live hourly scoring. On a held-out CERT test set, E9 raised recall at a 5\% alert budget from 0.20 to 0.62 (ROC-AUC 0.93 vs.\ 0.83). The update also moves the email audit to GPT-6 Luna with a revised prompt.
 \end{abstract}
 
 \newpage
@@ -61,7 +61,7 @@ To address these limitations, User and Entity Behavior Analytics (UEBA) has emer
 \textbf{BehaviorGuard-AI} addresses this gap through a hybrid architecture combining unsupervised machine learning and policy-grounded RAG. The system operates in two core phases:
 \begin{enumerate}
     \item \textbf{Layer 1 (Statistical Anomaly Detection):} Monitors daily operational logs (logins, logouts, device usage, and timing patterns), aggregates activity into hourly user windows, and detects statistical anomalies within role-specific and shift-specific cohorts using a combination of HDBSCAN clustering and Isolation Forest models. An optional E9 mode adds USB events, peer-group models and a learned combiner, and scores events live as each hour closes (Section~\ref{sec:e9}).
-    \item \textbf{Layer 2 (Semantic Policy Auditing):} Applies a multi-stage filtering funnel to route only the most statistically anomalous email communications of high-risk users to a modular RAG pipeline. This pipeline selects relevant sections of the corporate security policy and performs an LLM-based audit to determine if the anomalous activity constitutes an actual policy violation or security risk.
+    \item \textbf{Layer 2 (Semantic Policy Auditing):} Applies a multi-stage filtering funnel to route only the most statistically anomalous email communications of high-risk users to a modular RAG pipeline. This pipeline gives the model the corporate security policy and performs an LLM-based audit to determine if the anomalous activity constitutes an actual policy violation or security risk.
 \end{enumerate}
 
 This document details the system's architecture, database design, feature engineering, machine learning pipelines, and implementation decisions.
@@ -80,7 +80,7 @@ The system components are organized as follows:
     \begin{itemize}
         \item \textbf{Feature Engine} (\texttt{feature\_engine.py}): Aggregates raw logs and computes historical baseline statistics.
         \item \textbf{Inference Engine} (\texttt{inference.py}): Executes contextual density-based clustering and global anomaly scoring.
-        \item \textbf{Email RAG Pipeline} (\texttt{email\_pipeline.py}): Coordinates LangChain wrappers, heuristic filters, and OpenAI GPT-4o-mini structured API calls.
+        \item \textbf{Email RAG Pipeline} (\texttt{email\_pipeline.py}): Coordinates LangChain wrappers, heuristic filters, and OpenAI GPT-6 Luna structured API calls.
     \end{itemize}
     \item \textbf{Infrastructure \& Data Layer:} Powered by a PostgreSQL 15 database run locally in a Docker container (the earlier hosted demo was removed in December 2026) utilizing distinct logical schemas to partition master, event, feature, machine learning, and security auditing data.
 \end{itemize}
@@ -98,7 +98,7 @@ Figure~\ref{fig:arch_block} illustrates the overall data flow and component rela
     \node [block] (ui) {Frontend (React/TS)};
     \node [block, below=of ui] (api) {FastAPI Gateway};
     \node [block, left=of api, xshift=-1cm] (ml) {ML Pipeline\\(V6 or E9)};
-    \node [block, right=of api, xshift=1cm] (rag) {Email RAG\\(GPT-4o-mini)};
+    \node [block, right=of api, xshift=1cm] (rag) {Email RAG\\(GPT-6 Luna)};
     \node [database, below=of api, yshift=-0.5cm] (db) {PostgreSQL\\(Docker)};
     
     \path [line] (ui) edge[<->] (api);
@@ -393,12 +393,13 @@ To minimize token consumption, raw logs are processed through a multi-stage funn
         S_{\text{email}} = 1 \cdot \mathbb{I}(N_{\text{attachments}} > 0) + 2 \cdot \mathbb{I}(E_{\text{external\_recipient}}) + 3 \cdot \mathbb{I}(K_{\text{contains\_keyword}})
     \end{equation}
     Only emails with $S_{\text{email}} \ge 3$ are forwarded to the LLM. If none match, a \texttt{Normal} verdict is assigned, bypassing LLM API calls entirely.
-    \item \textbf{Stage 1 LLM (Policy Selection):} Instead of passing the entire corporate policy, an LLM selects relevant policy headings from a list, reducing context size by approximately 75\%.
-    \item \textbf{Stage 2 LLM (Audit Verdict):} The second LLM call compares the flagged emails against the selected policy text at \texttt{temperature=0} (for deterministic results) to output a structured JSON response.
+    \item \textbf{LLM Audit:} One call to GPT-6 Luna compares the emails with the whole policy (about 4,000 tokens) and returns a structured JSON verdict. The rules and policy go in the system message. The emails go in the user message as untrusted data, and the rules tell the model to ignore instructions inside them. The call uses \texttt{temperature=0}, which this model accepts only with reasoning effort set to \texttt{none}.
 \end{enumerate}
 
+Until December 2026, a first LLM call picked policy sections by title. That call sometimes missed a needed section and did not improve the verdicts in testing, so it was removed.
+
 \subsection{Optimization Metrics}
-This multi-stage gating strategy achieves a \textbf{99.7\% reduction in token consumption} and API costs. By filtering the user pool and email events before invoking the LLM, the system can audit enterprise communications efficiently at a fraction of the cost of naive ingestion architectures.
+The original two-call design was estimated to cut token consumption by 99.7\%. The estimate has not been repeated for the current design, which sends more policy text per audited user, at a cost of about US\$0.0004 each. By filtering the user pool and email events before invoking the LLM, the system can audit enterprise communications efficiently at a fraction of the cost of naive ingestion architectures.
 
 ---
 
@@ -505,7 +506,8 @@ With one alert per user-day at about 57 alerts per day per 1,000 users, E9 caugh
     \item HDBSCAN was the weakest detector on ground truth (ROC-AUC 0.54 on r6.2 and 0.78 pooled over 174 insiders). The Isolation Forest and the V3 peer-group model carried most of the signal.
     \item The 11.8\% hybrid flag rate is the share of windows flagged, not coverage; on ground truth most of the extra flags were false alarms.
     \item Logon features alone cannot detect USB data theft (CERT scenario 2); adding USB events made it visible.
-    \item In a small test of the email stage, the LLM flagged 70\% of benign batches and was misled by 6 of 10 prompt-injection emails.
+    \item The original email stage (GPT-4o-mini) flagged 70\% of benign batches in a small test and was misled by 6 of 10 prompt-injection emails.
+    \item The December 2026 email stage (GPT-6 Luna, revised prompt) gave the expected verdict on 78 of 80 held-back synthetic cases, against 65 for the original. It kept all 50 routine batches as Normal and caught 10 of 10 injections in the older test, but its prompt was tuned on that test. The labels were made by AI models and not checked by a person.
     \item The test half was scored once for E9 and once more each for user-day alerting and the live-scoring check, so it is held out but not blind. CERT is synthetic and has few insiders, so confidence intervals are wide (about $\pm$12 points on recall).
 \end{itemize}
 
@@ -523,13 +525,13 @@ While the platform provides robust behavioral anomaly detection, several limitat
     \item \textbf{Low Alert Precision:} Even at the recommended budget, fewer than 1 in 100 alerts is a true insider day.
     \item \textbf{Limited Inputs:} Only logon and USB activity are model inputs; web and file activity are not scored.
     \item \textbf{Single-Process Live State:} E9 live-scoring state is held in one process and saved to a local file, so E9 mode runs with a single API worker.
-    \item \textbf{Email Stage Robustness:} The LLM audit can be manipulated by prompt injection and needs input sanitization and stricter output checks.
+    \item \textbf{Email Stage Validation:} The LLM audit was tested only on synthetic emails with AI-made labels. Its accuracy on real mail and against new prompt injections is unknown. LLM errors are also saved as \texttt{Human Review Required}, so an outage looks like a verdict.
     \item \textbf{In-Process Job Management:} The backend manages job state in-memory, which would be lost during a server restart. Integrating a persistent queue like Redis or Celery would improve operational reliability.
 \end{itemize}
 
 ---
 
 \section{Conclusion}
-\textbf{BehaviorGuard-AI} implements a hybrid approach to insider threat detection by combining statistical anomaly models with semantic policy auditing. By segmenting users into shift-specific and role-specific peer groups, the Layer 1 ML pipeline establishing normal behavioral baselines and flags contextual anomalies using HDBSCAN and Isolation Forest models. The Layer 2 RAG pipeline uses a multi-stage filtering funnel to audit anomalous email activities against security policies while reducing token consumption by 99.7\%. The December 2026 evaluation on CERT ground truth showed that the Isolation Forest and peer-group models, not HDBSCAN, carry most of the detection signal. The optional E9 model builds on this with USB activity, a learned combiner, per-user-day alerts and live hourly scoring, and it substantially improved held-out recall. The system provides an explainable and cost-effective basis for insider threat detection, with analyst triage still required for every alert.
+\textbf{BehaviorGuard-AI} implements a hybrid approach to insider threat detection by combining statistical anomaly models with semantic policy auditing. By segmenting users into shift-specific and role-specific peer groups, the Layer 1 ML pipeline establishing normal behavioral baselines and flags contextual anomalies using HDBSCAN and Isolation Forest models. The Layer 2 RAG pipeline uses a multi-stage filtering funnel to audit anomalous email activities against security policies while limiting how much text reaches the LLM. The December 2026 evaluation on CERT ground truth showed that the Isolation Forest and peer-group models, not HDBSCAN, carry most of the detection signal. The optional E9 model builds on this with USB activity, a learned combiner, per-user-day alerts and live hourly scoring, and it substantially improved held-out recall. The system provides an explainable and cost-effective basis for insider threat detection, with analyst triage still required for every alert.
 
 \end{document}

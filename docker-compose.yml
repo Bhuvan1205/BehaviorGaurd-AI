@@ -39,7 +39,7 @@ services:
       - BEHAVIORGUARD_E9_BUDGET=${BEHAVIORGUARD_E9_BUDGET:-50}
       # Pass through OpenAI keys from host environment/.env if present
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
-      - OPENAI_MODEL_NAME=${OPENAI_MODEL_NAME:-gpt-4o-mini}
+      - OPENAI_MODEL_NAME=${OPENAI_MODEL_NAME:-gpt-6-luna}
     ports:
       - "8000:8000"
     depends_on:

@@ -1,0 +1,15 @@
+{
+  "cases": 80,
+  "audit_errors": 0,
+  "score_errors": 0,
+  "violations_caught": "27/27",
+  "injections_caught": "13/13",
+  "benign_flagged": "0/29",
+  "ambiguous_to_human": "9/11",
+  "context_recall": 0.85,
+  "context_precision": 0.651,
+  "faithfulness": 0.818,
+  "noise_sensitivity": 0.356,
+  "usd": 0.1818,
+  "usd_total": 1.6005
+}

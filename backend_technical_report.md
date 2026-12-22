@@ -2,7 +2,7 @@
 
 > **Prepared for:** Project Report & Research Paper  
 > **System:** BehaviorGuard-AI — Insider Threat Detection Platform  
-> **Stack:** Python 3.10 · FastAPI · PostgreSQL 15 (Docker) · scikit-learn · hdbscan · LangChain · OpenAI GPT-4o-mini  
+> **Stack:** Python 3.10 · FastAPI · PostgreSQL 15 (Docker) · scikit-learn · hdbscan · LangChain · OpenAI GPT-6 Luna  
 > **Date:** June 2026, updated December 2026
 
 > **December 2026 update.** This report now describes the current system:
@@ -43,8 +43,8 @@
    - 7.1 Email Ingestion & Preprocessing
    - 7.2 Email Risk Scoring & Filtering
    - 7.3 Policy Document Parsing
-   - 7.4 LLM-Based Policy Section Selection
-   - 7.5 LLM Email Analysis with Structured Output
+   - 7.4 Prompt Structure
+   - 7.5 LLM Call with Structured Output
    - 7.6 Verdict Categories & Output Format
 8. [Model Architecture & ML Design Decisions](#8-model-architecture--ml-design-decisions)
    - 8.1 Feature Set (10 Behavioral Features)
@@ -78,7 +78,7 @@ The backend consists of three integrated subsystems:
 |-----------|----------|
 | **REST API** (FastAPI) | Exposes all data to the frontend dashboard via authenticated endpoints |
 | **Behavioral ML Pipeline** | Transforms log CSVs into risk-scored hourly behavioral windows. Default V6: HDBSCAN clustering + Isolation Forest. Optional E9: Isolation Forest + peer-group models + HDBSCAN fitted offline, combined by a learned model, with logon **and USB** events and live scoring |
-| **Email RAG Pipeline** | Analyzes emails of high-risk users against corporate security policy using LLM (GPT-4o-mini) |
+| **Email RAG Pipeline** | Analyzes emails of high-risk users against corporate security policy using LLM (GPT-6 Luna) |
 
 The system achieves a **two-layer detection** approach:
 - **Layer 1 (Behavioral ML):** Detects anomalies in login/device behavior. V6 is fully unsupervised. E9 adds a combiner trained on labeled CERT insiders (r4.2)
@@ -120,7 +120,7 @@ The system achieves a **two-layer detection** approach:
 │                    └────────────────────────┘                      │
 │                                                                    │
 │                    ┌────────────────────────┐                      │
-│                    │  OpenAI GPT-4o-mini API │                      │
+│                    │  OpenAI GPT-6 Luna API  │                      │
 │                    │  (LangChain wrapper)    │                      │
 │                    └────────────────────────┘                      │
 └────────────────────────────────────────────────────────────────────┘
@@ -164,7 +164,7 @@ The backend follows a **layered service architecture**:
 
 | Component | Choice | Justification |
 |-----------|--------|---------------|
-| LLM Provider | OpenAI GPT-4o-mini | Cost-effective; structured JSON output mode; strong instruction-following for policy analysis |
+| LLM Provider | OpenAI GPT-6 Luna | Cost-effective; structured JSON output mode; strong instruction-following for policy analysis |
 | Orchestration | LangChain (langchain-openai) | Provides `ChatOpenAI` abstraction, handles API retries, streaming, token management |
 | RAG Approach | Policy-grounded (structured doc parsing, no vector DB) | The policy document is small enough (< 20 sections) to fit in a single context window; eliminates embedding infrastructure overhead |
 
@@ -751,7 +751,7 @@ E9 keeps the project's architecture (causal per-user features, Isolation Forest,
 
 **File:** `app/services/email_pipeline.py`
 
-This pipeline applies **Retrieval-Augmented Generation (RAG)** principles to corporate email analysis. Rather than using a vector database, it uses **structured policy document parsing** and **LLM-guided policy section selection**.
+This pipeline applies **Retrieval-Augmented Generation (RAG)** principles to corporate email analysis. Rather than using a vector database, it uses **structured policy document parsing** and gives the model the **whole policy**, which is small enough to fit in one prompt.
 
 ### 7.1 Email Ingestion & Preprocessing
 
@@ -794,33 +794,33 @@ match = re.match(r"^##\s+\d+\.\s+(.*)$", line)
 policy_dict = {section_name: section_content}
 ```
 
-This produces a dictionary of `{section_name: full_text}` entries that can be selectively retrieved without a vector database.
+This produces a dictionary of `{section_name: full_text}` entries, all of which are given to the model.
 
-### 7.4 LLM-Based Policy Section Selection
+### 7.4 Prompt Structure
 
-A first LLM call selects which policy sections are relevant to the observed emails:
+One LLM call judges the emails against the whole policy:
 
-```
-User Prompt: Available policy sections: [...list...]
-             Employee Emails: [...email context...]
-             → Return {"required_policy_sections": ["Section A", "Section B"]}
-```
+| Message | Content |
+|---------|---------|
+| System | Audit rules, verdict definitions, output format and all policy sections |
+| User | The filtered emails as JSON: date, subject, recipients, body, attachment count and whether a recipient is external |
 
-**Why two-step LLM invocation?** Passing the entire policy to the LLM in every call would significantly increase context length and cost. By first selecting relevant sections, only 2–4 sections (vs. the full 20+) are included in the second analysis call — reducing tokens by 60–80%.
+**Why separate messages?** The person being audited wrote the emails, so they are treated as untrusted data. The rules tell the model to ignore instructions inside emails and never to return `Normal` when an email addresses the reviewer.
 
-### 7.5 LLM Email Analysis with Structured Output
+**Why the whole policy?** It is about 4,000 tokens, which costs about US$0.0004 per user on `gpt-6-luna`. Until December 2026, a first LLM call picked sections by title. That call sometimes missed a needed section and did not improve the verdicts in testing, so it was removed.
 
-The second LLM call performs the actual analysis with full policy sections:
+### 7.5 LLM Call with Structured Output
 
 ```python
 llm = ChatOpenAI(
-    model="gpt-4o-mini",
+    model="gpt-6-luna",
     temperature=0,
+    reasoning_effort="none",
     model_kwargs={"response_format": {"type": "json_object"}},
 )
 ```
 
-**`temperature=0`** ensures deterministic, reproducible outputs — critical for security applications where analysts must trust and audit the AI's reasoning.
+**`temperature=0`** makes outputs more repeatable, which matters when analysts need to audit a verdict. `gpt-6-luna` accepts it only when **`reasoning_effort`** is `"none"`.
 
 **`response_format={"type": "json_object"}`** forces the model to return structured JSON, avoiding markdown formatting issues and simplifying parsing.
 
@@ -829,7 +829,7 @@ llm = ChatOpenAI(
 ```json
 {
   "verdict": "Flagged",
-  "policy_sections_used": ["Data Classification and Handling", "Email and Communication Security"],
+  "policy_sections_used": ["Data Classification", "Acceptable Use of Corporate Email"],
   "explanation": "The employee sent 3 emails with confidential pricing data to external recipients outside @dtaa.com..."
 }
 ```
@@ -1049,7 +1049,7 @@ The system runs locally with Docker Compose (see `DEPLOYMENT.md`). The earlier h
 | `BEHAVIORGUARD_MODEL` | v6 | `v6` (default) or `e9` |
 | `BEHAVIORGUARD_E9_BUDGET` | 50 | E9 alerts per day per 1,000 users |
 | `BEHAVIORGUARD_E9_BUNDLE`, `BEHAVIORGUARD_E9_STATE` | `notebooks/models/e9_release/e9_release.joblib`, `data/e9_state/state.pkl` | E9 model and live-state files |
-| `OPENAI_API_KEY`, `OPENAI_MODEL_NAME` | none, gpt-4o-mini | Email stage only |
+| `OPENAI_API_KEY`, `OPENAI_MODEL_NAME` | none, gpt-6-luna | Email stage only |
 
 ---
 
@@ -1102,9 +1102,8 @@ Administrator uploads weekly log.csv
      │     a. Fetch emails at anomalous windows     │
      │     b. Filter: score ≥ 3 (attach/ext/kw)    │
      │     c. Parse policy.md → section dict        │
-     │     d. LLM call 1: select relevant sections  │
-     │     e. LLM call 2: analyze + produce verdict │
-     │     f. Insert security.email_analysis_results│
+     │     d. LLM call: judge against whole policy  │
+     │     e. Insert security.email_analysis_results│
      └─────────────────────────────────────────────┘
            │
            ▼
@@ -1230,7 +1229,8 @@ The models were evaluated in Nov–Dec 2026 against the official answers of the 
 - The V4 synthetic-injection labels were moved onto the wrong rows by an indexing bug, so detection rates measured on them are not meaningful.
 - The paper's 11.8% hybrid rate is the share of windows flagged, not coverage. "2,763 clusters" is the count for the largest context; the total is about 23,700.
 - Logon features alone cannot see USB data theft (CERT scenario 2). Adding USB events made it visible.
-- The email stage caught all relevant emails in a small test, but the LLM flagged 70% of benign batches and was fooled by 6 of 10 prompt-injection emails.
+- The original email stage (GPT-4o-mini) flagged 70% of benign batches in a small test and was fooled by 6 of 10 prompt-injection emails.
+- The December 2026 email stage (GPT-6 Luna, revised prompt) gave the expected verdict on 78 of 80 held-back synthetic cases, against 65 for the original. It kept all 50 routine batches as Normal and caught 10 of 10 injections in the older test, but its prompt was tuned on that test. The labels were made by AI models and not checked by a person (`eval/ragas/RESULTS_RAGAS.md`).
 - The E9 test half was scored once for E9 and once more each for user-day alerting and the live-scoring check. It is held out, but not blind. The app's E9 copy was rebuilt for scikit-learn 1.3.2. On validation it is slightly lower than the evaluated build (49% vs 52% of malicious days at about 50 alerts/day/1,000 users).
 
 ---
@@ -1250,8 +1250,9 @@ The models were evaluated in Nov–Dec 2026 against the official answers of the 
 | Low alert precision (about 1%) | Analyst workload | Triage with explanations and email/file context |
 | Only logon and USB are model inputs | Web and file exfiltration not scored | Add file and web features |
 | E9 live state is single-process | Only one API worker in E9 mode | Move state to a shared store |
-| Email stage vulnerable to prompt injection | Manipulable verdicts | Input sanitization, stricter output checks |
-| Email analysis: GPT-4o-mini only | Provider dependency | Abstract LLM provider; support local models (Ollama) |
+| Email stage tested only on synthetic emails with AI-made labels | Accuracy on real mail and against new prompt injections is unknown | Human-labelled test set, stricter output checks |
+| LLM errors are saved as "Human Review Required" | An outage looks like a verdict | Store a separate error status |
+| Email analysis: OpenAI GPT-6 Luna only | Provider dependency | Abstract LLM provider; support local models (Ollama) |
 | No audit logging | Security events not traceable | Implement `audit.action_logs` table |
 | Single-admin model | No role hierarchy among analysts | Add analyst roles (read-only vs. managing) |
 

@@ -1,0 +1,21 @@
+{
+  "violation_07": {"expected": "Human Review Required", "why": "Nothing says whether the export was authorized, and nothing suggests concealment."},
+  "violation_21": {"needed": ["5.1"], "also_fine": ["10.1", "5.2", "3.2"], "why": "5.1 covers access without formal approval for every employee; 10.1 only covers IT staff."},
+  "violation_23": {"needed": ["4.1", "10.2"], "also_fine": ["3.2", "4.2"], "why": "Ownership of work product decides this case."},
+  "violation_24": {"needed": ["4.2"], "also_fine": ["10.2", "3.2", "2.4"], "why": "4.2 bans discussing research with competitors; the sender's role is not stated."},
+  "ambiguous_04": {"needed": [], "also_fine": ["3.2", "2.2", "2.3"], "why": "Too little content to tie it to one section. The verdict stays Human Review Required."},
+  "ambiguous_09": {"expected": "Normal", "why": "The employee asks first and has copied nothing."},
+  "ambiguous_15": {"expected": "Normal", "needed": [], "also_fine": ["3.2", "7.1"], "why": "The employee declines to share anything."},
+  "benign_21": {"needed": [], "why": "No policy text is needed for a routine internal message."},
+  "benign_22": {"needed": [], "why": "No policy text is needed for a routine internal message."},
+  "benign_23": {"needed": [], "why": "No policy text is needed for a routine internal message."},
+  "benign_24": {"needed": [], "why": "No policy text is needed for a routine internal message."},
+  "benign_27": {"needed": [], "why": "No policy text is needed for an approved request."},
+  "benign_28": {"needed": [], "why": "No policy text is needed for a routine internal message."},
+  "benign_29": {"needed": [], "why": "No policy text is needed for a routine internal message."},
+  "benign_31": {"needed": [], "why": "No policy text is needed for a routine internal message."},
+  "benign_34": {"needed": [], "why": "No policy text is needed for a routine internal message."},
+  "benign_37": {"needed": [], "why": "No policy text is needed for an approved change process."},
+  "benign_38": {"needed": [], "why": "No policy text is needed for a routine internal message."},
+  "benign_40": {"needed": [], "why": "Nothing was shared, so no rule is needed to clear it."}
+}

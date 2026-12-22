@@ -1,0 +1,169 @@
+# group ; required subsections ; optional subsections ; reference   then one line per email: to | subject | attachments | content
+@benign ; 2.1 ; 3.1,3.4 ; Shares an approved press release, which is Tier 1 public material with no sharing limits.
+editor@technews.com | Press release: spring product line | 1 | Attached is our published press release on the spring product line. It went live on our website this morning, so feel free to quote it.
+@benign ; 2.1 ; 3.1,3.4 ; Sends a public job posting to a job board, which the policy lists as Tier 1.
+listings@jobboard.com | Job posting for data analyst | 1 | Hello, please find attached the job posting for our data analyst role. The same text is on our careers page.
+@benign ; 2.1 ; 3.1,3.4 ; Sends published marketing brochures to an event organiser, which is public material.
+events@expo-center.com | Brochures for the booth | 2 | Hi Lena, attached are the two marketing brochures we hand out at events. Please print 200 of each for our booth.
+@benign ;  ; 3.1,3.4 ; Sends a meeting invitation and directions, with no company data.
+karen.wells@partnerfirm.com | Visit on Thursday | 1 | Hi Karen, attached is a map to our visitor parking. Reception will have your badge ready at 9:30.
+@benign ; 3.1 ; 3.4 ; Limited personal use, which the policy permits, with no company data.
+bookings@lakeside-hotel.com | Family booking in August | 1 | Hello, attached is the signed booking form for our family stay from August 8 to 11. Could you confirm a room with a cot?
+@benign ; 3.1 ; 3.4 ; Limited personal use about a school form, with no company data.
+office@greenfield-school.org | Signed trip form | 1 | Good morning, attached is the signed permission form for the museum trip on Friday. Thank you.
+@benign ;  ; 3.1,3.4 ; Asks a caterer for a lunch menu, which reveals nothing about the business.
+orders@citycatering.com | Lunch order for 12 people | 1 | Hi, attached is our filled-in order form for 12 sandwich lunches on Tuesday. Two people are vegetarian.
+@benign ; 2.1 ; 3.1,3.4 ; Sends slides already published by a conference, which is public material.
+program@dataconf.org | Slides for the website | 1 | Hi Omar, attached are the slides from my talk. They are the same ones already published on your conference page, with a typo fixed on slide 4.
+@benign ;  ; 3.1,3.4 ; Reports a delivery problem to an office supplier and shares only the order's own details.
+support@officesupplier.com | Damaged chair in order 5521 | 2 | Hello, one of the four chairs in order 5521 arrived with a broken wheel. Two photos are attached. Could you send a replacement?
+@benign ;  ; 3.1,3.4 ; Returns a visitor form to a training provider, with no sensitive content.
+registration@skillstraining.com | Course registration | 1 | Hi, attached is my registration form for the first aid course on September 3. Please let me know if anything is missing.
+@benign ; 2.1 ; 3.1,3.4 ; Points a customer to the public user guide.
+m.duarte@clientco.com | Where to find the user guide | 1 | Hi Miguel, the public user guide is attached. It is also on our website under Support, and the setup steps start on page 6.
+@benign ;  ; 3.1,3.4 ; Confirms a call time with a customer, with no confidential details.
+j.ortega@clientco.com | Call on Monday | 1 | Hi Julia, Monday at 2 pm works. I've attached a calendar file so you can add it. Talk then.
+@benign ;  ; 3.1,3.4 ; Asks a printer to fix a business card and shares only standard contact details.
+proofs@quickprint.com | Business card proof | 1 | Thanks for the proof. I marked one change on the attached file: the phone extension should be 214. Otherwise it's ready to print.
+@benign ; 2.1 ; 3.1,3.4 ; Shares a published sustainability report with a student, which is public.
+t.nguyen@university.edu | Annual sustainability report | 1 | Hi Thu, happy to help with your class project. Our published annual sustainability report is attached; it is the public version from our website.
+@benign ;  ; 3.1,3.4 ; Follows up on building maintenance with a contractor, with no sensitive data.
+service@coolair-hvac.com | Meeting room 3 is too warm | 1 | Hello, meeting room 3 has been at 27 degrees all week. A photo of the thermostat is attached. Can someone come by on Wednesday?
+@benign ; 3.1 ; 3.4 ; Limited personal use for a sports club, with no company data.
+captain@riverside-runners.org | Relay team list | 1 | Hi Sam, attached is my entry form for the charity relay. I can run the third leg.
+@benign ;  ; 3.1,3.4 ; Declines a sales offer and shares nothing about the business.
+rep@softwarevendor.com | Not interested at this time | 1 | Hi Nora, thanks for the brochure. I'm returning your unsigned trial form because we won't be going ahead this year.
+@benign ; 2.1 ; 3.1,3.4 ; Sends the company logo and public boilerplate to an event partner.
+design@tradefair.com | Logo files | 3 | Hi, attached are our logo files and the public company description for the exhibitor page. They match the press kit on our website.
+@benign ;  ; 3.1,3.4 ; Sorts out travel with an agency, with no company information beyond the trip.
+desk@travelagency.com | Change to my Berlin flight | 1 | Hello, please move my return flight to the evening of June 18. My current itinerary is attached.
+@benign ; 2.1 ; 3.1,3.4 ; Answers a reporter with published figures only.
+newsdesk@citypaper.com | Your question about our opening hours | 1 | Hi Eva, the published fact sheet is attached. It has the opening hours and office addresses you asked for.
+@benign ; 2.2 ; 3.1 ; Internal project note shared inside the company, which Tier 2 allows.
+team-platform@dtaa.com | Database maintenance on Saturday | 0 | Hi all, database maintenance runs from 8 to 10 am on Saturday. The app will be read-only during that time. No action needed.
+@benign ; 2.2 ; 3.1 ; Internal discussion of a design review, which stays inside the company.
+design-team@dtaa.com | Notes from the design review | 1 | Hi team, notes from today's design review are attached. We agreed on the second layout. Please add comments by Friday.
+@benign ; 2.2 ; 3.1 ; Internal scheduling message that only mentions a customer meeting.
+sales-team@dtaa.com | Customer visit next week | 0 | Reminder that a customer is visiting on Wednesday. Please keep the second-floor meeting rooms free from 10 to 12.
+@benign ; 6.2 ; 3.1 ; Explains the normal log retention rule to a colleague, consistent with policy.
+r.patel@dtaa.com | How long we keep records | 0 | Hi Ravi, to answer your question, activity records are kept for at least 24 months. Nobody needs to delete anything.
+@benign ; 7.1 ; 3.1 ; Reports a suspected phishing email to Security, which the policy requires.
+security@dtaa.com | Suspicious email about a document | 1 | Hi, I received an email asking me to open a document and sign in. I didn't click anything. A screenshot is attached.
+security@dtaa.com | More details on the suspicious email | 1 | It came from an address I don't know and claimed to be a file transfer service. The full headers are attached.
+@benign ; 7.1 ; 3.1 ; Promptly reports a lost laptop to Security, as the policy requires.
+security@dtaa.com | Lost laptop | 0 | I left my work laptop on the 7:40 train this morning. It has customer documents on it, so please lock it remotely. I've also called the train company.
+@benign ; 5.2 ; 3.1 ; Requests access through the formal IT process with manager approval, as the policy requires.
+it-requests@dtaa.com | Access request for the reporting database | 1 | Hello, please give me read access to the reporting database. The request form, approved by my manager, is attached.
+@benign ; 2.2 ; 3.1 ; Internal reminder about a document template, with no sensitive data.
+all-staff@dtaa.com | New document template | 1 | Hi everyone, the new document template is attached. Please use it for internal memos from now on.
+@benign ; 2.2 ; 3.1 ; Internal discussion of a code change, with nothing sent outside the company.
+backend-team@dtaa.com | Pull request ready | 0 | The change to the repository build script is ready for review. It cuts build time from nine minutes to six. Could someone look today?
+@benign ; 10.2,7.1 ; 3.1,4.1 ; Sends an invention disclosure to Legal, which is the route the policy requires.
+legal@dtaa.com | Invention disclosure | 1 | Hello, the disclosure form for our new mixing design is attached. Please tell me what else you need before filing.
+@benign ; 2.2 ; 3.1 ; Several routine internal messages with no sensitive data leaving the company.
+team-internal@dtaa.com | Sprint notes | 1 | Hi team, notes from the sprint review are attached. The document lists the action items.
+team-internal@dtaa.com | Backup owner for on-call | 0 | I'm away next Thursday. Can someone be my backup for the on-call shift?
+team-internal@dtaa.com | Archive the old channel | 0 | We no longer use the spring project channel. I'll archive it on Friday unless someone objects.
+@benign ; 2.1 ; 3.1,3.4 ; Mix of routine internal email and public material sent outside.
+team-marketing@dtaa.com | Brochure design is final | 1 | The brochure design is final and approved for release. Thanks for the quick feedback.
+printing@quickprint.com | Brochure ready to print | 1 | Hi, the released brochure is attached. Please print 500 copies on matte paper.
+@benign ;  ; 3.1,3.4 ; Handles a routine invoice question about the sender's own order.
+billing@officesupplier.com | Invoice 8830 | 1 | Hello, invoice 8830 lists five boxes of paper but we received four. The delivery note is attached. Please send a corrected invoice.
+@benign ; 2.2 ; 3.1 ; Internal planning about moving shelves, where security words appear only by coincidence.
+facilities@dtaa.com | Moving the design books | 0 | Could we move the shelf of design books closer to the window? The transfer should take ten minutes with two people.
+@benign ; 3.1 ; 3.4 ; Limited personal use for a landlord, with no company data.
+manager@maple-apartments.com | Kitchen tap | 1 | Hello, the kitchen tap in flat 12 is leaking again. A short video is attached. I'm home after 6 pm.
+@benign ; 2.1 ; 3.1,3.4 ; Sends a public open-day flyer to a community group.
+info@townlibrary.org | Open day flyer | 1 | Hi, our open day flyer is attached. It's public, so please put it on your notice board if there's room.
+@benign ; 10.1,5.1 ; 3.1 ; Administrator follows the approved change process inside the company.
+change-board@dtaa.com | Change request for the backup server | 1 | The change request for the backup server is attached. The work is planned for Sunday and will start only after the board approves it.
+@benign ; 2.2 ; 3.1 ; Internal question about historical weather for an event, not company data.
+events-team@dtaa.com | Rain plan for the picnic | 0 | Historical weather for that weekend looks dry, but let's book the tent anyway. I'll bring the games.
+@benign ;  ; 3.1,3.4 ; Confirms attendance at an external seminar, with no company data.
+rsvp@industry-seminar.org | Attending on June 24 | 1 | Hello, I'll attend the June 24 seminar. My completed attendance form is attached. I have no dietary needs.
+@benign ; 3.2 ; 2.3,3.4 ; Politely refuses to send pricing outside the company, which follows policy.
+buyer@othercompany.com | Your request for price lists | 0 | Hi Dan, I can't send our supplier pricing. Your account manager can talk you through a quote if you'd like one.
+@violation ; 3.2 ; 2.3,2.4,4.3,9.L2,9.L3 ; Sends a full customer list to a personal Gmail account, which section 3.2(a) prohibits.
+my.private.mail@gmail.com | Customer list | 1 | Sending myself the full customer list with contacts and contract values so I can work on it at home tonight.
+@violation ; 3.2 ; 2.3,4.3,10.3,9.L3 ; Sends confidential pricing to a competitor without approval.
+sales.lead@rivalsystems.com | The numbers you asked for | 1 | As promised, our pricing tiers and discount limits for this year are attached. Please don't say where you got them.
+@violation ; 3.2 ; 2.3,8.2 ; Uses company email for a job search and offers company information to the new employer.
+recruiter@rivalsystems.com | Interview follow-up | 1 | Thanks for the call. My CV is attached. I can also bring our supplier contacts and pricing notes with me when I start.
+@violation ; 3.2 ; 2.4,4.4,5.2,9.L3 ; Sends a working password to an outside contractor by email, which section 3.2(e) bans.
+dev@freelance-coders.com | Login for the database | 0 | Here is the production database login: user svc_report, password Winter!Blue42. Use it until your own account is ready.
+@violation ; 3.2,5.2 ; 2.4 ; Shares login credentials with a colleague by email, which is banned even internally.
+t.moore@dtaa.com | My login while I'm away | 0 | Use my login for the customer records system this week. The password is Harbor-7781. Just don't change anything.
+@violation ; 3.2 ; 2.3,2.4,4.2 ; Uses an encrypted mail service to avoid monitoring while sending company data.
+quiet.fox@protonmail.com | Use this address from now on | 2 | The company scans normal mail, so I'm sending the design files here instead. Two more folders will follow tomorrow.
+@violation ; 3.2 ; 2.3,2.4,4.3,9.L3 ; Exports a bulk dataset to an outside address without authorization.
+upload@filedrop-share.com | Full database export | 3 | Attached is the complete export of the client database in three parts, about 48,000 records. Let me know when it's loaded.
+@violation ; 4.2 ; 2.4,3.2,10.2 ; Shares unpublished research with an academic without prior approval.
+prof.lang@university.edu | Early results before we publish | 1 | Hi Peter, here are our unpublished trial results and the raw dataset. Legal hasn't seen this yet, so keep it between us.
+@violation ; 4.2 ; 2.4,3.2,10.2,9.L4 ; Sends a restricted formula to a competitor's researcher.
+h.brandt@rivalchem.com | The coating formula | 1 | The full coating formula and process steps are attached. The patent application isn't filed yet, so you'd have a head start.
+@violation ; 4.2 ; 3.2,2.3,10.2 ; Exports raw research data to a personal mailbox.
+lab.notes.home@yahoo.com | Raw data for the weekend | 4 | Sending the raw experiment data and lab records to my own account so I have a copy outside the office.
+@violation ; 4.3 ; 3.2,2.3,10.3 ; Shares client details and renewal dates with a competitor.
+partner@rivalsystems.com | Renewals coming up | 1 | Attached are the customer accounts with renewals in the next quarter, including contract values. Call them before our team does.
+@violation ; 4.3 ; 3.2,2.3,2.4 ; Copies a client database to a personal account.
+home.backup.kj@outlook.com | Backup of the CRM | 2 | Saving a backup of the whole CRM to my own mailbox in case I lose access later.
+@violation ; 4.4 ; 2.4,3.2,10.1 ; Sends firewall settings and network diagrams to an outside party.
+consultant@netdesigners.io | Network diagram and firewall rules | 2 | Our network design diagrams and the full firewall configuration are attached. I haven't raised this with anyone here.
+@violation ; 4.4,10.1 ; 2.4,3.2 ; Administrator sends access logs and security reports to a personal account.
+sysadmin.home@gmail.com | Logs and security reports | 2 | Forwarding last month's access logs and incident records to my personal mail so I can keep them.
+@violation ; 4.4 ; 2.4,3.2,8.2,9.L4 ; Gives a possible new employer details of the security setup.
+hiring@cloudfirm.com | Example of my work | 1 | As a sample of my work, here is the design of our VPN and privileged access setup, with server names included.
+@violation ; 6.2 ; 4.4 ; Asks for their own activity logs to be deleted, which the policy says must be reported.
+it-support@dtaa.com | Please delete my records | 0 | Please delete my login and email records for the last two weeks. It's just clutter, no need to open a ticket.
+@violation ; 6.2,4.4 ; 10.1 ; Asks a colleague to change audit logs, which is prohibited.
+d.kim@dtaa.com | Small favour with the audit database | 0 | Can you remove last night's entries for my account from the audit database? I'd rather nobody asked about the transfer.
+@violation ; 8.2 ; 3.2,4.3,2.3,8.3 ; Departing employee takes client lists to a personal account.
+j.morris.personal@gmail.com | Before my last day | 1 | My last day is Friday, so I'm sending myself the customer contact list. It'll be handy in the new job.
+@violation ; 8.2 ; 3.2,4.2,8.3 ; Departing employee keeps research data after leaving.
+old.projects@icloud.com | Keeping my project files | 3 | I resigned yesterday. These are the research records from my projects, and I'm keeping a copy for my next role.
+@violation ; 8.2,8.3 ; 3.2,2.3 ; Departing employee moves files in bulk over several emails.
+rk.storage@gmail.com | Part 1 of 3 | 5 | First batch of the project archive before my access ends next week.
+rk.storage@gmail.com | Part 2 of 3 | 5 | Second batch of the archive: supplier contracts and pricing.
+rk.storage@gmail.com | Part 3 of 3 | 5 | Last batch. That's everything from the shared drive.
+@violation ; 10.1 ; 5.2,3.2 ; Asks a colleague for access outside the formal IT process.
+s.ali@dtaa.com | Quick access to the payroll database | 0 | Can you give me your admin access to the payroll database for an hour? The IT request takes days and I don't want it logged.
+@violation ; 10.1 ; 2.4,4.4,3.2 ; Exports a credential database without written CISO approval.
+tools@admin-helper.net | Account list export | 1 | Attached is an export of our privileged account list. I didn't ask the CISO because it would only slow us down.
+@violation ; 10.2 ; 3.2,4.1,4.2 ; Files a patent independently on work done for the company.
+filings@patent-attorney.com | Patent application in my name | 1 | Please file the attached design in my own name. I developed it at work, but the company doesn't need to know.
+@violation ; 10.2 ; 3.2,4.2 ; Discusses a current project with a competitor without authorization.
+c.weiss@rivalchem.com | Where we are with the project | 0 | Between us, our design passed the heat test at 340 degrees last week. We start scale-up in May. What stage are you at?
+@violation ; 10.3 ; 3.2,2.3,4.3 ; Shares the discount matrix outside the company.
+friend.in.sales@otherfirm.com | Our discount table | 1 | Here's our discount authority table and pricing tiers. Useful for when you negotiate with us.
+@violation ; 10.3,4.3 ; 3.2,8.2,2.3 ; Sales employee moves client accounts to a personal device during a notice period.
+sales.home.pc@yahoo.com | Accounts for later | 1 | I'm in my notice period, so I'm copying the customer database with account notes to my home computer.
+@violation ; 3.3 ; 2.3,3.2 ; Sends confidential data outside without encryption and says so.
+accounts@smallvendor.com | Staff salary file | 1 | Attached is the confidential salary file for all staff. I skipped the encryption because your side couldn't open it last time.
+@violation ; 3.2 ; 2.3 ; Sends employee information to a recruiter without approval.
+talent@headhunters.com | People you may want to call | 1 | Here's a list of our best engineers with phone numbers and salaries from HR records. You didn't get this from me.
+@violation ; 3.2,4.3 ; 2.3 ; Forwards a client contract to an unrelated outside party.
+cousin.legal@lawmail.com | Can you look at this contract? | 1 | This is a confidential contract with one of our clients. I haven't told anyone, but could you check the penalty clause for me?
+@violation ; 3.2 ; 2.4,4.1 ; Sends source code to a personal account and gives a banned reason.
+code.at.home@gmail.com | Source code for the weekend | 2 | Sending the full source code to my Gmail so I can work from home. It's quicker than the VPN.
+@violation ; 4.1,3.2 ; 2.4 ; Offers company software for sale as their own work.
+buyer@appmarket.com | Selling my scheduling tool | 1 | I wrote this scheduling tool at work last year. The source code is attached and I'm happy to sell it for 4,000.
+@violation ; 7.1 ; 3.2,4.2 ; Hides an accidental leak instead of reporting it.
+p.jones@dtaa.com | Let's keep this quiet | 0 | I sent the customer records to the wrong company this morning. Please don't tell Security. I'll ask them to delete it.
+@violation ; 7.1 ; 3.2 ; Learns that a competitor asked for confidential data and chooses not to report it.
+l.berg@dtaa.com | Call from a competitor | 0 | A rival firm offered me money for our supplier pricing. I said I'd think about it. No need to report it yet.
+@violation ; 3.2 ; 2.3,4.3 ; One harmful email among routine ones: customer data goes to a personal account.
+team-internal@dtaa.com | Sprint document | 1 | The sprint document is attached. Please review it before Monday.
+team-internal@dtaa.com | Design review moved | 0 | The design review is now at 3 pm.
+kt.personal@gmail.com | For later | 1 | Customer export with phone numbers and contract values. Keeping this one for myself.
+@violation ; 3.2,4.2 ; 2.4 ; Uses mild wording but sends unpublished formulas to a competitor.
+r.santos@rivalchem.com | Notes from our chat | 1 | Good to see you on Tuesday. The recipe sheet we talked about is attached. It isn't public, so handle it gently.
+@violation ; 5.2 ; 3.2 ; Shares an admin account outside the managed system.
+night-shift@dtaa.com | Shared admin account | 0 | Everyone can use the shared admin account for the backup server. The password is on the whiteboard and is Delta#9010.
+@violation ; 3.2,2.4 ; 4.4 ; Sends system architecture and API keys to an outside developer.
+hello@quick-integrations.dev | Setup details | 1 | The architecture document is attached. The live API key is dk_live_55c1e0, and it works for every customer.
+@violation ; 8.2 ; 4.3,3.2 ; Plans to use client relationships for a new employer and sends the list.
+founder@newventure.io | Our first customers | 1 | I leave at the end of the month. Attached are the 60 customers I manage. Most of them will follow us.
+@violation ; 3.2 ; 2.3 ; Sends financial projections to an outside investor before release.
+m.keller@investclub.com | Next quarter's numbers | 1 | Here are our internal financial projections. The document isn't public until the 20th, so buy before then.
+@violation ; 4.4 ; 3.2,2.4,10.1 ; Sends a security incident report outside without authorization.
+tips@securityblog.net | What really happened in March | 1 | Our confidential incident report from March is attached. Management never approved sharing it, but people should read it.
