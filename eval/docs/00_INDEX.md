@@ -22,4 +22,4 @@ Earlier planning notes in `eval/` (EVALUATION_DESIGN.md, ML_TEST_PLAN.md, HDBSCA
 2. Plain-text database credentials removed from `DEPLOYMENT.md` and code defaults; the hosted demo was retired.
 3. The Dec 19 app fixes committed (causal features, HDBSCAN-only V6 flag, retrained causal IF).
 4. E9 ported into the app behind `BEHAVIORGUARD_MODEL=e9`: raw logon/USB ingestion, 18 features, frozen-bundle scoring, user-day alerts and live `/stream/*` endpoints.
-5. Paper corrections are listed in the root README (§5) and `docs/EVALUATION.md` (§6).
+5. Paper corrections are listed in the root README ("What we got wrong in the paper") and `docs/EVALUATION.md` (§6).

@@ -1,10 +1,10 @@
-# Engineering journey
+# How we built it
 
-This page traces how BehaviorGuard-AI was built and then stress-tested, using the commit history, the research notes in `docs/paper_notes/` and the evaluation log in `eval/`. Each stage lists what we built, what we learned, and what that changed.
+What we built at each stage, what went wrong, and what we changed. The notes behind it are in `docs/paper_notes/` and `eval/`.
 
 ## Phase 1: research models, V0 to V6 (Jan–Mar 2026)
 
-| Version | Idea | What it taught us |
+| Version | Idea | What we learned |
 |---|---|---|
 | V0 | Contextual risk profile: who the user is (role, privileges, tenure) from LDAP/HR data | Context is the starting point of a UEBA system |
 | V1 | Logon behavior: per-user statistical baselines and z-score deviations | Personal baselines are the core signal; fixed thresholds over-alert |
@@ -33,14 +33,14 @@ The paper had no evaluation against real insider labels. We built a separate eva
 |---|---|---|---|
 | **E0** | Does the paper reproduce? Does the app match it? | The paper reproduces (99.3% row agreement). The **app computed 8 of 10 features differently**, so its IF flagged 23.6% of windows instead of 6.3%. App HDBSCAN results depended on who was in the upload | Rewrote `feature_engine.py` to be causal and research-matching; retrained the IF |
 | **E1** | How does it do on the 5 real r6.2 insiders? | HDBSCAN AUC 0.54 (≈ chance), IF 0.88, V3 0.92. The OR hybrid doubled alerts for no extra recall | Stopped treating HDBSCAN as the main detector |
-| **E2** | Do the synthetic injections validate it? | The `is_injected` tags had lift 0.98, so they were effectively random (index bug). On injections we rebuilt: IF 0.96, HDBSCAN 0.73 | All later work uses the CERT answers |
+| **E2** | Do the synthetic injections validate it? | The `is_injected` tags were effectively random (lift 0.98) because of an index bug. On injections we rebuilt: IF 0.96, HDBSCAN 0.73 | All later work uses the CERT answers |
 | **E3** | Ablations and other detectors | Simple max-z rules and an autoencoder beat the global IF on injections. All 10 features dilute the IF | Motivated new, targeted features |
 | **E4** | Stability | IF seeds agree (Jaccard 0.90–0.93). HDBSCAN subsamples agree only 0.36–0.61 | HDBSCAN must be fitted once and frozen |
 | **E5** | Analyst workload | The app's "3 anomalous days in the lookback" rule alerted 74% of users | Moved to fixed alert budgets |
 | **E6** | Explanations | The RF explainer learned a different target (Spearman −0.52 with the IF). Per-row IF attribution names the right feature 93–100% of the time | Per-row attribution recommended |
-| **E7** | Email stage | Heuristic recall 1.0. The LLM flagged 70% of benign batches and was fooled by 6 of 10 prompt injections | Hardening listed as open work |
+| **E7** | Email stage | Heuristic recall 1.0. The LLM flagged 70% of benign batches and was fooled by 6 of 10 prompt injections | Later moved to a newer model and a new prompt |
 | **E8** | More insiders: r4.2 + r5.2 + r6.2 (174 insiders) | HDBSCAN 0.78, IF 0.89, V3 0.93. **USB data theft is invisible to logon-only features** | USB events added in E9 |
-| **Frozen release** | The causal IF trained on r6.2, tested unchanged on r4.2 / r5.2 | Clean methodology, but 53–55% recall at 7–9% FPR; 90% recall needs ~22% FPR | Locked as the baseline |
+| **Frozen release** | The causal IF trained on r6.2, tested unchanged on r4.2 / r5.2 | Only 53–55% recall at 7–9% FPR; 90% recall needs ~22% FPR | Locked as the baseline |
 | **E9** | Improve with a proper split | Sealed test: AUC 0.93 vs 0.83; recall at 5%: 0.62 vs 0.20 | New model |
 | **E9b** | One alert per user-day | 88% of malicious days, 49/49 insiders at ~57 alerts/day per 1,000 users | Alerting rule |
 | **E9c** | Can it run live? | 99.3% of scores identical to batch, same recall; 45 ms per hourly batch | Streaming scorer |
@@ -50,7 +50,6 @@ The paper had no evaluation against real insider labels. We built a separate eva
 - **Model switch.** E9 integrated into the app behind `BEHAVIORGUARD_MODEL` (default `v6`, which is unchanged and verified row-for-row). This added raw logon/USB event uploads and admin-only `/stream/events`, `/stream/flush` and `/stream/status`.
 - **Rebuild for the app's runtime.** The E9 bundle was rebuilt for the app's scikit-learn 1.3.2. Window scores have Spearman 0.989 with the evaluated build; validation user-day recall is 0.49 vs 0.52.
 - **Cleanup.** The hosted demo and every hard-coded credential were removed; configuration comes from `.env`.
-- **Documentation.** The technical report was updated, and this documentation set was written.
 
 ## Phase 5: more data, fewer false alarms (Dec 22, 2026)
 
@@ -65,5 +64,5 @@ The paper had no evaluation against real insider labels. We built a separate eva
 1. **Evaluate against ground truth early.** Months of design rested on synthetic labels that turned out to be shuffled.
 2. **Training/serving skew is real.** The app and the notebooks disagreed on 8 of 10 features, and nobody noticed until a parity test.
 3. **Look-ahead hides in feature engineering.** Whole-period per-user statistics make offline results look better than anything deployable.
-4. **A sealed test set is a discipline, not a file.** `e9_final_test.py` refuses to run twice, and every extra look is disclosed.
-5. **Report the workload, not just AUC.** "Alerts per day per 1,000 users" is what an analyst lives with.
+4. **Keep a test set you can't tune on.** `e9_final_test.py` refuses to run twice, which stopped us from being tempted.
+5. **Count alerts, not just AUC.** A good AUC can still mean more alerts than anyone can read.

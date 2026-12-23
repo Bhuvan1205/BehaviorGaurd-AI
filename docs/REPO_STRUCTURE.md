@@ -2,9 +2,9 @@
 
 ```
 .
-├── README.md                    Project overview, key results, screenshots
+├── README.md                    What it does, how to run it, results
 ├── backend_technical_report.*   Full backend technical report (.md, LaTeX .tex, compiled .pdf)
-├── BehaviorGuard-Paper1.pdf     The published paper (see README §5 for later corrections)
+├── BehaviorGuard-Paper1.pdf     The published paper (the README lists its mistakes)
 ├── CITATION.cff · CONTRIBUTING.md · DEPLOYMENT.md · .env.example
 ├── docker-compose.yml · Dockerfile · entrypoint.sh
 │
@@ -33,9 +33,9 @@
 │   └── models/e10_release/      E10 ranker used by the app (numeric arrays, 0.2 MB)
 │
 ├── docs/
-│   ├── ENGINEERING_JOURNEY.md   How the system was built and stress-tested
-│   ├── ML_PROGRESS.md           Every model, every metric, with confidence intervals
-│   ├── EVALUATION.md            Research questions, protocol, threats to validity, reproduction
+│   ├── ENGINEERING_JOURNEY.md   How we built it and what went wrong
+│   ├── ML_PROGRESS.md           Results for every model version
+│   ├── EVALUATION.md            How we tested it and how to rerun the tests
 │   ├── paper_notes/             Per-version research notes (V0–V7) and paper figures
 │   └── images/                  UI screenshots (synthetic data) and result charts
 │
